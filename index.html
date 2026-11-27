@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MT5 자동매매 플랫폼</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 트레이딩뷰 + 밸리 AI 한 방울. 색 값 = 트레이딩뷰 실측(#131722 · #2a2e39 · #d1d4dc · #2962ff · #f23645).
+   기본색 = 먹색 #131722 와 옅은 단계, 포인트 = 파랑 #2962ff 은 신청 버튼에만. 차트는 트뷰 다크.
+   모서리: 상자 6px · 버튼/입력 6px · 작은 표시 4px. 초록·주황·금색 없음 */
+:root{
+  --bg:#f0f3fa; --pane:#fff; --rule:#e0e3eb; --rule2:#d1d4dc;
+  --tx:#2a2e39; --hi:#131722; --dim:#6a6d78; --mute:#9598a1;
+  --ink:#131722; --ink2:#000; --soft:#f0f3fa;
+  --side:#131722; --side2:#2a2e39; --sidetx:#b2b5be;
+  --up:#f23645; --dn:#2962ff; --pt:#2962ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.n{font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100dvh}
+
+/* 왼쪽 메뉴 */
+.side{position:sticky;top:0;height:100dvh;background:var(--side);color:var(--sidetx);display:flex;flex-direction:column;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;height:64px;padding:0 22px;font-weight:700;font-size:16px;color:#fff;flex:none;border-bottom:1px solid #22252c}
+.logo i{width:10px;height:20px;background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(var(--pt),var(--pt)) center 4px/10px 10px no-repeat}
+.grp{padding:18px 12px 4px}
+.grp h4{margin:0 10px 8px;font-size:12px;font-weight:600;color:#5d636e;letter-spacing:.02em}
+.grp a{position:relative;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:6px;font-size:15px;font-weight:500;transition:background .15s,color .15s}
+.grp a:hover{background:var(--side2);color:#fff}
+.grp a.on{background:var(--side2);color:#fff;font-weight:600}
+.grp a.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:#fff;border-radius:0 2px 2px 0}
+.grp a small{font-size:11px;font-weight:600;color:#fff;background:#2c2f37;padding:1px 6px;border-radius:4px}
+.side .mkt{margin-top:auto;padding:16px 22px;border-top:1px solid #22252c;font-size:13px}
+.side .mkt div{display:flex;justify-content:space-between;padding:4px 0}
+.side .mkt b{color:#d6d9de;font-weight:600}
+.side .mkt .u{color:#ff6b6f}.side .mkt .d{color:#7aa2ff}
+.side .mkt p{margin-top:8px;font-size:11px;color:#5d636e}
+
+/* 오른쪽 창 */
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:64px;padding:0 32px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top h1{font-size:19px;font-weight:700;color:var(--hi);letter-spacing:-.01em}
+.top .crumb{font-size:13px;color:var(--mute)}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;border:1px solid var(--ink);cursor:pointer;white-space:nowrap;transition:background .15s,transform .1s}
+.btn:hover{background:var(--ink2)}
+.btn:active{transform:translateY(1px)}
+.btn.pt{background:var(--pt);border-color:var(--pt)}
+.btn.pt:hover{background:#1e53e5}
+.ti{font-size:17px;line-height:1}
+.grp a .ti{font-size:18px;margin-right:10px;color:#787b86}
+.grp a:hover .ti,.grp a.on .ti{color:#fff}
+.grp a>span{display:flex;align-items:center}
+.box>.hd b{display:flex;align-items:center;gap:8px}
+.box>.hd b .ti{color:var(--hi)}
+.btn.g{background:#fff;color:var(--hi);border-color:var(--rule2)}
+.btn.g:hover{background:var(--soft)}
+.btn.s{height:36px;padding:0 14px;font-size:14px}
+.body{padding:28px 32px 48px;max-width:1280px}
+.pane{display:none}
+.pane.on{display:block;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pane.on{animation:none}}
+
+.box{background:var(--pane);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.box>.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 22px;border-bottom:1px solid var(--rule)}
+.box>.hd b{font-size:16px;color:var(--hi)}
+.box>.hd span{font-size:13px;color:var(--dim)}
+
+/* 첫 단: 문장 + 차트 */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.hero .copy{padding:36px 36px 32px;display:flex;flex-direction:column;justify-content:center}
+.hero h2{font-size:clamp(20px,1.7vw,24px);line-height:1.4;font-weight:700;color:var(--hi);letter-spacing:-.025em}
+.hero .copy p{margin-top:14px;font-size:16px;color:var(--tx);max-width:30em}
+.hero .acts{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .chart{border-left:1px solid var(--rule);background:#131722;color:#b2b5be;display:flex;flex-direction:column;min-width:0}
+.hero .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid #2a2e39;font-size:13px;color:#b2b5be}
+.hero .cap b{color:#fff;font-weight:700}
+.hero .cap .u{color:var(--up);font-weight:600}
+#chart{display:block;width:100%;height:300px;flex:none}
+.hero .log{border-top:1px solid #2a2e39;padding:10px 14px;font:12.5px/1.8 Consolas,"D2Coding",monospace;color:#787b86}
+.hero .log b{font-weight:600;color:#d1d4dc}
+.hero .log .u{color:var(--up)}.hero .log .d{color:var(--dn)}
+
+/* 사실 띠 */
+.facts{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pane);border:1px solid var(--rule);border-radius:6px}
+.facts div{padding:18px 22px}
+.facts div+div{border-left:1px solid var(--rule)}
+.facts dt{font-size:13px;color:var(--dim)}
+.facts dd{margin-top:2px;font-size:22px;font-weight:700;color:var(--hi);letter-spacing:-.02em}
+
+/* 신청서 + 과정 */
+.cols{margin-top:16px;display:grid;grid-template-columns:minmax(0,7fr) minmax(280px,4fr);gap:16px;align-items:start}
+.form{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.form .sec{grid-column:1/-1;display:flex;align-items:center;gap:10px;height:44px;padding:0 22px;background:#f9fafb;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:700;color:var(--hi);font-size:14px}
+.form .sec:first-child{border-top:0}
+.form .sec em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;margin-left:auto}
+.no{width:22px;height:22px;display:inline-grid;place-items:center;background:var(--ink);color:#fff;border-radius:4px;font-size:12px;font-weight:700;flex:none}
+.form label.k{display:flex;align-items:center;padding:0 22px;min-height:52px;border-bottom:1px solid #f0f1f3;color:var(--tx);font-size:14px;font-weight:500}
+.form .v{display:flex;align-items:center;gap:8px;padding:8px 22px 8px 0;border-bottom:1px solid #f0f1f3;flex-wrap:wrap}
+.in,.sel,textarea{height:38px;border:1px solid var(--rule2);border-radius:6px;background:#fff;padding:0 12px;color:var(--hi);min-width:0;transition:border-color .15s,box-shadow .15s}
+.in::placeholder,textarea::placeholder{color:#8b919b}
+.in:focus,.sel:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px #e5e7eb}
+.in.w{flex:1}
+.sel{appearance:none;padding-right:30px;background:#fff linear-gradient(45deg,transparent 50%,var(--dim) 50%) right 13px center/6px 6px no-repeat;cursor:pointer}
+textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
+.opt{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border:1px solid var(--rule2);border-radius:6px;cursor:pointer;font-size:14px;background:#fff;transition:border-color .15s,background .15s}
+.opt:hover{background:var(--soft)}
+.opt input{margin:0;accent-color:var(--ink)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600}
+.hint{font-size:12.5px;color:var(--dim);width:100%}
+.form .sendrow{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:18px 22px;background:#f9fafb;border-top:1px solid var(--rule)}
+.sendrow .hint{width:auto}
+
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:16px 22px;position:relative}
+.steps li:not(:last-child):after{content:"";position:absolute;left:32px;top:42px;bottom:-6px;width:1px;background:var(--rule2)}
+.steps b{display:block;color:var(--hi);font-size:15px}
+.steps span{font-size:13px;color:var(--dim)}
+.side-note{margin-top:16px}
+.side-note p{padding:16px 22px;font-size:14px;color:var(--tx)}
+
+/* 표 */
+.ov{overflow-x:auto}
+.tb{border-collapse:collapse;width:100%;font-size:14px}
+.tb th,.tb td{height:46px;padding:0 18px;border-bottom:1px solid #f0f1f3;text-align:right;white-space:nowrap;font-weight:400}
+.tb th{height:38px;font-size:12.5px;color:var(--dim);background:#f9fafb;border-bottom:1px solid var(--rule)}
+.tb .l{text-align:left}
+.tb td.nm{color:var(--hi);font-weight:600}
+.tb tr:last-child td{border-bottom:0}
+.tb tbody tr{transition:background .12s}
+.tb tbody tr:hover td{background:#f9fafb}
+.rk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:4px;background:var(--soft);font-weight:700;color:var(--hi);font-size:13px}
+.rk.t{background:var(--ink);color:#fff}
+.st{display:inline-block;padding:0 8px;height:24px;line-height:24px;border-radius:4px;font-size:12px;font-weight:600;background:var(--soft);color:var(--tx)}
+.st.d{background:var(--ink);color:#fff}
+.lead{font-size:17px;color:var(--hi);margin-bottom:16px}
+.note{margin-top:14px;font-size:12.5px;color:var(--mute)}
+
+
+
+/* 홈: 만든 이유 */
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.why .copy{padding:26px 28px;border-right:1px solid var(--rule)}
+.why h2{font-size:20px;line-height:1.45;font-weight:800;color:var(--hi);letter-spacing:-.02em}
+.why .copy p{margin-top:12px;font-size:14.5px;color:var(--tx)}
+.why .copy p+p{margin-top:8px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ways a{display:flex;flex-direction:column;gap:6px;padding:24px 22px;transition:background .15s}
+.ways a+a{border-left:1px solid var(--rule)}
+.ways a:hover{background:#f8f9fd}
+.ways .ic{width:36px;height:36px;display:grid;place-items:center;border-radius:6px;background:var(--soft);color:var(--hi)}
+.ways .ic .ti{font-size:20px}
+.ways b{margin-top:6px;font-size:15px;font-weight:800;color:var(--hi)}
+.ways span{font-size:13.5px;color:var(--tx)}
+.ways em{margin-top:auto;padding-top:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--hi);display:flex;align-items:center;gap:4px}
+.chip{display:inline-block;height:20px;line-height:20px;padding:0 7px;border-radius:4px;background:var(--soft);color:var(--hi);font-size:11px;font-weight:800}
+.mt16{margin-top:16px}
+.two2{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:1180px){.why{grid-template-columns:1fr}.why .copy{border-right:0;border-bottom:1px solid var(--rule)}.two2{grid-template-columns:1fr}}
+/* 내 EA */
+.prog{height:4px;background:var(--soft)}
+.prog i{display:block;height:100%;background:var(--hi)}
+.dl a{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--hi)}
+.dl a+a{border-top:1px solid var(--rule)}
+.dl a:hover{background:#f8f9fd}
+.dl .ti{font-size:18px;color:var(--dim)}
+.dl span{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--dim)}
+/* AS: 원격 지원 */
+.rmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr)}
+.rmt>div{padding:18px 20px}
+.rmt>div+div{border-left:1px solid var(--rule)}
+.rmt .no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--hi);color:#fff;font-size:12px;font-weight:800}
+.rmt b{display:block;margin-top:8px;font-size:14.5px;font-weight:800;color:var(--hi)}
+.rmt span{display:block;margin-top:4px;font-size:13px;color:var(--tx)}
+.rmt .code{background:#f8f9fd}
+.rmt .code .in{width:100%;margin-top:8px;font-size:16px;letter-spacing:.12em;text-align:center}
+.rmt .code .btn{width:100%;margin-top:8px}
+@media(max-width:1180px){.rmt{grid-template-columns:1fr 1fr}.rmt>div:nth-child(3){border-left:0}.rmt>div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:760px){.rmt{grid-template-columns:1fr}.rmt>div+div{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:760px){.ways{grid-template-columns:1fr}.ways a+a{border-left:0;border-top:1px solid var(--rule)}.why .copy{padding:20px}}
+/* 트레이딩뷰 한 방울: 위쪽 종목 검색 · 차트 위 봉 주기 버튼 · 오른쪽 관심 종목 */
+.search{display:flex;align-items:center;gap:8px;height:36px;width:260px;padding:0 12px;border:1px solid var(--rule2);border-radius:6px;background:#f9fafb;color:var(--mute);font-size:14px}
+.search:before{content:"";width:12px;height:12px;border:2px solid var(--mute);border-radius:50%;box-sizing:border-box;flex:none}
+.tf{display:flex;align-items:center;gap:2px}
+.tf button{height:26px;min-width:34px;padding:0 6px;border:0;border-radius:4px;background:transparent;color:#787b86;font-size:12.5px;font-weight:600;cursor:pointer}
+.tf button:hover{background:#2a2e39;color:#fff}
+.tf button.on{background:#2a2e39;color:#fff}
+.tf i{width:1px;height:16px;background:#363a45;margin:0 6px}
+.watch{display:none;position:sticky;top:0;height:100dvh;background:var(--pane);border-left:1px solid var(--rule);overflow:auto}
+.watch .hd{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 18px;border-bottom:1px solid var(--rule);font-weight:700;color:var(--hi)}
+.watch .hd span{font-size:12px;font-weight:500;color:var(--mute)}
+.watch table{border-collapse:collapse;width:100%;font-size:13.5px}
+.watch th{height:32px;padding:0 18px;text-align:right;font-size:12px;font-weight:500;color:var(--dim);border-bottom:1px solid var(--rule)}
+.watch td{height:44px;padding:0 18px;text-align:right;border-bottom:1px solid #f0f1f3}
+.watch th:first-child,.watch td:first-child{text-align:left}
+.watch td b{display:block;color:var(--hi);font-weight:700;line-height:1.2}
+.watch td small{color:var(--mute);font-size:11.5px}
+.watch tr:hover td{background:#f9fafb}
+.watch .u{color:var(--up)}.watch .d{color:var(--dn)}
+.watch .sec2{padding:16px 18px;border-top:1px solid var(--rule)}
+.watch .sec2 h5{margin:0 0 8px;font-size:13px;color:var(--hi)}
+.watch .sec2 li{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--tx)}
+.watch .sec2 li span{color:var(--mute)}
+@media(min-width:1360px){.app{grid-template-columns:240px minmax(0,1fr) 288px}.watch{display:block}.side .mkt{display:none}}
+@media(max-width:1180px){.cols,.hero{grid-template-columns:1fr}.hero .chart{border-left:0;border-top:1px solid var(--rule)}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  .side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .logo{height:52px;padding:0 14px;border-bottom:0;border-right:1px solid #22252c;flex:none}
+  .grp{display:flex;align-items:center;gap:2px;padding:0 6px;flex:none}
+  .grp h4,.side .mkt,.grp a small{display:none}
+  .grp a{height:36px;padding:0 11px;white-space:nowrap;font-size:14px}
+  .grp a.on:before{display:none}
+  .top{position:static;height:auto;padding:16px}
+  .top .crumb,.top .btn,.search{display:none}
+  .body{padding:12px 12px 32px}
+  .hero .copy{padding:24px 20px}
+  .hero h2{font-size:24px}
+  #chart{height:240px}
+  .facts div{padding:14px 16px}.facts dd{font-size:18px}
+  .form{grid-template-columns:1fr}
+  .form label.k{min-height:0;padding:12px 16px 0;border-bottom:0;font-weight:600}
+  .form .v{padding:6px 16px 14px}
+  .form .sec{padding:0 16px}
+  .form .sendrow{flex-direction:column;align-items:stretch;padding:16px}
+  .box>.hd{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="side">
+  <div class="logo"><i></i>〈이름 미정〉</div>
+  <div class="grp">
+    <a href="#home" class="on" data-p="home"><span><i class="ti ti-home"></i>홈</span></a>
+  </div>
+  <div class="grp">
+    <h4>자동매매</h4>
+    <a href="#order" data-p="order"><span><i class="ti ti-file-pencil"></i>제작 신청</span></a>
+    <a href="#as" data-p="as"><span><i class="ti ti-tool"></i>AS 신청</span><small>무제한</small></a>
+    <a href="#mine" data-p="mine"><span><i class="ti ti-cpu"></i>내 EA</span></a>
+  </div>
+  <div class="grp">
+    <h4>커뮤니티</h4>
+    <a href="#research" data-p="research"><span><i class="ti ti-flask"></i>전략 연구</span></a>
+    <a href="#share" data-p="share"><span><i class="ti ti-share"></i>전략 공유</span></a>
+    <a href="#rank" data-p="rank"><span><i class="ti ti-trophy"></i>순위</span></a>
+    <a href="#intv" data-p="intv"><span><i class="ti ti-microphone"></i>인터뷰</span></a>
+    <a href="#board" data-p="board"><span><i class="ti ti-messages"></i>게시판</span></a>
+  </div>
+  <div class="mkt n">
+    <div><b>XAUUSD</b><span class="u">4128.21</span></div>
+    <div><b>NAS100</b><span class="d">25412.3</span></div>
+    <div><b>EURUSD</b><span class="u">1.17100</span></div>
+    <div><b>USDCAD</b><span class="d">1.36842</span></div>
+    <p>화면 시안 · 모의 시세</p>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <h1 id="ttl">홈</h1>
+    <span class="crumb" id="crumb"></span>
+    <span class="sp"></span>
+    <div class="search">종목, 전략 글 검색</div>
+    <a class="btn s g" href="#as" data-go="as">AS 신청</a>
+  </header>
+
+  <div class="body">
+
+  <!-- 홈 -->
+  <section class="pane on" id="p-home">
+    <div class="box why">
+      <div class="copy">
+        <h2>강의팔이, 리딩방 없이 진짜 트레이더들이 소통하는 곳</h2>
+        <p>요즘 국장 때문에 마음고생하시는 분들 많으시죠. 저도 그랬습니다. 2024년에 알트코인으로 투자를 시작했고, 책도 나름 읽었습니다. 그런데 돌아보면 그 책을 판 사람의 기준, 알고리즘에 뜬 뉴스, 남들 말을 보고 산 게 대부분이었습니다. 결국 고점에 물려 몇천만 원을 잃었습니다.</p>
+        <p>그래도 포기하지 않았습니다. 공부하고, 백테스트하고, 자동매매를 만드는 동안 정말 수없이 깨졌고, 혼자 운 날도 많았습니다. 그렇게 버티면서 오로지 제 기준을 찾았습니다. 이제는 어떤 뉴스, 시황, 유튜브 후킹 영상에도 휘둘리지 않는 저만의 노아의 방주를 지었습니다. 그러면서 알게 된 게 있습니다. 끝까지 버티는 사람은 원칙을 지키는 사람이었습니다. 우위가 확인된 자리에서만, 욕심 없이, 정해 둔 대로 배팅하는 사람이요. 제가 보기에 그런 분은 5%도 안 됩니다.</p>
+        <p>그 사이 강의팔이와 리딩방은 간절한 마음을 노립니다. 저도 몇 번 당해 봤습니다. 그래서 여기서는 매매법도, 강의도, 리딩도 팔지 않습니다.</p>
+        <p>각자 공부한 매매법을 꺼내 놓고 이야기하는 곳입니다. 여기서 한 분이라도 더 얻어 가시는 게 있었으면 합니다.</p>
+      </div>
+      <div class="ways">
+        <a href="#research" data-go="research"><span class="ic"><i class="ti ti-flask"></i></span><b>공부</b><span>차트로 연구한 글을 읽고 올립니다</span><em>전략 연구<i class="ti ti-chevron-right"></i></em></a>
+        <a href="#board" data-go="board"><span class="ic"><i class="ti ti-messages"></i></span><b>소통</b><span>각자의 매매법을 두고 묻고 답합니다</span><em>게시판<i class="ti ti-chevron-right"></i></em></a>
+        <a href="#order" data-go="order"><span class="ic"><i class="ti ti-cpu"></i></span><b>실행</b><span>정한 규칙을 EA가 그대로 지킵니다</span><em>제작 신청<i class="ti ti-chevron-right"></i></em></a>
+      </div>
+    </div>
+    <div class="two2">
+      <div class="box"><div class="hd"><b><i class="ti ti-flask"></i>최근 연구 글</b><a class="chip" href="#research" data-go="research">전체</a></div>
+        <div class="ov"><table class="tb n"><tbody>
+          <tr><td class="l nm">〈연구 글 제목〉</td><td class="l"><span class="chip">XAUUSD</span></td><td>회원 A</td></tr>
+          <tr><td class="l nm">〈연구 글 제목〉</td><td class="l"><span class="chip">NAS100</span></td><td>회원 B</td></tr>
+          <tr><td class="l nm">〈연구 글 제목〉</td><td class="l"><span class="chip">EURUSD</span></td><td>회원 E</td></tr>
+        </tbody></table></div></div>
+      <div class="box"><div class="hd"><b><i class="ti ti-trophy"></i>순위</b><span>데모 기록 · 모의 예시</span></div>
+        <div class="ov"><table class="tb n"><tbody>
+          <tr><td class="l"><span class="rk t">1</span></td><td class="l nm">회원 A</td><td class="l"><span class="chip">XAUUSD M15</span></td><td>12 주</td></tr>
+          <tr><td class="l"><span class="rk">2</span></td><td class="l nm">회원 B</td><td class="l"><span class="chip">NAS100 M5</span></td><td>9 주</td></tr>
+          <tr><td class="l"><span class="rk">3</span></td><td class="l nm">회원 C</td><td class="l"><span class="chip">XAUUSD H1</span></td><td>16 주</td></tr>
+        </tbody></table></div></div>
+    </div>
+  </section>
+
+  <!-- 제작 신청 -->
+  <section class="pane" id="p-order">
+    <div class="box hero">
+      <div class="copy">
+        <h2>본인 매매 규칙을<br>MT5 자동매매로 만들어 드립니다.</h2>
+        <p>매매법이나 강의는 팔지 않습니다. 각자 공부한 규칙을 EA가 그대로 실행해, 뇌동매매가 터지지 않게 합니다.</p>
+        <div class="acts"><a class="btn pt" href="#form" id="goform"><i class="ti ti-file-pencil"></i>신청서 쓰기</a></div>
+      </div>
+      <div class="chart">
+        <div class="cap n"><span><b>XAUUSD</b> &nbsp;<span class="u">4128.21 +0.42%</span></span><div class="tf"><button type="button">1분</button><button type="button">5분</button><button type="button" class="on">15분</button><button type="button">1시간</button><button type="button">4시간</button><i></i><button type="button">EA 표시</button></div></div>
+        <svg id="chart" role="img" aria-label="익절 자리, 진입, 손절 자리가 그어진 모의 차트"></svg>
+        <div class="log n">
+          14:45:00 &nbsp;규칙 충족 · <b>매수 진입 4127.10</b><br>
+          17:15:00 &nbsp;<span class="u">익절 자리 4131.83 도달 · 전량 청산</span><br>
+          16:52:40 &nbsp;수동 진입 시도 · <b>규칙 밖, 주문 안 나감</b>
+        </div>
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div><dt>AS</dt><dd>무제한</dd></div>
+      <div><dt>데모 확인</dt><dd>1주일</dd></div>
+      <div><dt>설치 · 세팅</dt><dd>원격 1:1</dd></div>
+      <div><dt>비용</dt><dd>상담 후</dd></div>
+    </dl>
+
+    <div class="cols" id="form">
+      <div class="box">
+        <div class="hd"><b><i class="ti ti-file-pencil"></i>신청서</b><span>모르는 칸은 비워 두셔도 됩니다</span></div>
+        <form class="form" onsubmit="return false">
+          <div class="sec"><span class="no">1</span>종목<em>뭐 할 건지</em></div>
+          <label class="k">종목</label>
+          <div class="v"><label class="opt"><input type="checkbox" checked>금 XAUUSD</label><label class="opt"><input type="checkbox">나스닥 NAS100</label><label class="opt"><input type="checkbox">유로달러 EURUSD</label><label class="opt"><input type="checkbox">달러캐나다 USDCAD</label><label class="opt"><input type="checkbox">오일</label><input class="in" placeholder="그 외" style="width:110px"></div>
+          <label class="k">봉 주기</label>
+          <div class="v"><select class="sel"><option>M15</option><option>M1</option><option>M5</option><option>M30</option><option>H1</option><option>H4</option></select></div>
+          <label class="k">브로커</label>
+          <div class="v"><input class="in w" placeholder="쓰시는 MT5 브로커 이름"></div>
+
+          <div class="sec"><span class="no">2</span>진입 타점<em>어떤 전략으로 할 건지</em></div>
+          <label class="k">본인 규칙</label>
+          <div class="v"><textarea placeholder="언제 들어가는지 평소 말로 적어 주세요."></textarea></div>
+          <label class="k">캡처</label>
+          <div class="v"><button class="btn g s" type="button">파일 붙이기</button><span class="hint">차트 캡처, 지표 설정 화면</span></div>
+
+          <div class="sec"><span class="no">3</span>리스크<em>어떻게 가져갈 건지</em></div>
+          <label class="k">1회 위험</label>
+          <div class="v"><input class="in n" value="1.0" style="width:84px"><span>% (잔고 대비)</span></div>
+          <label class="k">베팅 방식</label>
+          <div class="v"><label class="opt"><input type="radio" name="bet" checked>고정</label><label class="opt"><input type="radio" name="bet">마틴게일식</label><label class="opt"><input type="radio" name="bet">직접 설명</label></div>
+          <label class="k">손실 한도</label>
+          <div class="v"><span>하루</span><input class="in n" placeholder="%" style="width:72px"><span>전체</span><input class="in n" placeholder="%" style="width:72px"></div>
+
+          <div class="sec"><span class="no">4</span>청산</div>
+          <label class="k">손절 · 익절</label>
+          <div class="v"><input class="in w" placeholder="어디서 손절하고 어디서 익절하는지"></div>
+
+          <div class="sec"><span class="no">5</span>피하기</div>
+          <label class="k">안 들어갈 때</label>
+          <div class="v"><label class="opt"><input type="checkbox">지표 발표 앞뒤</label><label class="opt"><input type="checkbox">스프레드 넓을 때</label><label class="opt"><input type="checkbox">금요일 장 마감 전</label></div>
+
+          <div class="sec"><span class="no">6</span>알림 · 화면</div>
+          <label class="k">알림</label>
+          <div class="v"><label class="opt"><input type="checkbox" checked>텔레그램</label><label class="opt"><input type="checkbox">카카오톡</label></div>
+          <label class="k">연락받을 곳</label>
+          <div class="v"><input class="in w" placeholder="카카오톡 ID 또는 텔레그램"></div>
+
+          <div class="sendrow"><button class="btn pt" type="button">신청하기</button><span class="hint">신청하시면 먼저 연락드려 충분히 이야기합니다.</span></div>
+        </form>
+      </div>
+
+      <div>
+        <div class="box">
+          <div class="hd"><b><i class="ti ti-route"></i>받는 과정</b></div>
+          <ol class="steps">
+            <li><span class="no">1</span><div><b>충분히 이야기</b><span>규칙을 끝까지 듣고 빈 곳을 같이 채웁니다</span></div></li>
+            <li><span class="no">2</span><div><b>첨언 · 검수</b><span>원하시면 본인 방식에 맞춰 조언 정도는 드립니다</span></div></li>
+            <li><span class="no">3</span><div><b>원격으로 설치 · 세팅</b><span>고객님 PC에 MT5와 EA를 같이 설치하고 설정값까지 넣어 드립니다</span></div></li>
+            <li><span class="no">4</span><div><b>데모로 1주일</b><span>데모 계좌에서 규칙대로 도는지 같이 봅니다</span></div></li>
+            <li><span class="no">5</span><div><b>이상 없으면 납품</b><span>MT5 EA 파일 · 실계좌 전환은 고객님이 직접</span></div></li>
+          </ol>
+        </div>
+        <div class="box side-note">
+          <div class="hd"><b><i class="ti ti-tool"></i>납품 뒤에도</b></div>
+          <p>규칙이 바뀌거나 EA가 이상하면 AS 신청에 적어 주세요. 횟수 제한 없이 고쳐 드립니다. 화면을 보면서 봐야 할 일은 원격으로 들어가 같이 해결합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AS 신청 -->
+  <section class="pane" id="p-as">
+    <p class="lead">AS는 무제한입니다. 규칙이 바뀌었거나 EA가 이상하면 언제든 적어 주세요.</p>
+    <div class="box">
+      <div class="hd"><b><i class="ti ti-device-desktop-share"></i>원격 지원</b><span>설치 · 세팅 · 오류를 화면 보면서 같이 해결합니다</span></div>
+      <div class="rmt">
+        <div><span class="no">1</span><b>원격 프로그램 받기</b><span>버튼 하나로 크롬 원격 지원 화면이 열립니다. 작은 프로그램만 설치하시면 됩니다.</span><button class="btn g s" type="button" style="margin-top:10px">원격 화면 열기</button></div>
+        <div><span class="no">2</span><b>코드 만들기</b><span>"지원 받기"에서 코드 생성을 누르시면 12자리 숫자가 나옵니다.</span></div>
+        <div><span class="no">3</span><b>코드 입력하고 기다리기</b><span>오른쪽 칸에 입력하시면 바로 연락드립니다. 연결 창이 뜨면 "공유"만 누르세요.</span></div>
+        <div class="code"><b>원격 코드</b><input class="in n" placeholder="0000 0000 0000" inputmode="numeric"><button class="btn pt" type="button">연결 요청</button><span class="hint" style="margin-top:8px">비밀번호는 고객님이 직접 입력하십니다. 화면은 언제든 끊으실 수 있습니다.</span></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="box">
+        <div class="hd"><b><i class="ti ti-tool"></i>AS 신청서</b></div>
+        <form class="form" onsubmit="return false">
+          <label class="k">EA</label>
+          <div class="v"><select class="sel"><option>XAUUSD M15 EA · 11-20 납품</option><option>NAS100 M5 EA · 10-02 납품</option></select></div>
+          <label class="k">어떤 일인지</label>
+          <div class="v"><label class="opt"><input type="radio" name="t" checked>오류 · 이상 동작</label><label class="opt"><input type="radio" name="t">규칙 수정</label><label class="opt"><input type="radio" name="t">설치 · 설정</label><label class="opt"><input type="radio" name="t">기타</label></div>
+          <label class="k">언제</label>
+          <div class="v"><input class="in n" placeholder="예: 11-26 22:30 무렵" style="width:220px"></div>
+          <label class="k">내용</label>
+          <div class="v"><textarea placeholder="무슨 일이 있었는지 적어 주세요."></textarea></div>
+          <label class="k">캡처 · 로그</label>
+          <div class="v"><button class="btn g s" type="button">파일 붙이기</button><span class="hint">MT5 도구상자의 전문가 탭 캡처가 있으면 빠릅니다</span></div>
+          <div class="sendrow"><button class="btn pt" type="button">AS 신청하기</button></div>
+        </form>
+      </div>
+      <div class="box">
+        <div class="hd"><b><i class="ti ti-list-check"></i>내 AS 내역</b><span>모의 예시</span></div>
+        <div class="ov"><table class="tb n">
+          <thead><tr><th class="l">날짜</th><th class="l">EA</th><th class="l">내용</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr><td class="l">11-26</td><td class="l">XAUUSD M15</td><td class="l">규칙 수정</td><td><span class="st">진행 중</span></td></tr>
+            <tr><td class="l">11-22</td><td class="l">XAUUSD M15</td><td class="l">설치 · 설정</td><td><span class="st d">완료</span></td></tr>
+            <tr><td class="l">10-15</td><td class="l">NAS100 M5</td><td class="l">오류</td><td><span class="st d">완료</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 내 EA -->
+  <section class="pane" id="p-mine">
+    <div class="box">
+      <div class="hd"><b><i class="ti ti-cpu"></i>내 EA</b><span>모의 예시</span></div>
+      <div class="ov"><table class="tb n">
+        <thead><tr><th class="l">EA</th><th class="l">종목</th><th>봉 주기</th><th>납품일</th><th>AS</th><th class="l">상태</th></tr></thead>
+        <tbody>
+          <tr><td class="l nm">XAUUSD M15 EA</td><td class="l">XAUUSD</td><td>M15</td><td>11-20</td><td>2 회</td><td class="l"><span class="st">AS 진행 중</span></td></tr>
+          <tr><td class="l nm">NAS100 M5 EA</td><td class="l">NAS100</td><td>M5</td><td>10-02</td><td>1 회</td><td class="l"><span class="st d">사용 중</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="cols">
+      <div class="box">
+        <div class="hd"><b><i class="ti ti-checklist"></i>XAUUSD M15 EA · 데모 확인</b><span class="chip">5 / 7일</span></div>
+        <div class="prog"><i style="width:71%"></i></div>
+        <div class="ov"><table class="tb n">
+          <thead><tr><th class="l">날짜</th><th>주문</th><th class="l">진입</th><th class="l">손절 · 익절</th><th class="l">피하기</th><th class="l">확인</th></tr></thead>
+          <tbody>
+            <tr><td class="l">11-25</td><td>2</td><td class="l">규칙대로</td><td class="l">규칙대로</td><td class="l">지표 발표 앞 쉼</td><td class="l"><span class="st d">이상 없음</span></td></tr>
+            <tr><td class="l">11-24</td><td>1</td><td class="l">규칙대로</td><td class="l">규칙대로</td><td class="l">—</td><td class="l"><span class="st d">이상 없음</span></td></tr>
+            <tr><td class="l">11-23</td><td>0</td><td class="l">조건 안 옴</td><td class="l">—</td><td class="l">—</td><td class="l"><span class="st d">이상 없음</span></td></tr>
+            <tr><td class="l">11-22</td><td>3</td><td class="l">규칙대로</td><td class="l">1건 늦게 청산</td><td class="l">—</td><td class="l"><span class="st">AS로 수정</span></td></tr>
+            <tr><td class="l">11-21</td><td>1</td><td class="l">규칙대로</td><td class="l">규칙대로</td><td class="l">—</td><td class="l"><span class="st d">이상 없음</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint" style="padding:10px 16px 14px">손익이 아니라 <b>규칙대로 움직였는지</b>를 봅니다. 7일 동안 이상이 없으면 납품합니다.</p>
+      </div>
+
+      <div>
+        <div class="box">
+          <div class="hd"><b><i class="ti ti-adjustments"></i>넣어 둔 설정값</b><span>주문서 기준 · 모의 예시</span></div>
+          <div class="ov"><table class="tb n">
+            <tbody>
+              <tr><td class="l">종목 · 봉</td><td class="l">XAUUSD · M15</td></tr>
+              <tr><td class="l">1회 위험</td><td class="l">잔고의 1.0%</td></tr>
+              <tr><td class="l">베팅 방식</td><td class="l">고정</td></tr>
+              <tr><td class="l">손실 한도</td><td class="l">하루 〈%〉 · 전체 〈%〉</td></tr>
+              <tr><td class="l">피하기</td><td class="l">지표 발표 앞뒤</td></tr>
+              <tr><td class="l">알림</td><td class="l">텔레그램</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="box mt16">
+          <div class="hd"><b><i class="ti ti-download"></i>내려받기</b></div>
+          <div class="dl">
+            <a href="#" onclick="return false"><i class="ti ti-file-code"></i>EA 파일<span>.ex5</span></a>
+            <a href="#" onclick="return false"><i class="ti ti-settings"></i>설정 파일<span>.set</span></a>
+            <a href="#" onclick="return false"><i class="ti ti-file-text"></i>설치 안내서<span>PDF</span></a>
+          </div>
+        </div>
+        <div class="box mt16">
+          <div class="hd"><b><i class="ti ti-help"></i>문제가 있으면</b></div>
+          <div class="dl">
+            <a href="#as" data-go="as"><i class="ti ti-tool"></i>AS 신청<span>무제한</span></a>
+            <a href="#as" data-go="as"><i class="ti ti-device-desktop-share"></i>원격 지원<span>화면 보며 해결</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 커뮤니티 -->
+  <section class="pane" id="p-research">
+    <p class="lead">여기서는 오로지 차트만 봅니다.</p>
+    <div class="box"><div class="hd"><b><i class="ti ti-flask"></i>전략 연구</b><span>모의 예시</span></div>
+      <div class="ov"><table class="tb n"><thead><tr><th class="l">제목</th><th class="l">종목</th><th class="l">타점</th><th class="l">올린 사람</th><th>댓글</th></tr></thead><tbody>
+        <tr><td class="l nm">〈연구 글 제목〉</td><td class="l">XAUUSD</td><td class="l">이동평균선 교차</td><td class="l">회원 A</td><td>42</td></tr>
+        <tr><td class="l nm">〈연구 글 제목〉</td><td class="l">NAS100</td><td class="l">돌파</td><td class="l">회원 B</td><td>27</td></tr>
+        <tr><td class="l nm">〈연구 글 제목〉</td><td class="l">EURUSD</td><td class="l">청산</td><td class="l">회원 E</td><td>19</td></tr>
+      </tbody></table></div></div>
+  </section>
+  <section class="pane" id="p-share">
+    <div class="box"><div class="hd"><b><i class="ti ti-share"></i>전략 공유</b><span>모의 예시</span></div>
+      <div class="ov"><table class="tb n"><thead><tr><th class="l">제목</th><th class="l">종목</th><th class="l">올린 사람</th><th>댓글</th></tr></thead><tbody>
+        <tr><td class="l nm">〈공유 글 제목〉</td><td class="l">USOIL</td><td class="l">회원 D</td><td>11</td></tr>
+        <tr><td class="l nm">〈공유 글 제목〉</td><td class="l">NAS100</td><td class="l">회원 F</td><td>8</td></tr>
+      </tbody></table></div></div>
+  </section>
+  <section class="pane" id="p-rank">
+    <div class="box"><div class="hd"><b><i class="ti ti-trophy"></i>순위</b><span>데모 기록 공개 · 모의 예시</span></div>
+      <div class="ov"><table class="tb n"><thead><tr><th class="l">순위</th><th class="l">이름</th><th class="l">종목</th><th>봉 주기</th><th>데모 기간</th><th>거래 수</th><th>규칙 지킨 비율</th><th>최대 낙폭</th></tr></thead><tbody>
+        <tr><td class="l"><span class="rk t">1</span></td><td class="l nm">회원 A</td><td class="l">XAUUSD</td><td>M15</td><td>12 주</td><td>214</td><td>100.0 %</td><td>4.1 %</td></tr>
+        <tr><td class="l"><span class="rk">2</span></td><td class="l nm">회원 B</td><td class="l">NAS100</td><td>M5</td><td>9 주</td><td>388</td><td>99.2 %</td><td>5.6 %</td></tr>
+        <tr><td class="l"><span class="rk">3</span></td><td class="l nm">회원 C</td><td class="l">XAUUSD</td><td>H1</td><td>16 주</td><td>97</td><td>100.0 %</td><td>6.3 %</td></tr>
+        <tr><td class="l"><span class="rk">4</span></td><td class="l nm">회원 D</td><td class="l">USOIL</td><td>M30</td><td>7 주</td><td>131</td><td>98.5 %</td><td>5.9 %</td></tr>
+      </tbody></table></div></div>
+    <p class="note">순위 기준은 대표 확인 전</p>
+  </section>
+  <section class="pane" id="p-intv">
+    <div class="box"><div class="hd"><b><i class="ti ti-microphone"></i>1등 인터뷰</b><span>모의 예시</span></div>
+      <p style="padding:22px">〈인터뷰 제목〉 · 회원 A · XAUUSD M15 · 데모 12 주</p></div>
+  </section>
+  <section class="pane" id="p-board">
+    <div class="box"><div class="hd"><b><i class="ti ti-messages"></i>게시판</b><button class="btn g s" type="button">글쓰기</button></div>
+      <div class="ov"><table class="tb n"><thead><tr><th class="l">제목</th><th class="l">글쓴이</th><th>댓글</th><th>시간</th></tr></thead><tbody>
+        <tr><td class="l nm">〈글 제목〉</td><td class="l">회원 C</td><td>14</td><td>09:12</td></tr>
+        <tr><td class="l nm">〈글 제목〉</td><td class="l">회원 A</td><td>31</td><td>08:40</td></tr>
+        <tr><td class="l nm">〈글 제목〉</td><td class="l">회원 E</td><td>22</td><td>어제</td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <p class="note">화면 시안 · 버튼은 동작하지 않음 · 수익 보장 없음 · 해외선물, CFD 는 원금 이상 손실 가능</p>
+  </div>
+</div>
+
+<aside class="watch n">
+  <div class="hd">관심 종목<span>모의 시세</span></div>
+  <table>
+    <thead><tr><th>종목</th><th>가격</th><th>등락</th></tr></thead>
+    <tbody>
+      <tr><td><b>XAUUSD</b><small>금</small></td><td>4128.21</td><td class="u">+0.42%</td></tr>
+      <tr><td><b>NAS100</b><small>나스닥 100</small></td><td>25412.3</td><td class="d">-0.31%</td></tr>
+      <tr><td><b>EURUSD</b><small>유로 / 달러</small></td><td>1.17100</td><td class="u">+0.08%</td></tr>
+      <tr><td><b>USDCAD</b><small>달러 / 캐나다달러</small></td><td>1.36842</td><td class="d">-0.12%</td></tr>
+      <tr><td><b>USOIL</b><small>WTI 원유</small></td><td>61.84</td><td class="d">-0.65%</td></tr>
+    </tbody>
+  </table>
+  <div class="sec2">
+    <h5>내 EA</h5>
+    <ul><li>XAUUSD M15 EA<span>AS 진행 중</span></li><li>NAS100 M5 EA<span>사용 중</span></li></ul>
+  </div>
+  <div class="sec2">
+    <h5>게시판 새 글</h5>
+    <ul><li>〈글 제목〉<span>09:12</span></li><li>〈글 제목〉<span>08:40</span></li></ul>
+  </div>
+</aside>
+</div>
+
+<script>
+const T={home:["홈",""],order:["자동매매 제작 신청","자동매매"],as:["AS 신청","자동매매"],mine:["내 EA","자동매매"],research:["전략 연구","커뮤니티"],share:["전략 공유","커뮤니티"],rank:["순위","커뮤니티"],intv:["인터뷰","커뮤니티"],board:["게시판","커뮤니티"]};
+function go(p){if(!T[p])p="home";
+  document.querySelectorAll(".pane").forEach(e=>e.classList.toggle("on",e.id==="p-"+p));
+  document.querySelectorAll(".grp a").forEach(e=>e.classList.toggle("on",e.dataset.p===p));
+  document.getElementById("ttl").textContent=T[p][0];document.getElementById("crumb").textContent=T[p][1];window.scrollTo(0,0);if(p==="order")chart();}
+document.querySelectorAll("[data-p],[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const p=a.dataset.p||a.dataset.go;go(p);history.replaceState(null,"","#"+p);}));
+document.getElementById("goform").addEventListener("click",e=>{e.preventDefault();document.getElementById("form").scrollIntoView({behavior:"smooth"});});
+
+/* 모의 차트 */
+const F="12px 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif";
+function candles(){let s=20261127;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+  const a=[];let p=4150;for(let i=0;i<260;i++){const o=p,c=o+(r()-.5)*7+Math.sin(i/19)*1.1-.1,h=Math.max(o,c)+r()*3.2,l=Math.min(o,c)-r()*3.2;a.push({o,h,l,c});p=c;}
+  const d=4128.21-a[a.length-1].c;a.forEach(k=>{k.o+=d;k.h+=d;k.l+=d;k.c+=d;});return a;}
+const ALL=candles();
+const LINES=[[4131.83,"익절 자리","#f23645",-1],[4127.10,"진입","#5d606b",-1],[4117.40,"손절 자리","#2962ff",1]];
+function chart(){
+  const el=document.getElementById("chart"),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  const R=64,B=22,cw=W<500?6:8,n=Math.min(ALL.length-20,Math.floor((W-R-4)/cw)),v=ALL.slice(ALL.length-n);
+  let lo=Math.min(...v.map(k=>k.l),4114),hi=Math.max(...v.map(k=>k.h),4135);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const y=p=>Math.round((hi-p)/(hi-lo)*(H-B))+.5,x=i=>i*cw+cw/2+1;let s="";
+  const step=[2,5,10,20].find(t=>(hi-lo)/t<8)||20;
+  for(let p=Math.ceil(lo/step)*step;p<hi;p+=step){
+    s+=`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="#1f2430"/><text x="${W-R+10}" y="${y(p)+4}" fill="#787b86">${p.toFixed(2)}</text>`;}
+  for(let i=n-1;i>=0;i-=16){const m=(17*60+15)-(n-1-i)*15,mm=((m%1440)+1440)%1440;
+    s+=`<text x="${x(i)-14}" y="${H-6}" fill="#787b86">${String(Math.floor(mm/60)).padStart(2,"0")}:${String(mm%60).padStart(2,"0")}</text>`;}
+  v.forEach((k,i)=>{const up=k.c>=k.o,c=up?"#f23645":"#2962ff",t=y(Math.max(k.o,k.c)),b=Math.max(1,Math.abs(y(k.o)-y(k.c)));
+    s+=`<line x1="${x(i)+.5}" x2="${x(i)+.5}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${c}"/><rect x="${x(i)-(cw>6?2:1.5)}" y="${t}" width="${cw>6?5:4}" height="${b}" fill="${c}"/>`;});
+  LINES.forEach(([p,t,c,dir])=>{const ry=dir<0?y(p)-20:y(p)+3;s+=`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="${c}" stroke-dasharray="5 4"/><rect x="8" y="${ry}" width="${t.length*12+14}" height="18" rx="3" fill="${c}"/><text x="15" y="${ry+13}" fill="#fff" font-weight="600">${t}</text><rect x="${W-R+2}" y="${y(p)-9}" width="${R-4}" height="18" rx="3" fill="${c}"/><text x="${W-R+9}" y="${y(p)+4}" fill="#fff" font-weight="600">${p.toFixed(2)}</text>`;});
+  el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.style.font=F;el.innerHTML=s;
+}
+new ResizeObserver(chart).observe(document.getElementById("chart"));
+go(location.hash.slice(1));
+</script>
+</body>
+</html>
