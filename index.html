@@ -325,8 +325,8 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
         <svg id="chart" role="img" aria-label="익절 자리, 진입, 손절 자리가 그어진 모의 차트"></svg>
         <div class="log n">
           14:45:00 &nbsp;규칙 충족 · <b>매수 진입 4127.10</b><br>
-          17:15:00 &nbsp;<span class="u">익절 자리 4131.83 도달 · 전량 청산</span><br>
-          16:52:40 &nbsp;수동 진입 시도 · <b>규칙 밖, 주문 안 나감</b>
+          16:52:40 &nbsp;수동 진입 시도 · <b>규칙 밖, 주문 안 나감</b><br>
+          17:15:00 &nbsp;<span class="u">익절 자리 4131.83 도달 · 전량 청산</span>
         </div>
       </div>
     </div>
@@ -585,9 +585,16 @@ document.getElementById("goform").addEventListener("click",e=>{e.preventDefault(
 
 /* 모의 차트 */
 const F="12px 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif";
+/* 흐름: 14:45 진입 → 눌림(손절 자리 위에서 멈춤) → 17:15 익절 자리 도달 → 청산. 마지막 봉 17:45 */
+const N=240,E=N-13,TP=N-3;
 function candles(){let s=20261127;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
-  const a=[];let p=4150;for(let i=0;i<260;i++){const o=p,c=o+(r()-.5)*7+Math.sin(i/19)*1.1-.1,h=Math.max(o,c)+r()*3.2,l=Math.min(o,c)-r()*3.2;a.push({o,h,l,c});p=c;}
-  const d=4128.21-a[a.length-1].c;a.forEach(k=>{k.o+=d;k.h+=d;k.l+=d;k.c+=d;});return a;}
+  const a=[];let p=4121;
+  for(let i=0;i<E;i++){const base=4121+Math.sin(i/14)*6,w=Math.max(0,(i-(E-20))/20),tgt=(1-w)*base+w*4125.6;
+    const o=p,c=o+(tgt-o)*.15+(r()-.5)*4.5,h=Math.max(o,c)+r()*2.2,l=Math.min(o,c)-r()*2.2;a.push({o,h,l,c});p=c;}
+  const post=[4127.6,4126.0,4124.4,4123.1,4123.9,4125.2,4126.8,4128.3,4129.6,4130.4,4131.3,4129.6,4128.21];
+  post.forEach((c,j)=>{const i=E+j,o=p;let h=Math.max(o,c)+r()*1.2,l=Math.max(4121.2,Math.min(o,c)-r()*1.2);
+    if(i===TP)h=4132.2;else h=Math.min(h,4131.4);a.push({o,h,l,c});p=c;});
+  return a;}
 const ALL=candles();
 const LINES=[[4131.83,"익절 자리","#f23645",-1],[4127.10,"진입","#5d606b",-1],[4117.40,"손절 자리","#2962ff",1]];
 function chart(){
@@ -598,11 +605,12 @@ function chart(){
   const step=[2,5,10,20].find(t=>(hi-lo)/t<8)||20;
   for(let p=Math.ceil(lo/step)*step;p<hi;p+=step){
     s+=`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="#1f2430"/><text x="${W-R+10}" y="${y(p)+4}" fill="#787b86">${p.toFixed(2)}</text>`;}
-  for(let i=n-1;i>=0;i-=16){const m=(17*60+15)-(n-1-i)*15,mm=((m%1440)+1440)%1440;
+  for(let i=n-1;i>=0;i-=16){const m=(17*60+45)-(n-1-i)*15,mm=((m%1440)+1440)%1440;
     s+=`<text x="${x(i)-14}" y="${H-6}" fill="#787b86">${String(Math.floor(mm/60)).padStart(2,"0")}:${String(mm%60).padStart(2,"0")}</text>`;}
   v.forEach((k,i)=>{const up=k.c>=k.o,c=up?"#f23645":"#2962ff",t=y(Math.max(k.o,k.c)),b=Math.max(1,Math.abs(y(k.o)-y(k.c)));
     s+=`<line x1="${x(i)+.5}" x2="${x(i)+.5}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${c}"/><rect x="${x(i)-(cw>6?2:1.5)}" y="${t}" width="${cw>6?5:4}" height="${b}" fill="${c}"/>`;});
-  LINES.forEach(([p,t,c,dir])=>{const ry=dir<0?y(p)-20:y(p)+3;s+=`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="${c}" stroke-dasharray="5 4"/><rect x="8" y="${ry}" width="${t.length*12+14}" height="18" rx="3" fill="${c}"/><text x="15" y="${ry+13}" fill="#fff" font-weight="600">${t}</text><rect x="${W-R+2}" y="${y(p)-9}" width="${R-4}" height="18" rx="3" fill="${c}"/><text x="${W-R+9}" y="${y(p)+4}" fill="#fff" font-weight="600">${p.toFixed(2)}</text>`;});
+  const xs=Math.max(0,x(E-(ALL.length-n))-cw/2),xe=x(TP-(ALL.length-n))+cw/2;
+  LINES.forEach(([p,t,c,dir])=>{const ry=dir<0?y(p)-20:y(p)+3,lw=t.length*12+14,lx=Math.max(4,xs-lw-4);s+=`<line x1="${xs}" x2="${xe}" y1="${y(p)}" y2="${y(p)}" stroke="${c}" stroke-dasharray="5 4"/><line x1="${xe}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="${c}" stroke-opacity=".35" stroke-dasharray="2 4"/><rect x="${lx}" y="${ry}" width="${lw}" height="18" rx="3" fill="${c}"/><text x="${lx+7}" y="${ry+13}" fill="#fff" font-weight="600">${t}</text><rect x="${W-R+2}" y="${y(p)-9}" width="${R-4}" height="18" rx="3" fill="${c}"/><text x="${W-R+9}" y="${y(p)+4}" fill="#fff" font-weight="600">${p.toFixed(2)}</text>`;});
   el.setAttribute("viewBox",`0 0 ${W} ${H}`);el.style.font=F;el.innerHTML=s;
 }
 new ResizeObserver(chart).observe(document.getElementById("chart"));
