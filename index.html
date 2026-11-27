@@ -167,6 +167,21 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 .mt16{margin-top:16px}
 .two2{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:1180px){.why{grid-template-columns:1fr}.why .copy{border-right:0;border-bottom:1px solid var(--rule)}.two2{grid-template-columns:1fr}}
+/* 증권사 고르기 */
+[hidden]{display:none!important}
+.dd{width:100%;max-width:420px}
+.dd-b{width:100%;height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;border:1px solid var(--rule2);border-radius:6px;background:var(--pane);cursor:pointer;text-align:left}
+.dd-b .ti{color:var(--dim);transition:transform .2s}
+.dd-b[aria-expanded="true"]{border-color:var(--hi)}
+.dd-b[aria-expanded="true"] .ti{transform:rotate(180deg)}
+.dd-l{max-height:0;overflow:hidden;margin-top:4px;border:1px solid transparent;border-radius:6px;background:var(--pane);transition:max-height .28s ease,border-color .28s}
+.dd-l.on{max-height:340px;overflow-y:auto;border-color:var(--rule2)}
+.dd-l button{display:block;width:100%;padding:10px 12px;border:0;background:none;text-align:left;cursor:pointer;font-size:14px}
+.dd-l button+button{border-top:1px solid var(--rule)}
+.dd-l button:hover,.dd-l button.sel{background:var(--soft);font-weight:700;color:var(--hi)}
+.dd-h{padding:8px 12px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--rule)}
+.dd .in{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.dd-l,.dd-b .ti{transition:none}}
 /* 내 EA */
 .prog{height:4px;background:var(--soft)}
 .prog i{display:block;height:100%;background:var(--hi)}
@@ -348,7 +363,26 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
           <label class="k">봉 주기</label>
           <div class="v"><select class="sel"><option>M15</option><option>M1</option><option>M5</option><option>M30</option><option>H1</option><option>H4</option></select></div>
           <label class="k">브로커</label>
-          <div class="v"><input class="in w" placeholder="지금 쓰시는 MT5 증권사 이름 (모르면 비워 두세요)"><span class="hint">증권사마다 종목 이름, 서버 시간, 최소 주문 단위가 달라서 여쭙니다. 증권사 추천은 하지 않습니다.</span></div>
+          <div class="v"><div class="dd" id="bk">
+            <button type="button" class="dd-b" id="bk-b" aria-expanded="false"><span id="bk-v">쓰시는 증권사를 골라 주세요</span><i class="ti ti-chevron-down"></i></button>
+            <div class="dd-l" id="bk-l" role="listbox">
+              <div class="dd-h">이름순 · 추천 아님</div>
+              <button type="button" role="option">Admirals</button>
+              <button type="button" role="option">Darwinex</button>
+              <button type="button" role="option">Exness</button>
+              <button type="button" role="option">FP Markets</button>
+              <button type="button" role="option">Fusion Markets</button>
+              <button type="button" role="option">IC Markets</button>
+              <button type="button" role="option">Pepperstone</button>
+              <button type="button" role="option">RoboForex</button>
+              <button type="button" role="option">Tickmill</button>
+              <button type="button" role="option">Vantage</button>
+              <button type="button" role="option">XM</button>
+              <button type="button" role="option" data-other="1">그 외 · 직접 적기</button>
+              <button type="button" role="option">아직 없음 · 모름</button>
+            </div>
+            <input class="in w" id="bk-o" placeholder="증권사 이름" hidden>
+          </div><span class="hint">증권사마다 종목 이름, 서버 시간, 최소 주문 단위가 달라서 여쭙니다. 목록은 많이 쓰는 곳을 이름순으로 둔 것이고, 추천이 아닙니다.</span></div>
 
           <div class="sec"><span class="no">2</span>진입 타점<em>어떤 전략으로 할 건지</em></div>
           <label class="k">본인 규칙</label>
@@ -582,6 +616,14 @@ function go(p){if(!T[p])p="home";
   document.getElementById("ttl").textContent=T[p][0];document.getElementById("crumb").textContent=T[p][1];window.scrollTo(0,0);if(p==="order")chart();}
 document.querySelectorAll("[data-p],[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const p=a.dataset.p||a.dataset.go;go(p);history.replaceState(null,"","#"+p);}));
 document.getElementById("goform").addEventListener("click",e=>{e.preventDefault();document.getElementById("form").scrollIntoView({behavior:"smooth"});});
+
+/* 증권사 고르기 */
+(()=>{const b=document.getElementById("bk-b"),l=document.getElementById("bk-l"),v=document.getElementById("bk-v"),o=document.getElementById("bk-o");
+  const set=on=>{l.classList.toggle("on",on);b.setAttribute("aria-expanded",on);};
+  b.addEventListener("click",()=>set(!l.classList.contains("on")));
+  l.querySelectorAll("button").forEach(x=>x.addEventListener("click",()=>{l.querySelectorAll("button").forEach(y=>y.classList.remove("sel"));x.classList.add("sel");
+    v.textContent=x.textContent;o.hidden=!x.dataset.other;if(x.dataset.other)o.focus();set(false);}));
+  document.addEventListener("click",e=>{if(!document.getElementById("bk").contains(e.target))set(false);});})();
 
 /* 모의 차트 */
 const F="12px 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif";
