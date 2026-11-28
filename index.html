@@ -255,6 +255,9 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 .qnav{display:flex;gap:8px;margin-top:20px}
 .qnav .btn[disabled]{opacity:.4;cursor:default}
 @media(max-width:760px){.s0{padding:28px 20px}.s0 h2{font-size:21px}.sq{padding:18px 16px}.pick.risk button{min-width:0;flex:1}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hint.err{color:var(--up)}
+.hint.ok{color:var(--pt);font-weight:600}
 /* 견적 · 결제 */
 .pay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .quote{padding:16px 18px;border-right:1px solid var(--rule)}
@@ -422,12 +425,13 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
           <textarea id="q-rule" placeholder="평소 말로 적어 주세요. 예) 금 15분봉, 20이평 위에서 RSI 30 아래로 갔다 올라오면 매수. 손절은 직전 저점 아래."></textarea>
           <label class="opt"><input type="checkbox" id="q-demo">규칙이 아직 없어요 · 예시 설정으로 데모부터 볼게요</label>
           <input class="in" id="q-mail" type="email" placeholder="답장 받을 이메일">
+          <p class="hint err" id="q-err"></p>
         </div>
         <div class="qs qdone" data-q="4" hidden>
           <i class="ti ti-circle-check"></i>
           <h3>신청 받았습니다</h3>
           <p>적어 주신 내용이 대표에게 바로 전달됐습니다. 확인 메일과 사용법 안내서를 이메일로 보내 드렸습니다. 하루 안에 연락드립니다.</p>
-          <p class="hint">화면 시안이라 실제로 보내지는 않습니다.</p>
+          <p class="hint" id="q-id"></p>
           <a class="btn g" href="#order" data-go="order">더 자세히 적기 (상세 신청서)</a>
         </div>
         <div class="qnav" id="q-nav"><button type="button" class="btn g" id="q-back">이전</button><button type="button" class="btn pt" id="q-next" disabled>다음</button></div>
@@ -508,7 +512,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
     <div class="cols" id="form">
       <div class="box">
         <div class="hd"><b><i class="ti ti-file-pencil"></i>신청서</b><span>모르는 칸은 비워 두셔도 됩니다</span></div>
-        <form class="form" onsubmit="return false">
+        <form class="form" id="order-form" onsubmit="return false">
           <div class="sec"><span class="no">1</span>종목<em>뭐 할 건지</em></div>
           <label class="k">종목</label>
           <div class="v"><label class="opt"><input type="checkbox" checked>금 XAUUSD</label><label class="opt"><input type="checkbox">나스닥 NAS100</label><label class="opt"><input type="checkbox">유로달러 EURUSD</label><label class="opt"><input type="checkbox">달러캐나다 USDCAD</label><label class="opt"><input type="checkbox">오일</label><input class="in" placeholder="그 외" style="width:110px"></div>
@@ -561,10 +565,13 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
           <div class="sec"><span class="no">6</span>알림 · 화면</div>
           <label class="k">알림</label>
           <div class="v"><label class="opt"><input type="checkbox" checked>텔레그램</label><label class="opt"><input type="checkbox">카카오톡</label></div>
+          <label class="k">이메일</label>
+          <div class="v"><input class="in w" type="email" data-mail placeholder="확인 메일 받을 주소 (꼭 적어 주세요)"></div>
           <label class="k">연락받을 곳</label>
-          <div class="v"><input class="in w" placeholder="카카오톡 ID 또는 텔레그램"></div>
+          <div class="v"><input class="in w" placeholder="카카오톡 ID 또는 텔레그램 (선택)"></div>
+          <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <div class="sendrow"><button class="btn pt" type="button">신청하기</button><span class="hint">신청하시면 먼저 연락드려 충분히 이야기합니다.</span></div>
+          <div class="sendrow"><button class="btn pt" type="button" data-send="order">신청하기</button><span class="hint" data-msg>신청하시면 먼저 연락드려 충분히 이야기합니다. 비밀번호·계좌번호는 적지 마세요.</span></div>
         </form>
       </div>
 
@@ -633,7 +640,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
     <div class="cols">
       <div class="box">
         <div class="hd"><b><i class="ti ti-tool"></i>AS 신청서</b></div>
-        <form class="form" onsubmit="return false">
+        <form class="form" id="as-form" onsubmit="return false">
           <label class="k">EA</label>
           <div class="v"><select class="sel"><option>XAUUSD M15 EA · 11-20 납품</option><option>NAS100 M5 EA · 10-02 납품</option></select></div>
           <label class="k">어떤 일인지</label>
@@ -644,7 +651,10 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
           <div class="v"><textarea placeholder="무슨 일이 있었는지 적어 주세요."></textarea></div>
           <label class="k">캡처 · 로그</label>
           <div class="v"><button class="btn g s" type="button">파일 붙이기</button><span class="hint">MT5 도구상자의 전문가 탭 캡처가 있으면 빠릅니다</span></div>
-          <div class="sendrow"><button class="btn pt" type="button">AS 신청하기</button></div>
+          <label class="k">이메일</label>
+          <div class="v"><input class="in w" type="email" data-mail placeholder="답장 받을 주소"></div>
+          <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="sendrow"><button class="btn pt" type="button" data-send="as">AS 신청하기</button><span class="hint" data-msg></span></div>
         </form>
       </div>
       <div class="box">
@@ -828,6 +838,46 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 
 <script>
 const T={home:["홈",""],order:["TST 자동매매 제작 신청","자동매매"],as:["AS 신청","자동매매"],mine:["내 EA","자동매매"],research:["전략 연구","커뮤니티"],share:["전략 공유","커뮤니티"],rank:["순위","커뮤니티"],intv:["인터뷰","커뮤니티"],board:["게시판","커뮤니티"]};
+/* 보내기 — 구글 앱스스크립트 주소를 받으면 API_URL 에 넣는다. 비어 있으면 화면만 넘어감(시안) */
+const API_URL="";
+async function tstSend(type,mail,fields,hp){
+  if(!API_URL)return {ok:true,mock:true};
+  try{
+    const r=await fetch(API_URL,{method:"POST",body:JSON.stringify({type,mail,fields,hp:hp||""})});
+    return await r.json();
+  }catch(e){return {ok:false,error:"net"}}
+}
+const SEND_ERR={mail:"이메일 주소를 확인해 주세요.",wait:"방금 보내셨습니다. 1분 뒤에 다시 눌러 주세요.",net:"인터넷 연결을 확인하고 다시 눌러 주세요.",server:"잠시 문제가 생겼습니다. 조금 뒤 다시 눌러 주세요."};
+/* 신청서 칸을 "칸 이름: 값" 목록으로 읽는다 */
+function formFields(f){
+  const out=[];let k="";
+  [...f.children].forEach(el=>{
+    if(el.classList.contains("k")){k=el.textContent.trim();return}
+    if(el.classList.contains("sec")){k="";return}
+    if(!el.classList.contains("v")||!k)return;
+    const vals=[];
+    el.querySelectorAll("input,select,textarea").forEach(x=>{
+      if(x.type==="checkbox"||x.type==="radio"){if(x.checked)vals.push(x.closest("label").textContent.trim());return}
+      if(x.tagName==="SELECT"){vals.push(x.options[x.selectedIndex].text);return}
+      if(x.hidden||x.type==="email")return;
+      if(!x.value.trim())return;
+      const pv=x.previousElementSibling,nx=x.nextElementSibling;
+      vals.push((pv&&pv.tagName==="SPAN"?pv.textContent.trim()+" ":"")+x.value.trim()+(nx&&nx.tagName==="SPAN"&&/^%/.test(nx.textContent)?nx.textContent.trim():""));
+    });
+    const dd=el.querySelector(".dd-b span");if(dd&&!/골라 주세요/.test(dd.textContent))vals.unshift(dd.textContent.trim());
+    if(vals.length)out.push([k,vals.join(" · ")]);
+  });
+  return out;
+}
+document.querySelectorAll("[data-send]").forEach(b=>b.addEventListener("click",async()=>{
+  const f=b.closest("form"),msg=f.querySelector("[data-msg]"),mail=(f.querySelector("[data-mail]").value||"").trim();
+  if(!/.+@.+\..+/.test(mail)){msg.className="hint err";msg.textContent=SEND_ERR.mail;f.querySelector("[data-mail]").focus();return}
+  b.disabled=true;const t=b.textContent;b.textContent="보내는 중…";
+  const r=await tstSend(b.dataset.send,mail,formFields(f),f.querySelector(".hp").value);
+  b.disabled=false;b.textContent=t;
+  if(r.ok){msg.className="hint ok";msg.textContent=r.mock?"화면 시안이라 실제로 보내지는 않았습니다.":"받았습니다. 접수 번호 "+r.id+" · 확인 메일을 보냈습니다."}
+  else{msg.className="hint err";msg.textContent=SEND_ERR[r.error]||SEND_ERR.server}
+}));
 /* 첫 화면 질문 3개 */
 (function(){
   const $=id=>document.getElementById(id);
@@ -859,12 +909,21 @@ const T={home:["홈",""],order:["TST 자동매매 제작 신청","자동매매"]
   sq.querySelectorAll(".pick").forEach(g=>g.addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b)return;
     g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
-    ans[g.dataset.k]=b.textContent;riskText();next.disabled=!ok();
+    ans[g.dataset.k]=b.dataset.pct?b.querySelector("b").textContent+" · 계좌의 "+b.dataset.pct+"%":b.textContent;riskText();next.disabled=!ok();
   }));
   $("q-bal").addEventListener("input",e=>{const n=bal();e.target.value=n?won(n):"";riskText();next.disabled=!ok()});
   ["q-rule","q-demo","q-mail"].forEach(id=>$(id).addEventListener("input",()=>next.disabled=!ok()));
   $("q-demo").addEventListener("change",()=>next.disabled=!ok());
-  next.onclick=()=>{if(!ok())return;q++;show()};
+  next.onclick=async()=>{
+    if(!ok())return;
+    if(q===3){
+      const fields=[["종목",ans.sym],["한 번 질 때",ans.risk+" · 계좌 "+$("q-bal").value+"원"],["규칙",$("q-rule").value.trim()||"없음"],["예시 설정으로 데모",$("q-demo").checked?"예":"아니요"]];
+      next.disabled=true;next.textContent="보내는 중…";
+      const r=await tstSend("quick",$("q-mail").value.trim(),fields);
+      if(!r.ok){next.disabled=false;next.textContent="신청하기";$("q-err").textContent=SEND_ERR[r.error]||SEND_ERR.server;return}
+      $("q-err").textContent="";$("q-id").textContent=r.mock?"화면 시안이라 실제로 보내지는 않습니다.":"접수 번호 "+r.id;
+    }
+    q++;show()};
   back.onclick=()=>{if(q>1){q--;show()}};
   riskText();
 })();
