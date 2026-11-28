@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>온리차트</title>
+<title>TST 터틀 시스템 트레이딩</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -32,7 +32,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* 왼쪽 메뉴 */
 .side{position:sticky;top:0;height:100dvh;background:var(--side);color:var(--sidetx);display:flex;flex-direction:column;overflow:auto}
 .logo{display:flex;align-items:center;gap:10px;height:64px;padding:0 22px;font-weight:700;font-size:16px;color:#fff;flex:none;border-bottom:1px solid #22252c}
-.logo span{display:flex;flex-direction:column;line-height:1.25;letter-spacing:-.01em}
+.logo span{display:flex;flex-direction:column;line-height:1.2;font-size:17px;font-weight:800;letter-spacing:.06em}
+.logo .mark{width:34px;height:26px;flex:none}
 .logo small{font-size:11px;font-weight:500;color:var(--sidetx);letter-spacing:0}
 .logo i{width:10px;height:20px;background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(var(--pt),var(--pt)) center 4px/10px 10px no-repeat}
 .grp{padding:18px 12px 4px}
@@ -313,7 +314,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 <div class="app">
 
 <aside class="side">
-  <div class="logo"><i></i><span>온리차트<small>자동매매 제작 · 트레이더 커뮤니티</small></span></div>
+  <div class="logo"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#2962ff" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#2962ff"/><rect x="13" y="10.8" width="2" height="3.6" fill="#2962ff"/><rect x="18" y="12.6" width="2" height="2.6" fill="#2962ff"/></svg><span>TST<small>터틀 시스템 트레이딩</small></span></div>
   <div class="grp">
     <a href="#home" class="on" data-p="home"><span><i class="ti ti-home"></i>홈</span></a>
   </div>
@@ -727,7 +728,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 </div>
 
 <script>
-const T={home:["홈",""],order:["온리차트 자동매매 제작 신청","자동매매"],as:["AS 신청","자동매매"],mine:["내 EA","자동매매"],research:["전략 연구","커뮤니티"],share:["전략 공유","커뮤니티"],rank:["순위","커뮤니티"],intv:["인터뷰","커뮤니티"],board:["게시판","커뮤니티"]};
+const T={home:["홈",""],order:["TST 자동매매 제작 신청","자동매매"],as:["AS 신청","자동매매"],mine:["내 EA","자동매매"],research:["전략 연구","커뮤니티"],share:["전략 공유","커뮤니티"],rank:["순위","커뮤니티"],intv:["인터뷰","커뮤니티"],board:["게시판","커뮤니티"]};
 function go(p){if(!T[p])p="home";
   document.querySelectorAll(".pane").forEach(e=>e.classList.toggle("on",e.id==="p-"+p));
   document.querySelectorAll(".grp a").forEach(e=>e.classList.toggle("on",e.dataset.p===p));
