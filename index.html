@@ -9,14 +9,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 트레이딩뷰 + 밸리 AI 한 방울. 색 값 = 트레이딩뷰 실측(#131722 · #2a2e39 · #d1d4dc · #2962ff · #f23645).
-   기본색 = 먹색 #131722 와 옅은 단계, 포인트 = 파랑 #2962ff 은 신청 버튼에만. 차트는 트뷰 다크.
+   기본색 = 먹색 #131722 와 옅은 단계, 포인트 = 은은한 초록 #3e6e5c(터틀) — 신청 버튼·AI 표시에만. 차트 봉 색(빨강·파랑)은 그대로. 차트는 트뷰 다크.
    모서리: 상자 6px · 버튼/입력 6px · 작은 표시 4px. 초록·주황·금색 없음 */
 :root{
   --bg:#f0f3fa; --pane:#fff; --rule:#e0e3eb; --rule2:#d1d4dc;
   --tx:#2a2e39; --hi:#131722; --dim:#6a6d78; --mute:#9598a1;
   --ink:#131722; --ink2:#000; --soft:#f0f3fa;
   --side:#131722; --side2:#2a2e39; --sidetx:#b2b5be;
-  --up:#f23645; --dn:#2962ff; --pt:#2962ff;
+  --up:#f23645; --dn:#2962ff; --pt:#3e6e5c; --pt-soft:#e8f0ec;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -191,7 +191,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 .ai-q ol{margin:6px 0 0 18px;padding:0;color:var(--tx)}
 .ai-q li+li{margin-top:3px}
 .ai-act{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
-.ai-tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:4px;background:#e9efff;color:var(--pt);font-size:11px;font-weight:800}
+.ai-tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:4px;background:var(--pt-soft);color:var(--pt);font-size:11px;font-weight:800}
 .typing{display:inline-flex;gap:4px;padding:4px 0}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:tp 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -314,7 +314,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 <div class="app">
 
 <aside class="side">
-  <div class="logo"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#2962ff" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#2962ff"/><rect x="13" y="10.8" width="2" height="3.6" fill="#2962ff"/><rect x="18" y="12.6" width="2" height="2.6" fill="#2962ff"/></svg><span>TST<small>터틀 시스템 트레이딩</small></span></div>
+  <div class="logo"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg><span>TST<small>터틀 시스템 트레이딩</small></span></div>
   <div class="grp">
     <a href="#home" class="on" data-p="home"><span><i class="ti ti-home"></i>홈</span></a>
   </div>
