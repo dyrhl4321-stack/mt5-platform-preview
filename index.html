@@ -169,6 +169,59 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 .mt16{margin-top:16px}
 .two2{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:1180px){.why{grid-template-columns:1fr}.why .copy{border-right:0;border-bottom:1px solid var(--rule)}.two2{grid-template-columns:1fr}}
+/* AI 도우미 (규칙 정리 · 설치 · AS · 백테스트) */
+.ai .hd b .ti{color:var(--pt)}
+.ai-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.ai-in{padding:16px 18px;border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.ai-in .k{font-size:13px;color:var(--dim);margin-bottom:6px}
+.ai-in textarea{min-height:150px;flex:1}
+.ai-out{padding:16px 18px;min-width:0;background:#fafbfe}
+.ai-empty{height:100%;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:13.5px;text-align:center}
+.ai-empty .ti{font-size:24px}
+.ai-note{padding:10px 18px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--dim)}
+.ai-tb{width:100%;border-collapse:collapse;font-size:13.5px}
+.ai-tb th{width:92px;text-align:left;vertical-align:top;padding:7px 10px 7px 0;color:var(--dim);font-weight:600;white-space:nowrap}
+.ai-tb td{padding:7px 0;color:var(--hi);border-bottom:1px solid var(--rule)}
+.ai-tb tr:first-child td{border-top:1px solid var(--rule)}
+.ai-tb th{border-bottom:1px solid var(--rule)}
+.ai-tb tr:first-child th{border-top:1px solid var(--rule)}
+.ai-q{margin-top:12px;font-size:13.5px}
+.ai-q b{display:flex;align-items:center;gap:6px;color:var(--hi);font-weight:800}
+.ai-q ol{margin:6px 0 0 18px;padding:0;color:var(--tx)}
+.ai-q li+li{margin-top:3px}
+.ai-act{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.ai-tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:4px;background:#e9efff;color:var(--pt);font-size:11px;font-weight:800}
+.typing{display:inline-flex;gap:4px;padding:4px 0}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{opacity:.3}30%{opacity:1}}
+/* 대화형 (설치 · AS) */
+.chat{padding:14px 18px;display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto}
+.msg{max-width:86%;padding:10px 12px;border-radius:6px;font-size:13.5px;line-height:1.6}
+.msg.me{align-self:flex-end;background:var(--hi);color:#fff}
+.msg.bot{align-self:flex-start;background:#f4f6fb;border:1px solid var(--rule);color:var(--tx)}
+.msg.bot b{color:var(--hi)}
+.msg .att{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-radius:4px;background:rgba(255,255,255,.12);font-size:12.5px}
+.msg.bot .att{background:#fff;border:1px solid var(--rule)}
+.msg .who{display:flex;align-items:center;gap:5px;margin-bottom:4px;font-size:11.5px;font-weight:800;color:var(--pt)}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chat-in{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--rule)}
+.chat-in .in{flex:1;min-width:0}
+.isteps{display:flex;border-bottom:1px solid var(--rule);overflow-x:auto}
+.isteps span{flex:1;min-width:88px;padding:10px 8px;font-size:12px;color:var(--mute);text-align:center;border-bottom:2px solid transparent;white-space:nowrap}
+.isteps span.d{color:var(--dim)}
+.isteps span.d::before{content:"✓ ";color:var(--hi)}
+.isteps span.on{color:var(--hi);font-weight:800;border-bottom-color:var(--hi)}
+/* 백테스트 */
+.bt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.bt div{padding:12px 14px}
+.bt div+div{border-left:1px solid var(--rule)}
+.bt dt{font-size:12px;color:var(--dim)}
+.bt dd{margin-top:2px;font-size:17px;font-weight:700;color:var(--hi);font-variant-numeric:tabular-nums}
+.eq{display:block;width:100%;height:120px;border-bottom:1px solid var(--rule)}
+@media(max-width:1180px){.ai-g{grid-template-columns:1fr}.ai-in{border-right:0;border-bottom:1px solid var(--rule)}.bt{grid-template-columns:repeat(3,minmax(0,1fr))}.bt div:nth-child(4){border-left:0}.bt div:nth-child(n+4){border-top:1px solid var(--rule)}}
+@media(max-width:760px){.bt{grid-template-columns:1fr 1fr}.bt div:nth-child(n){border-left:0;border-top:0}.bt div:nth-child(even){border-left:1px solid var(--rule)}.bt div:nth-child(n+3){border-top:1px solid var(--rule)}.msg{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
 /* 증권사 고르기 */
 [hidden]{display:none!important}
 .dd{width:100%;max-width:420px}
@@ -356,6 +409,21 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
       <div><dt>비용</dt><dd>상담 후</dd></div>
     </dl>
 
+    <div class="box mt16 ai">
+      <div class="hd"><b><i class="ti ti-sparkles"></i>AI 규칙 정리</b><span>평소 말로 적으시면 주문서 칸에 맞게 정리합니다</span></div>
+      <div class="ai-g">
+        <div class="ai-in">
+          <label class="k" for="ai-q">내 규칙을 말로</label>
+          <textarea id="ai-q">금 15분봉에서 20이평 위에 있을 때 RSI가 30 아래로 갔다가 다시 올라오면 사고 싶어요. 한 번에 잔고 1% 정도만 걸고, 손절은 직전 저점 아래, 익절은 손절폭 2배로요. 미국 지표 발표 때는 쉬고 싶어요.</textarea>
+          <div class="sendrow" style="padding:0;margin-top:10px"><button class="btn pt" type="button" id="ai-go"><i class="ti ti-sparkles"></i>주문서로 정리</button><span class="hint">예시 문장이 들어 있습니다</span></div>
+        </div>
+        <div class="ai-out" id="ai-out">
+          <div class="ai-empty"><i class="ti ti-file-text"></i>왼쪽 규칙을 정리하면 여기에 주문서 6칸이 채워집니다.</div>
+        </div>
+      </div>
+      <p class="ai-note">AI는 적어 주신 규칙을 정리만 합니다. 매매 방법을 추천하거나 바꾸지 않습니다. 정리된 내용은 대표가 직접 읽고 연락드립니다.</p>
+    </div>
+
     <div class="cols" id="form">
       <div class="box">
         <div class="hd"><b><i class="ti ti-file-pencil"></i>신청서</b><span>모르는 칸은 비워 두셔도 됩니다</span></div>
@@ -364,7 +432,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
           <label class="k">종목</label>
           <div class="v"><label class="opt"><input type="checkbox" checked>금 XAUUSD</label><label class="opt"><input type="checkbox">나스닥 NAS100</label><label class="opt"><input type="checkbox">유로달러 EURUSD</label><label class="opt"><input type="checkbox">달러캐나다 USDCAD</label><label class="opt"><input type="checkbox">오일</label><input class="in" placeholder="그 외" style="width:110px"></div>
           <label class="k">봉 주기</label>
-          <div class="v"><select class="sel"><option>M15</option><option>M1</option><option>M5</option><option>M30</option><option>H1</option><option>H4</option></select></div>
+          <div class="v"><select class="sel" id="f-tf"><option>M15</option><option>M1</option><option>M5</option><option>M30</option><option>H1</option><option>H4</option></select></div>
           <label class="k">브로커</label>
           <div class="v"><div class="dd" id="bk">
             <button type="button" class="dd-b" id="bk-b" aria-expanded="false"><span id="bk-v">쓰시는 증권사를 골라 주세요</span><i class="ti ti-chevron-down"></i></button>
@@ -389,7 +457,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 
           <div class="sec"><span class="no">2</span>진입 타점<em>어떤 전략으로 할 건지</em></div>
           <label class="k">본인 규칙</label>
-          <div class="v"><textarea placeholder="언제 들어가는지 평소 말로 적어 주세요."></textarea></div>
+          <div class="v"><textarea id="f-rule" placeholder="언제 들어가는지 평소 말로 적어 주세요."></textarea></div>
           <label class="k">캡처</label>
           <div class="v"><button class="btn g s" type="button">파일 붙이기</button><span class="hint">차트 캡처, 지표 설정 화면</span></div>
 
@@ -403,11 +471,11 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 
           <div class="sec"><span class="no">4</span>청산</div>
           <label class="k">손절 · 익절</label>
-          <div class="v"><input class="in w" placeholder="어디서 손절하고 어디서 익절하는지"></div>
+          <div class="v"><input class="in w" id="f-exit" placeholder="어디서 손절하고 어디서 익절하는지"></div>
 
           <div class="sec"><span class="no">5</span>피하기</div>
           <label class="k">안 들어갈 때</label>
-          <div class="v"><label class="opt"><input type="checkbox">지표 발표 앞뒤</label><label class="opt"><input type="checkbox">스프레드 넓을 때</label><label class="opt"><input type="checkbox">금요일 장 마감 전</label></div>
+          <div class="v"><label class="opt"><input type="checkbox" id="f-news">지표 발표 앞뒤</label><label class="opt"><input type="checkbox">스프레드 넓을 때</label><label class="opt"><input type="checkbox">금요일 장 마감 전</label></div>
 
           <div class="sec"><span class="no">6</span>알림 · 화면</div>
           <label class="k">알림</label>
@@ -450,6 +518,18 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
         <div class="code"><b>원격 코드</b><input class="in n" placeholder="0000 0000 0000" inputmode="numeric"><button class="btn pt" type="button">연결 요청</button><span class="hint" style="margin-top:8px">비밀번호는 고객님이 직접 입력하십니다. 화면은 언제든 끊으실 수 있습니다.</span></div>
       </div>
     </div>
+    <div class="box mt16 ai">
+      <div class="hd"><b><i class="ti ti-sparkles"></i>AI 먼저 보기</b><span>로그를 올리면 원인부터 찾아 드립니다 · 모의 예시</span></div>
+      <div class="chat">
+        <div class="msg me">어제 밤에 신호가 났는데 주문이 안 들어갔어요<div class="att"><i class="ti ti-file-text"></i>전문가 탭 로그_1126.txt</div></div>
+        <div class="msg bot"><div class="who"><i class="ti ti-sparkles"></i>AS 도우미</div>로그를 보니 <b>22:31:05</b>에 진입 조건은 맞았습니다. 그런데 바로 다음 줄에 <b>"market closed"</b>가 찍혀 있습니다. 증권사 서버 기준으로 그 시간이 금 거래 휴식 시간(하루 한 번 쉬는 시간)이었습니다.
+          <br><br><b>EA 오류는 아닙니다.</b> 휴식 시간 앞뒤로는 신호가 나도 건너뛰도록 규칙을 바꿀지 정하시면 됩니다.
+          <div class="acts"><button class="btn g s" type="button">이대로 괜찮아요</button><button class="btn pt s" type="button" data-fill-as="1">규칙 수정으로 AS 접수</button></div></div>
+      </div>
+      <div class="chat-in"><button class="btn g s" type="button" title="로그 붙이기"><i class="ti ti-paperclip"></i></button><input class="in" placeholder="무슨 일이 있었는지 적고 로그를 붙여 주세요"><button class="btn pt s" type="button">보내기</button></div>
+      <p class="ai-note">AI가 원인을 못 찾거나 EA 고장이면 바로 아래 신청서로 넘어가 대표가 직접 고칩니다. AS는 무제한입니다.</p>
+    </div>
+
     <div class="cols">
       <div class="box">
         <div class="hd"><b><i class="ti ti-tool"></i>AS 신청서</b></div>
@@ -492,6 +572,41 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
           <tr><td class="l nm">NAS100 M5 EA</td><td class="l">NAS100</td><td>M5</td><td>10-02</td><td>1 회</td><td class="l"><span class="st d">사용 중</span></td></tr>
         </tbody>
       </table></div>
+    </div>
+
+    <div class="box mt16 ai">
+      <div class="hd"><b><i class="ti ti-sparkles"></i>AI 설치 도우미</b><span>설치할 때 이렇게 돕습니다 · 모의 예시</span></div>
+      <div class="isteps"><span class="d">MT5 설치</span><span class="d">로그인</span><span class="on">EA 넣기</span><span>자동매매 허용</span><span>차트에 붙이기</span><span>동작 확인</span></div>
+      <div class="chat" id="inst-chat">
+        <div class="msg bot"><div class="who"><i class="ti ti-sparkles"></i>설치 도우미</div>3단계 <b>EA 넣기</b>입니다. MT5 메뉴 <b>파일 → 데이터 폴더 열기</b>를 누르고, <b>MQL5 → Experts</b> 폴더에 받으신 EA 파일을 넣어 주세요. 막히면 화면 캡처를 올려 주세요.</div>
+        <div class="msg me">넣었는데 목록에 안 보여요<div class="att"><i class="ti ti-photo"></i>캡처_1.png</div></div>
+        <div class="msg bot"><div class="who"><i class="ti ti-sparkles"></i>설치 도우미</div>캡처를 보니 파일이 <b>MQL5 → Indicators</b> 폴더에 들어가 있습니다. <b>Experts</b> 폴더로 옮긴 뒤, 왼쪽 내비게이터의 <b>전문가 조언자</b>를 오른쪽 클릭해서 <b>새로 고침</b>을 눌러 주세요.
+          <div class="acts"><button class="btn g s" type="button" data-inst="ok">보여요, 다음 단계로</button><button class="btn g s" type="button" data-go="as">원격 지원 요청</button></div></div>
+      </div>
+      <div class="chat-in"><button class="btn g s" type="button" title="캡처 붙이기"><i class="ti ti-paperclip"></i></button><input class="in" id="inst-q" placeholder="막힌 곳을 적거나 캡처를 올려 주세요"><button class="btn pt s" type="button" id="inst-send">보내기</button></div>
+      <p class="ai-note">비밀번호, 계좌 번호는 여기에 적지 마세요. 도우미로 안 풀리면 원격으로 직접 들어가 해결합니다.</p>
+    </div>
+
+    <div class="box mt16 ai">
+      <div class="hd"><b><i class="ti ti-chart-line"></i>XAUUSD M15 EA · 백테스트</b><span>2024-01 ~ 2026-10 · 고객 규칙 그대로 · 모의 예시</span></div>
+      <dl class="bt">
+        <div><dt>거래 수</dt><dd>312</dd></div>
+        <div><dt>이긴 비율</dt><dd>38.5%</dd></div>
+        <div><dt>손익비</dt><dd>1 : 2.0</dd></div>
+        <div><dt>최대 연속 손절</dt><dd>9번</dd></div>
+        <div><dt>최대 낙폭</dt><dd>-18.1%</dd></div>
+      </dl>
+      <svg class="eq" id="eq" preserveAspectRatio="none"></svg>
+      <div class="ai-out" style="background:none">
+        <div class="ai-q" style="margin-top:0"><b><i class="ti ti-sparkles" style="color:var(--pt)"></i>AI 설명</b>
+          <ol>
+            <li>열 번 중 네 번쯤 이기고, 이길 때 지는 폭의 두 배를 가져가는 규칙입니다. 지는 날이 더 많은 게 정상입니다.</li>
+            <li>손절이 <b>9번 연속</b> 난 구간이 있었습니다(2025년 2월). 1회 위험 1%면 그 사이 잔고가 약 9% 줄어듭니다.</li>
+            <li>잔고가 가장 많이 빠진 건 2024년 하반기부터 2025년 상반기까지, 고점 대비 <b>-18.1%</b>였습니다. 회복까지 거래 100번쯤 걸렸습니다. 실계좌에서 이만큼 빠져도 규칙을 지킬 수 있는지 먼저 생각해 보세요.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="ai-note">백테스트는 지나간 차트에 규칙을 대 본 기록입니다. 앞으로의 결과를 약속하지 않습니다. AI는 숫자를 풀어 설명만 하고, 규칙을 바꾸라고 권하지 않습니다.</p>
     </div>
 
     <div class="cols">
@@ -619,6 +734,57 @@ function go(p){if(!T[p])p="home";
   document.getElementById("ttl").textContent=T[p][0];document.getElementById("crumb").textContent=T[p][1];window.scrollTo(0,0);if(p==="order")chart();}
 document.querySelectorAll("[data-p],[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const p=a.dataset.p||a.dataset.go;go(p);history.replaceState(null,"","#"+p);}));
 document.getElementById("goform").addEventListener("click",e=>{e.preventDefault();document.getElementById("form").scrollIntoView({behavior:"smooth"});});
+
+/* AI 도우미 — 시안: 실제 LLM 대신 정해 둔 예시 답이 나옵니다 */
+const TYPING='<span class="typing"><i></i><i></i><i></i></span>';
+const $=id=>document.getElementById(id);
+$("ai-go").addEventListener("click",()=>{
+  const out=$("ai-out");out.innerHTML=TYPING;
+  setTimeout(()=>{out.innerHTML=`<span class="ai-tag"><i class="ti ti-sparkles"></i>AI 정리</span>
+    <table class="ai-tb" style="margin-top:10px"><tbody>
+      <tr><th>① 종목</th><td>금 XAUUSD · 15분봉(M15)</td></tr>
+      <tr><th>② 진입</th><td>가격이 20이평 위 → RSI가 30 아래로 내려갔다가 다시 30 위로 올라온 봉이 끝나면 매수</td></tr>
+      <tr><th>③ 리스크</th><td>1회 위험 잔고의 1% · 고정</td></tr>
+      <tr><th>④ 청산</th><td>손절 = 직전 저점 아래 · 익절 = 손절폭의 2배</td></tr>
+      <tr><th>⑤ 피하기</th><td>미국 지표 발표 앞뒤</td></tr>
+      <tr><th>⑥ 알림</th><td><span style="color:var(--mute)">적지 않으셨습니다</span></td></tr>
+    </tbody></table>
+    <div class="ai-q"><b><i class="ti ti-help-circle"></i>기계로 만들려면 이것만 더 알려 주세요</b><ol>
+      <li>'직전 저점'은 최근 몇 개 봉 안에서 찾을까요? (예: 10개)</li>
+      <li>이미 들어가 있을 때 신호가 또 나면 더 들어갈까요, 건너뛸까요?</li>
+      <li>지표 발표 앞뒤는 몇 분씩 쉴까요?</li></ol></div>
+    <div class="ai-act"><button class="btn pt s" type="button" id="ai-fill">신청서에 옮기기</button><button class="btn g s" type="button" id="ai-redo">다시 정리</button></div>`;
+    $("ai-redo").onclick=()=>$("ai-go").click();
+    $("ai-fill").onclick=()=>{$("f-tf").value="M15";$("f-rule").value="가격이 20이평 위에 있을 때, RSI가 30 아래로 내려갔다가 다시 30 위로 올라온 봉이 끝나면 매수";
+      $("f-exit").value="손절 = 직전 저점 아래 · 익절 = 손절폭의 2배";$("f-news").checked=true;$("form").scrollIntoView({behavior:"smooth"});};
+  },900);});
+
+const chatAdd=(box,cls,html)=>{const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;};
+const BOT='<div class="who"><i class="ti ti-sparkles"></i>설치 도우미</div>';
+document.querySelectorAll('[data-inst="ok"]').forEach(b=>b.addEventListener("click",()=>{
+  const c=$("inst-chat"),st=document.querySelectorAll(".isteps span");st[2].className="d";st[3].className="on";
+  chatAdd(c,"me","보여요");const t=chatAdd(c,"bot",TYPING);
+  setTimeout(()=>{t.innerHTML=BOT+'좋습니다. 4단계 <b>자동매매 허용</b>입니다. 메뉴 <b>도구 → 옵션 → 전문가 조언자</b> 탭에서 <b>"알고리즘 트레이딩 허용"</b>에 체크해 주세요. 텔레그램 알림을 쓰시면 같은 화면에서 <b>https://api.telegram.org</b> 주소도 추가합니다.';},800);},{once:true}));
+$("inst-send").addEventListener("click",()=>{const q=$("inst-q"),c=$("inst-chat");if(!q.value.trim())return;
+  chatAdd(c,"me",q.value.replace(/</g,"&lt;"));q.value="";const t=chatAdd(c,"bot",TYPING);
+  setTimeout(()=>{t.innerHTML=BOT+'시안이라 정해 둔 답만 나옵니다. 실제로는 적어 주신 내용과 캡처를 읽고 지금 단계에 맞춰 답합니다.';},800);});
+document.querySelectorAll("[data-fill-as]").forEach(b=>b.addEventListener("click",()=>{
+  const r=document.querySelectorAll('#p-as input[name="t"]');if(r[1])r[1].checked=true;
+  const ta=document.querySelector("#p-as form textarea");if(ta)ta.value="금 거래 휴식 시간 앞뒤로는 신호가 나도 건너뛰게 바꿔 주세요. (AI 확인: 11-26 22:31 market closed)";
+  document.querySelector("#p-as form").scrollIntoView({behavior:"smooth"});}));
+
+/* 백테스트 잔고 곡선 — 모의: 312거래 · 이긴 비율 38.5% · 1:2 · 1% 위험 · 9연속 손절 구간 포함 */
+const EQ=(()=>{let s=136;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;const res=[];
+  for(let i=0;i<312;i++)res.push(r()<.385?2:-1);for(let i=120;i<129;i++)res[i]=-1;res[119]=2;res[129]=2;
+  let e=100;const a=[e];res.forEach(x=>{e*=1+x/100;a.push(e);});return a;})();
+function eqDraw(){const el=$("eq");if(!el)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+  const lo=Math.min(...EQ),hi=Math.max(...EQ),p=8,x=i=>i/(EQ.length-1)*W,y=v=>p+(hi-v)/(hi-lo)*(H-2*p);
+  let d=EQ.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ");
+  el.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  el.innerHTML=`<line x1="0" x2="${W}" y1="${y(100)}" y2="${y(100)}" stroke="#d1d4dc" stroke-dasharray="3 4"/><text x="6" y="${y(100)-5}" font-size="11" fill="#9598a1">시작 잔고</text>
+    <rect x="${x(120)}" y="0" width="${x(129)-x(120)}" height="${H}" fill="#2962ff" opacity=".08"/><text x="${x(129)+6}" y="14" font-size="11" fill="#2962ff">9연속 손절</text>
+    <path d="${d}" fill="none" stroke="#131722" stroke-width="1.5"/>`;}
+new ResizeObserver(eqDraw).observe($("eq"));
 
 /* 증권사 고르기 */
 (()=>{const b=document.getElementById("bk-b"),l=document.getElementById("bk-l"),v=document.getElementById("bk-v"),o=document.getElementById("bk-o");
