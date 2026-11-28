@@ -59,7 +59,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn:hover{background:var(--ink2)}
 .btn:active{transform:translateY(1px)}
 .btn.pt{background:var(--pt);border-color:var(--pt)}
-.btn.pt:hover{background:#1e53e5}
+.btn.pt:hover{background:#32594a}
 .ti{font-size:17px;line-height:1}
 .grp a .ti{font-size:18px;margin-right:10px;color:#787b86}
 .grp a:hover .ti,.grp a.on .ti{color:#fff}
@@ -223,6 +223,13 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 @media(max-width:1180px){.ai-g{grid-template-columns:1fr}.ai-in{border-right:0;border-bottom:1px solid var(--rule)}.bt{grid-template-columns:repeat(3,minmax(0,1fr))}.bt div:nth-child(4){border-left:0}.bt div:nth-child(n+4){border-top:1px solid var(--rule)}}
 @media(max-width:760px){.bt{grid-template-columns:1fr 1fr}.bt div:nth-child(n){border-left:0;border-top:0}.bt div:nth-child(even){border-left:1px solid var(--rule)}.bt div:nth-child(n+3){border-top:1px solid var(--rule)}.msg{max-width:94%}}
 @media(prefers-reduced-motion:reduce){.typing i{animation:none}}
+/* 견적 · 결제 */
+.pay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.quote{padding:16px 18px;border-right:1px solid var(--rule)}
+.paybtns{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.paybtns .btn{height:auto;min-height:48px;justify-content:flex-start;gap:8px;padding:8px 14px;text-align:left}
+.paybtns .btn span{margin-left:auto;font-size:12px;font-weight:500;opacity:.8}
+@media(max-width:760px){.pay{grid-template-columns:1fr}.quote{border-right:0;border-bottom:1px solid var(--rule)}}
 /* 증권사 고르기 */
 [hidden]{display:none!important}
 .dd{width:100%;max-width:420px}
@@ -494,14 +501,33 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
           <ol class="steps">
             <li><span class="no">1</span><div><b>충분히 이야기</b><span>규칙을 끝까지 듣고 빈 곳을 같이 채웁니다</span></div></li>
             <li><span class="no">2</span><div><b>첨언 · 검수</b><span>원하시면 본인 방식에 맞춰 조언 정도는 드립니다</span></div></li>
-            <li><span class="no">3</span><div><b>원격으로 설치 · 세팅</b><span>고객님 PC에 MT5와 EA를 같이 설치하고 설정값까지 넣어 드립니다</span></div></li>
-            <li><span class="no">4</span><div><b>데모로 1주일</b><span>데모 계좌에서 규칙대로 도는지 같이 봅니다</span></div></li>
-            <li><span class="no">5</span><div><b>이상 없으면 납품</b><span>MT5 EA 파일 · 실계좌 전환은 고객님이 직접</span></div></li>
+            <li><span class="no">3</span><div><b>견적 · 결제</b><span>사이트에서 바로, 또는 크몽 안전결제 중 편한 쪽으로</span></div></li>
+            <li><span class="no">4</span><div><b>원격으로 설치 · 세팅</b><span>고객님 PC에 MT5와 EA를 같이 설치하고 설정값까지 넣어 드립니다</span></div></li>
+            <li><span class="no">5</span><div><b>데모로 1주일</b><span>데모 계좌에서 규칙대로 도는지 같이 봅니다</span></div></li>
+            <li><span class="no">6</span><div><b>이상 없으면 납품</b><span>MT5 EA 파일 · 실계좌 전환은 고객님이 직접</span></div></li>
           </ol>
         </div>
         <div class="box side-note">
           <div class="hd"><b><i class="ti ti-tool"></i>납품 뒤에도</b></div>
           <p>규칙이 바뀌거나 EA가 이상하면 AS 신청에 적어 주세요. 횟수 제한 없이 고쳐 드립니다. 화면을 보면서 봐야 할 일은 원격으로 들어가 같이 해결합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box mt16">
+      <div class="hd"><b><i class="ti ti-receipt"></i>견적 · 결제</b><span>상담 뒤 이 칸이 열립니다 · 모의 예시</span></div>
+      <div class="pay">
+        <div class="quote">
+          <table class="ai-tb"><tbody>
+            <tr><th>제작</th><td>XAUUSD M15 · 규칙 1개 EA</td></tr>
+            <tr><th>포함</th><td>원격 설치 · 세팅 / 데모 확인 1주일 / AS 무제한</td></tr>
+            <tr><th>금액</th><td><b>〈상담 후 확정〉</b></td></tr>
+          </tbody></table>
+        </div>
+        <div class="paybtns">
+          <button class="btn pt" type="button"><i class="ti ti-credit-card"></i>바로 결제<span>카드 · 간편결제</span></button>
+          <button class="btn g" type="button"><i class="ti ti-shield-check"></i>크몽 안전결제로<span>납품 확인 뒤 정산 · 크몽 후기</span></button>
+          <p class="hint">어느 쪽으로 결제하셔도 받는 것과 AS는 같습니다.</p>
         </div>
       </div>
     </div>
