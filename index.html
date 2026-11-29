@@ -50,6 +50,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .side .acct span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
 .side .acct b{color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side .acct small{font-size:11.5px;color:#8a8f99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .ask{margin:0 12px 10px;padding:12px;border:1px solid #22252c;border-radius:6px;flex:none}
+.side .ask h5{margin:0 0 8px;font-size:12px;font-weight:600;color:#8a8f99}
+.side .ask a{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:5px;font-size:13.5px;color:#d6d9de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .ask a:hover{background:var(--side2);color:#fff}
+.side .ask a i{font-size:17px;flex:none}
+.side .ask a.kt i{color:#fee500}.side .ask a.tg i{color:#4aa3e8}
+.side .ask a[hidden]{display:none}
 .side .mkt{padding:16px 22px;border-top:1px solid #22252c;font-size:13px}
 .side .mkt div{display:flex;justify-content:space-between;padding:4px 0}
 .side .mkt b{color:#d6d9de;font-weight:600}
@@ -340,7 +347,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
   .logo{height:52px;padding:0 14px;border-bottom:0;border-right:1px solid #22252c;flex:none}
   .logo small{display:none}
   .grp{display:flex;align-items:center;gap:2px;padding:0 6px;flex:none}
-  .grp h4,.side .mkt,.grp a small,.side .acct span{display:none}
+  .grp h4,.side .mkt,.grp a small,.side .acct span,.side .ask{display:none}
   .grp a{height:36px;padding:0 11px;white-space:nowrap;font-size:14px}
   .grp a.on:before{display:none}
   .top{position:static;height:auto;padding:16px}
@@ -394,6 +401,12 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
     <a href="#board" data-p="board"><span><i class="ti ti-messages"></i>게시판</span></a>
   </div>
   <div class="fill"></div>
+  <div class="ask" id="ask">
+    <h5>문의 · 바로 답장드립니다</h5>
+    <a class="kt" id="ask-kt" href="#" target="_blank" rel="noopener" hidden><i class="ti ti-message-circle-filled"></i>카카오톡 문의</a>
+    <a class="tg" id="ask-tg" href="#" target="_blank" rel="noopener" hidden><i class="ti ti-brand-telegram"></i>텔레그램 문의</a>
+    <a class="ml" href="mailto:dyrhl4321@gmail.com?subject=%5BTST%5D%20%EB%AC%B8%EC%9D%98"><i class="ti ti-mail"></i>dyrhl4321@gmail.com</a>
+  </div>
   <button class="acct" type="button" id="acct"><i class="av" id="acct-av"><i class="ti ti-user"></i></i><span><b id="acct-name">로그인</b><small id="acct-mail">카카오 · 구글로 시작</small></span></button>
   <div class="mkt n">
     <div><b>XAUUSD</b><span class="u">4128.21</span></div>
@@ -1027,6 +1040,10 @@ document.querySelectorAll("[data-fill-as]").forEach(b=>b.addEventListener("click
   document.querySelector("#p-as form").scrollIntoView({behavior:"smooth"});}));
 
 /* 로그인 · 고객 페이지 (Supabase) — 두 값이 비어 있으면 지금처럼 시안으로 동작 */
+// 문의 주소: 채워지면 왼쪽 아래 버튼이 보임 (비어 있으면 숨김)
+const ASK_KAKAO="";   // 예: https://pf.kakao.com/_xxxx/chat 또는 https://open.kakao.com/o/xxxx
+const ASK_TELEGRAM=""; // 예: https://t.me/아이디
+[["ask-kt",ASK_KAKAO],["ask-tg",ASK_TELEGRAM]].forEach(([id,u])=>{if(u){const x=document.getElementById(id);x.href=u;x.hidden=false}});
 const SUPABASE_URL="https://tvmkfqmdpudtijxpejmc.supabase.co";
 const SUPABASE_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk";  // Project Settings → API → anon public 키 (공개해도 되는 키. 권한은 DB 규칙이 막음)
 let sb=null,me=null,prof=null,myEAs=[];
