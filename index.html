@@ -43,7 +43,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .grp a.on{background:var(--side2);color:#fff;font-weight:600}
 .grp a.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:#fff;border-radius:0 2px 2px 0}
 .grp a small{font-size:11px;font-weight:600;color:#fff;background:#2c2f37;padding:1px 6px;border-radius:4px}
-.side .mkt{margin-top:auto;padding:16px 22px;border-top:1px solid #22252c;font-size:13px}
+.side .fill{flex:1 0 0}
+.side .acct{display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:10px;border-radius:6px;border:1px solid #22252c;color:var(--sidetx);font:inherit;text-align:left;background:none;cursor:pointer;flex:none}
+.side .acct:hover{background:var(--side2);color:#fff}
+.side .acct .av{width:30px;height:30px;flex:none;border-radius:50%;background:#2c2f37;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.side .acct span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.side .acct b{color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .acct small{font-size:11.5px;color:#8a8f99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .mkt{padding:16px 22px;border-top:1px solid #22252c;font-size:13px}
 .side .mkt div{display:flex;justify-content:space-between;padding:4px 0}
 .side .mkt b{color:#d6d9de;font-weight:600}
 .side .mkt .u{color:#ff6b6f}.side .mkt .d{color:#7aa2ff}
@@ -333,7 +340,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
   .logo{height:52px;padding:0 14px;border-bottom:0;border-right:1px solid #22252c;flex:none}
   .logo small{display:none}
   .grp{display:flex;align-items:center;gap:2px;padding:0 6px;flex:none}
-  .grp h4,.side .mkt,.grp a small{display:none}
+  .grp h4,.side .mkt,.grp a small,.side .acct span{display:none}
   .grp a{height:36px;padding:0 11px;white-space:nowrap;font-size:14px}
   .grp a.on:before{display:none}
   .top{position:static;height:auto;padding:16px}
@@ -386,6 +393,8 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
     <a href="#intv" data-p="intv"><span><i class="ti ti-microphone"></i>인터뷰</span></a>
     <a href="#board" data-p="board"><span><i class="ti ti-messages"></i>게시판</span></a>
   </div>
+  <div class="fill"></div>
+  <button class="acct" type="button" id="acct"><i class="av" id="acct-av"><i class="ti ti-user"></i></i><span><b id="acct-name">로그인</b><small id="acct-mail">카카오 · 구글로 시작</small></span></button>
   <div class="mkt n">
     <div><b>XAUUSD</b><span class="u">4128.21</span></div>
     <div><b>NAS100</b><span class="d">25412.3</span></div>
@@ -1074,7 +1083,12 @@ function authUI(){
   $("login-b").querySelector("span").textContent=me?"내 계정":"로그인";
   $("login-out").hidden=!!me;$("login-in").hidden=!me;
   if(me)$("login-who").textContent=me.email;
+  const md_=me?(me.user_metadata||{}):{},nm=md_.name||md_.full_name||md_.nickname||md_.preferred_username||"";
+  $("acct-name").textContent=me?(nm||"내 계정"):"로그인";
+  $("acct-mail").textContent=me?(me.email||""):"카카오 · 구글로 시작";
+  $("acct-av").innerHTML=me?esc((nm||me.email||"?").trim().charAt(0).toUpperCase()):'<i class="ti ti-user"></i>';
 }
+$("acct").addEventListener("click",e=>{e.stopPropagation();$("login-p").hidden=!$("login-p").hidden});
 $("login-b").addEventListener("click",()=>{$("login-p").hidden=!$("login-p").hidden});
 document.addEventListener("click",e=>{if(!$("login").contains(e.target))$("login-p").hidden=true});
 $("login-send").addEventListener("click",async()=>{
