@@ -350,6 +350,13 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
   .form .sendrow{flex-direction:column;align-items:stretch;padding:16px}
   .box>.hd{padding:0 16px}
 }
+.login{position:relative}
+.login-p{position:absolute;right:0;top:calc(100% + 6px);width:300px;background:var(--pane);border:1px solid var(--rule2);border-radius:4px;padding:14px;z-index:30;box-shadow:0 6px 20px rgba(19,23,34,.08)}
+.login-p b{display:block;font-size:13px;margin-bottom:4px}
+.login-p p{font-size:12.5px;color:var(--dim);margin:0 0 10px}
+.login-p .in{width:100%;box-sizing:border-box;margin-bottom:8px}
+.login-p .btn{width:100%;justify-content:center}
+.ai-ans{white-space:pre-wrap;line-height:1.6;margin-top:10px}
 </style>
 </head>
 <body>
@@ -390,6 +397,23 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
     <span class="sp"></span>
     <div class="search">종목, 전략 글 검색</div>
     <a class="btn s g" href="#as" data-go="as">AS 신청</a>
+    <div class="login" id="login">
+      <button class="btn s pt" type="button" id="login-b"><i class="ti ti-user"></i><span>로그인</span></button>
+      <div class="login-p" id="login-p" hidden>
+        <div id="login-out">
+          <b>고객 로그인</b>
+          <p>이메일로 로그인 링크를 보내 드립니다. 비밀번호는 없습니다.</p>
+          <input class="in" type="email" id="login-mail" placeholder="신청하신 이메일">
+          <button class="btn pt s" type="button" id="login-send">로그인 링크 받기</button>
+          <span class="hint" id="login-msg"></span>
+        </div>
+        <div id="login-in" hidden>
+          <b id="login-who"></b>
+          <p id="login-src"></p>
+          <button class="btn g s" type="button" id="login-x">로그아웃</button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <div class="body">
@@ -605,7 +629,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
           </tbody></table>
         </div>
         <div class="paybtns">
-          <button class="btn pt" type="button"><i class="ti ti-credit-card"></i>바로 결제<span>카드 · 간편결제</span></button>
+          <button class="btn pt" type="button" id="pay-direct"><i class="ti ti-credit-card"></i>바로 결제<span>카드 · 간편결제</span></button>
           <button class="btn g" type="button"><i class="ti ti-shield-check"></i>크몽 안전결제로<span>납품 확인 뒤 정산 · 크몽 후기</span></button>
           <p class="hint">어느 쪽으로 결제하셔도 받는 것과 AS는 같습니다.</p>
         </div>
@@ -627,13 +651,13 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
     </div>
     <div class="box mt16 ai">
       <div class="hd"><b><i class="ti ti-sparkles"></i>AI 먼저 보기</b><span>로그를 올리면 원인부터 찾아 드립니다 · 모의 예시</span></div>
-      <div class="chat">
+      <div class="chat" id="as-chat">
         <div class="msg me">어제 밤에 신호가 났는데 주문이 안 들어갔어요<div class="att"><i class="ti ti-file-text"></i>전문가 탭 로그_1126.txt</div></div>
         <div class="msg bot"><div class="who"><i class="ti ti-sparkles"></i>AS 도우미</div>로그를 보니 <b>22:31:05</b>에 진입 조건은 맞았습니다. 그런데 바로 다음 줄에 <b>"market closed"</b>가 찍혀 있습니다. 증권사 서버 기준으로 그 시간이 금 거래 휴식 시간(하루 한 번 쉬는 시간)이었습니다.
           <br><br><b>EA 오류는 아닙니다.</b> 휴식 시간 앞뒤로는 신호가 나도 건너뛰도록 규칙을 바꿀지 정하시면 됩니다.
           <div class="acts"><button class="btn g s" type="button">이대로 괜찮아요</button><button class="btn pt s" type="button" data-fill-as="1">규칙 수정으로 AS 접수</button></div></div>
       </div>
-      <div class="chat-in"><button class="btn g s" type="button" title="로그 붙이기"><i class="ti ti-paperclip"></i></button><input class="in" placeholder="무슨 일이 있었는지 적고 로그를 붙여 주세요"><button class="btn pt s" type="button">보내기</button></div>
+      <div class="chat-in"><button class="btn g s" type="button" title="로그 붙이기"><i class="ti ti-paperclip"></i></button><input class="in" id="as-q" placeholder="무슨 일이 있었는지 적고 로그를 붙여 주세요"><button class="btn pt s" type="button" id="as-send">보내기</button></div>
       <p class="ai-note">AI가 원인을 못 찾거나 EA 고장이면 바로 아래 신청서로 넘어가 대표가 직접 고칩니다. 오류 AS는 무제한입니다.</p>
     </div>
 
@@ -642,9 +666,9 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
         <div class="hd"><b><i class="ti ti-tool"></i>AS 신청서</b></div>
         <form class="form" id="as-form" onsubmit="return false">
           <label class="k">EA</label>
-          <div class="v"><select class="sel"><option>XAUUSD M15 EA · 11-20 납품</option><option>NAS100 M5 EA · 10-02 납품</option></select></div>
+          <div class="v"><select class="sel" id="as-ea"><option>XAUUSD M15 EA · 11-20 납품</option><option>NAS100 M5 EA · 10-02 납품</option></select></div>
           <label class="k">어떤 일인지</label>
-          <div class="v"><label class="opt"><input type="radio" name="t" checked>오류 · 이상 동작</label><label class="opt"><input type="radio" name="t">규칙 수정 <small>(무료 2회 중 1회 남음)</small></label><label class="opt"><input type="radio" name="t">설치 · 설정</label><label class="opt"><input type="radio" name="t">기타</label></div>
+          <div class="v"><label class="opt"><input type="radio" name="t" checked>오류 · 이상 동작</label><label class="opt"><input type="radio" name="t">규칙 수정 <small id="rule-left">(무료 2회 중 1회 남음)</small></label><label class="opt"><input type="radio" name="t">설치 · 설정</label><label class="opt"><input type="radio" name="t">기타</label></div>
           <label class="k">언제</label>
           <div class="v"><input class="in n" placeholder="예: 11-26 22:30 무렵" style="width:220px"></div>
           <label class="k">내용</label>
@@ -658,10 +682,10 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
         </form>
       </div>
       <div class="box">
-        <div class="hd"><b><i class="ti ti-list-check"></i>내 AS 내역</b><span>모의 예시</span></div>
+        <div class="hd"><b><i class="ti ti-list-check"></i>내 AS 내역</b><span data-mock>모의 예시</span></div>
         <div class="ov"><table class="tb n">
           <thead><tr><th class="l">날짜</th><th class="l">EA</th><th class="l">내용</th><th>상태</th></tr></thead>
-          <tbody>
+          <tbody id="as-list">
             <tr><td class="l">11-26</td><td class="l">XAUUSD M15</td><td class="l">규칙 수정</td><td><span class="st">진행 중</span></td></tr>
             <tr><td class="l">11-22</td><td class="l">XAUUSD M15</td><td class="l">설치 · 설정</td><td><span class="st d">완료</span></td></tr>
             <tr><td class="l">10-15</td><td class="l">NAS100 M5</td><td class="l">오류</td><td><span class="st d">완료</span></td></tr>
@@ -674,10 +698,10 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
   <!-- 내 EA -->
   <section class="pane" id="p-mine">
     <div class="box">
-      <div class="hd"><b><i class="ti ti-cpu"></i>내 EA</b><span>모의 예시</span></div>
+      <div class="hd"><b><i class="ti ti-cpu"></i>내 EA</b><span data-mock>모의 예시</span></div>
       <div class="ov"><table class="tb n">
         <thead><tr><th class="l">EA</th><th class="l">종목</th><th>봉 주기</th><th>납품일</th><th>AS</th><th class="l">상태</th></tr></thead>
-        <tbody>
+        <tbody id="ea-list">
           <tr><td class="l nm">XAUUSD M15 EA</td><td class="l">XAUUSD</td><td>M15</td><td>11-20</td><td>2 회</td><td class="l"><span class="st">AS 진행 중</span></td></tr>
           <tr><td class="l nm">NAS100 M5 EA</td><td class="l">NAS100</td><td>M5</td><td>10-02</td><td>1 회</td><td class="l"><span class="st d">사용 중</span></td></tr>
         </tbody>
@@ -875,6 +899,7 @@ document.querySelectorAll("[data-send]").forEach(b=>b.addEventListener("click",a
   b.disabled=true;const t=b.textContent;b.textContent="보내는 중…";
   const r=await tstSend(b.dataset.send,mail,formFields(f),f.querySelector(".hp").value);
   b.disabled=false;b.textContent=t;
+  if(r.ok&&b.dataset.send==="as")tstSaveAS(f);
   if(r.ok){msg.className="hint ok";msg.textContent=r.mock?"화면 시안이라 실제로 보내지는 않았습니다.":"받았습니다. 접수 번호 "+r.id+" · 확인 메일을 보냈습니다."}
   else{msg.className="hint err";msg.textContent=SEND_ERR[r.error]||SEND_ERR.server}
 }));
@@ -937,8 +962,17 @@ document.getElementById("goform").addEventListener("click",e=>{e.preventDefault(
 /* AI 도우미 — 시안: 실제 LLM 대신 정해 둔 예시 답이 나옵니다 */
 const TYPING='<span class="typing"><i></i><i></i><i></i></span>';
 const $=id=>document.getElementById(id);
-$("ai-go").addEventListener("click",()=>{
+$("ai-go").addEventListener("click",async()=>{
   const out=$("ai-out");out.innerHTML=TYPING;
+  const r=await tstAI("rule",$("ai-q").value);
+  if(!r.mock){
+    if(!r.ok){out.innerHTML=`<p class="hint err">${esc(AI_ERR[r.error]||AI_ERR.server)}</p>`;return}
+    out.innerHTML=`<span class="ai-tag"><i class="ti ti-sparkles"></i>AI 정리</span><div class="ai-ans">${esc(r.answer)}</div>
+      <div class="ai-act"><button class="btn pt s" type="button" id="ai-fill">신청서에 옮기기</button><button class="btn g s" type="button" id="ai-redo">다시 정리</button></div>`;
+    $("ai-redo").onclick=()=>$("ai-go").click();
+    $("ai-fill").onclick=()=>{$("f-rule").value=r.answer;$("form").scrollIntoView({behavior:"smooth"});};
+    return;
+  }
   setTimeout(()=>{out.innerHTML=`<span class="ai-tag"><i class="ti ti-sparkles"></i>AI 정리</span>
     <table class="ai-tb" style="margin-top:10px"><tbody>
       <tr><th>① 종목</th><td>금 XAUUSD · 15분봉(M15)</td></tr>
@@ -964,13 +998,99 @@ document.querySelectorAll('[data-inst="ok"]').forEach(b=>b.addEventListener("cli
   const c=$("inst-chat"),st=document.querySelectorAll(".isteps span");st[2].className="d";st[3].className="on";
   chatAdd(c,"me","보여요");const t=chatAdd(c,"bot",TYPING);
   setTimeout(()=>{t.innerHTML=BOT+'좋습니다. 4단계 <b>자동매매 허용</b>입니다. 메뉴 <b>도구 → 옵션 → 전문가 조언자</b> 탭에서 <b>"알고리즘 트레이딩 허용"</b>에 체크해 주세요. 텔레그램 알림을 쓰시면 같은 화면에서 <b>https://api.telegram.org</b> 주소도 추가합니다.';},800);},{once:true}));
-$("inst-send").addEventListener("click",()=>{const q=$("inst-q"),c=$("inst-chat");if(!q.value.trim())return;
-  chatAdd(c,"me",q.value.replace(/</g,"&lt;"));q.value="";const t=chatAdd(c,"bot",TYPING);
+$("inst-send").addEventListener("click",async()=>{const q=$("inst-q"),c=$("inst-chat");if(!q.value.trim())return;
+  const text=q.value;chatAdd(c,"me",esc(text));q.value="";const t=chatAdd(c,"bot",TYPING);
+  const r=await tstAI("install",text);
+  if(!r.mock){t.innerHTML=BOT+(r.ok?`<div class="ai-ans" style="margin:0">${esc(r.answer)}</div>`:esc(AI_ERR[r.error]||AI_ERR.server));c.scrollTop=c.scrollHeight;return}
   setTimeout(()=>{t.innerHTML=BOT+'시안이라 정해 둔 답만 나옵니다. 실제로는 적어 주신 내용과 캡처를 읽고 지금 단계에 맞춰 답합니다.';},800);});
 document.querySelectorAll("[data-fill-as]").forEach(b=>b.addEventListener("click",()=>{
   const r=document.querySelectorAll('#p-as input[name="t"]');if(r[1])r[1].checked=true;
   const ta=document.querySelector("#p-as form textarea");if(ta)ta.value="금 거래 휴식 시간 앞뒤로는 신호가 나도 건너뛰게 바꿔 주세요. (AI 확인: 11-26 22:31 market closed)";
   document.querySelector("#p-as form").scrollIntoView({behavior:"smooth"});}));
+
+/* 로그인 · 고객 페이지 (Supabase) — 두 값이 비어 있으면 지금처럼 시안으로 동작 */
+const SUPABASE_URL="";   // 예: https://abcd.supabase.co
+const SUPABASE_ANON="";  // Project Settings → API → anon public 키 (공개해도 되는 키. 권한은 DB 규칙이 막음)
+let sb=null,me=null,prof=null,myEAs=[];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AI_ERR={login:"로그인하시면 AI가 바로 답해 드립니다. 오른쪽 위 [로그인]을 눌러 주세요.",refusal:"이 질문에는 답하기 어렵습니다. 아래 신청서로 남겨 주시면 직접 보겠습니다.",busy:"지금 질문이 몰려 있습니다. 조금 뒤 다시 눌러 주세요.",server:"잠시 문제가 생겼습니다. 조금 뒤 다시 눌러 주세요.",bad:"내용을 적어 주세요."};
+const FROM_KMONG=(()=>{try{if(new URLSearchParams(location.search).get("from")==="kmong")localStorage.setItem("tst_from","kmong");return localStorage.getItem("tst_from")==="kmong"}catch(e){return new URLSearchParams(location.search).get("from")==="kmong"}})();
+if(FROM_KMONG)$("pay-direct").hidden=true;
+async function tstAI(mode,text){
+  if(!sb)return {mock:true};
+  if(!me)return {ok:false,error:"login"};
+  if(!String(text||"").trim())return {ok:false,error:"bad"};
+  try{const {data,error}=await sb.functions.invoke("ai",{body:{mode,text}});
+    if(error){const st=error.context&&error.context.status;return {ok:false,error:st===401?"login":st===429?"busy":"server"}}
+    return data||{ok:false,error:"server"};
+  }catch(e){return {ok:false,error:"server"}}
+}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);})}
+const md=d=>d?String(d).slice(5,10):"—";
+const stc=s=>/납품|닫힘|고침/.test(s)?"st d":"st";
+function ruleLeft(){
+  const ea=myEAs.find(e=>String(e.id)===$("as-ea").value);if(!ea)return;
+  const n=Math.max(0,2-ea.rule_changes_used);
+  $("rule-left").textContent=n?`(무료 2회 중 ${n}회 남음)`:"(무료 2회 다 쓰심 · 이번부터 견적)";
+}
+$("as-ea").addEventListener("change",ruleLeft);
+async function loadMine(){
+  if(!sb||!me)return;
+  const [p,e,a]=await Promise.all([
+    sb.from("profiles").select("email,source").eq("id",me.id).maybeSingle(),
+    sb.from("eas").select("*").order("created_at",{ascending:false}),
+    sb.from("as_requests").select("created_at,kind,status,ea_id").order("created_at",{ascending:false}).limit(30)]);
+  prof=p.data||{source:"direct"};myEAs=e.data||[];const as=a.data||[];
+  $("pay-direct").hidden=FROM_KMONG||prof.source==="kmong";
+  $("login-src").textContent=prof.source==="kmong"?"크몽으로 오신 고객님 · 결제는 크몽 안전결제로 진행됩니다":"직접 오신 고객님";
+  document.querySelectorAll("[data-mock]").forEach(x=>x.textContent="");
+  const sym=id=>{const x=myEAs.find(y=>y.id===id);return x?x.symbol+" "+(x.timeframe||""):"—"};
+  $("ea-list").innerHTML=myEAs.length?myEAs.map(x=>`<tr><td class="l nm">${esc(x.name)}</td><td class="l">${esc(x.symbol)}</td><td>${esc(x.timeframe||"—")}</td><td>${md(x.delivered_at)}</td><td>${as.filter(y=>y.ea_id===x.id).length} 회</td><td class="l"><span class="${stc(x.status)}">${esc(x.status)}</span></td></tr>`).join("")
+    :`<tr><td class="l" colspan="6">아직 납품된 EA가 없습니다. 제작이 시작되면 여기에 보입니다.</td></tr>`;
+  $("as-list").innerHTML=as.length?as.map(x=>`<tr><td class="l">${md(x.created_at)}</td><td class="l">${esc(sym(x.ea_id))}</td><td class="l">${esc(x.kind)}</td><td><span class="${stc(x.status)}">${esc(x.status)}</span></td></tr>`).join("")
+    :`<tr><td class="l" colspan="4">아직 AS 신청이 없습니다.</td></tr>`;
+  $("as-ea").innerHTML=myEAs.length?myEAs.map(x=>`<option value="${x.id}">${esc(x.name)} · ${esc(x.symbol)}${x.delivered_at?" · "+md(x.delivered_at)+" 납품":""}</option>`).join(""):`<option value="">아직 납품된 EA가 없습니다</option>`;
+  ruleLeft();
+  document.querySelectorAll("[data-mail]").forEach(x=>{if(!x.value)x.value=me.email});
+}
+async function tstSaveAS(f){
+  if(!sb||!me)return;
+  const kinds=["오류","규칙 수정","설치","기타"],i=[...f.querySelectorAll('input[name="t"]')].findIndex(x=>x.checked);
+  const body=formFields(f).map(x=>x[0]+": "+x[1]).join("\n").slice(0,4000)||"(내용 없음)";
+  await sb.from("as_requests").insert({user_id:me.id,ea_id:Number($("as-ea").value)||null,kind:kinds[i]||"기타",body});
+  loadMine();
+}
+function authUI(){
+  $("login-b").querySelector("span").textContent=me?"내 계정":"로그인";
+  $("login-out").hidden=!!me;$("login-in").hidden=!me;
+  if(me)$("login-who").textContent=me.email;
+}
+$("login-b").addEventListener("click",()=>{$("login-p").hidden=!$("login-p").hidden});
+document.addEventListener("click",e=>{if(!$("login").contains(e.target))$("login-p").hidden=true});
+$("login-send").addEventListener("click",async()=>{
+  const m=$("login-msg"),mail=$("login-mail").value.trim();
+  if(!/.+@.+\..+/.test(mail)){m.className="hint err";m.textContent=SEND_ERR.mail;return}
+  if(!sb){m.className="hint";m.textContent="화면 시안이라 로그인은 아직 연결 전입니다.";return}
+  $("login-send").disabled=true;
+  const {error}=await sb.auth.signInWithOtp({email:mail,options:{emailRedirectTo:location.origin+location.pathname+"#mine",data:{source:FROM_KMONG?"kmong":"direct"}}});
+  $("login-send").disabled=false;
+  if(error){m.className="hint err";m.textContent=/rate|seconds/i.test(error.message)?"방금 보내셨습니다. 1분 뒤에 다시 눌러 주세요.":SEND_ERR.server;return}
+  m.className="hint ok";m.textContent="메일함을 열고 로그인 링크를 눌러 주세요.";
+});
+$("login-x").addEventListener("click",async()=>{if(sb)await sb.auth.signOut();location.reload()});
+async function initAuth(){
+  if(!SUPABASE_URL||!SUPABASE_ANON)return;
+  try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js")}catch(e){return}
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
+  sb.auth.onAuthStateChange((_ev,s)=>{me=s?s.user:null;authUI();if(me)setTimeout(loadMine,0)});
+}
+initAuth();
+$("as-send").addEventListener("click",async()=>{const q=$("as-q"),c=$("as-chat");if(!q.value.trim())return;
+  const text=q.value;chatAdd(c,"me",esc(text));q.value="";const t=chatAdd(c,"bot",TYPING);
+  const W='<div class="who"><i class="ti ti-sparkles"></i>AS 도우미</div>';
+  const r=await tstAI("as",text);
+  if(r.mock){setTimeout(()=>{t.innerHTML=W+'시안이라 정해 둔 답만 나옵니다. 실제로는 적어 주신 내용과 전문가 탭 기록을 읽고 오류인지 규칙 변경인지 먼저 짚어 드립니다.'},800);return}
+  t.innerHTML=W+(r.ok?`<div class="ai-ans" style="margin:0">${esc(r.answer)}</div>`:esc(AI_ERR[r.error]||AI_ERR.server));c.scrollTop=c.scrollHeight;});
 
 /* 백테스트 잔고 곡선 — 모의: 312거래 · 이긴 비율 38.5% · 1:2 · 1% 위험 · 9연속 손절 구간 포함 */
 const EQ=(()=>{let s=136;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;const res=[];
