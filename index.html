@@ -839,7 +839,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 <script>
 const T={home:["홈",""],order:["TST 자동매매 제작 신청","자동매매"],as:["AS 신청","자동매매"],mine:["내 EA","자동매매"],research:["전략 연구","커뮤니티"],share:["전략 공유","커뮤니티"],rank:["순위","커뮤니티"],intv:["인터뷰","커뮤니티"],board:["게시판","커뮤니티"]};
 /* 보내기 — 구글 앱스스크립트 주소를 받으면 API_URL 에 넣는다. 비어 있으면 화면만 넘어감(시안) */
-const API_URL="";
+const API_URL="https://script.google.com/macros/s/AKfycbwIyBApKYruBXmBAZ16YoOPLtF9NWkVQKpLxEaw27rLcKA5XEGKD9mLzdCE-wevwFvQ/exec";
 async function tstSend(type,mail,fields,hp){
   if(!API_URL)return {ok:true,mock:true};
   try{
