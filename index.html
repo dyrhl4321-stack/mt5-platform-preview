@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TST 터틀 시스템 트레이딩</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
@@ -1082,7 +1082,7 @@ $("login-send").addEventListener("click",async()=>{
   if(!/.+@.+\..+/.test(mail)){m.className="hint err";m.textContent=SEND_ERR.mail;return}
   if(!sb){m.className="hint";m.textContent="화면 시안이라 로그인은 아직 연결 전입니다.";return}
   $("login-send").disabled=true;
-  const {error}=await sb.auth.signInWithOtp({email:mail,options:{emailRedirectTo:location.origin+location.pathname+"#mine",data:{source:FROM_KMONG?"kmong":"direct"}}});
+  const {error}=await sb.auth.signInWithOtp({email:mail,options:{emailRedirectTo:location.origin+location.pathname+"?to=mine",data:{source:FROM_KMONG?"kmong":"direct"}}});
   $("login-send").disabled=false;
   if(error){m.className="hint err";m.textContent=/rate|seconds/i.test(error.message)?"방금 보내셨습니다. 1분 뒤에 다시 눌러 주세요.":SEND_ERR.server;return}
   m.className="hint ok";m.textContent="메일함을 열고 로그인 링크를 눌러 주세요.";
@@ -1090,7 +1090,7 @@ $("login-send").addEventListener("click",async()=>{
 document.querySelectorAll("[data-oauth]").forEach(b=>b.addEventListener("click",async()=>{
   const m=$("login-msg");
   if(!sb){m.className="hint";m.textContent="화면 시안이라 로그인은 아직 연결 전입니다.";return}
-  const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname+"#mine"}});
+  const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname+"?to=mine"}});
   if(error){m.className="hint err";m.textContent=/not enabled|provider/i.test(error.message)?"이 로그인은 아직 준비 중입니다. 이메일 링크로 받아 주세요.":SEND_ERR.server}
 }));
 $("login-x").addEventListener("click",async()=>{if(sb)await sb.auth.signOut();location.reload()});
@@ -1098,7 +1098,8 @@ async function initAuth(){
   if(!SUPABASE_URL||!SUPABASE_ANON)return;
   try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js")}catch(e){return}
   sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
-  sb.auth.onAuthStateChange((_ev,s)=>{me=s?s.user:null;authUI();if(me)setTimeout(loadMine,0)});
+  sb.auth.onAuthStateChange((_ev,s)=>{me=s?s.user:null;authUI();if(me)setTimeout(loadMine,0);
+    if(me&&/[?&]to=mine/.test(location.search)){history.replaceState(null,"",location.pathname+"#mine");go("mine")}});
 }
 initAuth();
 $("as-send").addEventListener("click",async()=>{const q=$("as-q"),c=$("as-chat");if(!q.value.trim())return;
