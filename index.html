@@ -1041,7 +1041,7 @@ document.querySelectorAll("[data-fill-as]").forEach(b=>b.addEventListener("click
 
 /* 로그인 · 고객 페이지 (Supabase) — 두 값이 비어 있으면 지금처럼 시안으로 동작 */
 // 문의 주소: 채워지면 왼쪽 아래 버튼이 보임 (비어 있으면 숨김)
-const ASK_KAKAO="";   // 예: https://pf.kakao.com/_xxxx/chat 또는 https://open.kakao.com/o/xxxx
+const ASK_KAKAO="https://pf.kakao.com/_qnbeX/chat";   // 예: https://pf.kakao.com/_xxxx/chat 또는 https://open.kakao.com/o/xxxx
 const ASK_TELEGRAM=""; // 예: https://t.me/아이디
 [["ask-kt",ASK_KAKAO],["ask-tg",ASK_TELEGRAM]].forEach(([id,u])=>{if(u){const x=document.getElementById(id);x.href=u;x.hidden=false}});
 const SUPABASE_URL="https://tvmkfqmdpudtijxpejmc.supabase.co";
