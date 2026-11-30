@@ -1044,7 +1044,7 @@ document.querySelectorAll("[data-fill-as]").forEach(b=>b.addEventListener("click
 /* 로그인 · 고객 페이지 (Supabase) — 두 값이 비어 있으면 지금처럼 시안으로 동작 */
 // 문의 주소: 채워지면 왼쪽 아래 버튼이 보임 (비어 있으면 숨김)
 const ASK_KAKAO="https://pf.kakao.com/_qnbeX/chat";   // 예: https://pf.kakao.com/_xxxx/chat 또는 https://open.kakao.com/o/xxxx
-const ASK_TELEGRAM=""; // 예: https://t.me/아이디
+const ASK_TELEGRAM="https://t.me/turtle_system_ea_bot";
 [["ask-kt",ASK_KAKAO],["ask-tg",ASK_TELEGRAM]].forEach(([id,u])=>{if(u){const x=document.getElementById(id);x.href=u;x.hidden=false}});
 const SUPABASE_URL="https://tvmkfqmdpudtijxpejmc.supabase.co";
 const SUPABASE_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk";  // Project Settings → API → anon public 키 (공개해도 되는 키. 권한은 DB 규칙이 막음)
