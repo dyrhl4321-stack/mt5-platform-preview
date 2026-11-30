@@ -56,7 +56,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .side .ask a:hover{background:var(--side2);color:#fff}
 .side .ask a i{font-size:17px;flex:none}
 .side .ask a.kt i{color:#fee500}.side .ask a.tg i{color:#4aa3e8}
-.side .ask a[hidden]{display:none}
+.side .ask a[hidden]{display:none}.side .ask .mo{display:none}
 .side .mkt{padding:16px 22px;border-top:1px solid #22252c;font-size:13px}
 .side .mkt div{display:flex;justify-content:space-between;padding:4px 0}
 .side .mkt b{color:#d6d9de;font-weight:600}
@@ -347,12 +347,14 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
   .logo{height:52px;padding:0 14px;border-bottom:0;border-right:1px solid #22252c;flex:none}
   .logo small{display:none}
   .grp{display:flex;align-items:center;gap:2px;padding:0 6px;flex:none}
-  .grp h4,.side .mkt,.grp a small,.side .acct span,.side .ask{display:none}
+  .grp h4,.side .mkt,.grp a small,.side .acct span,.side .ask h5{display:none}
+  .side .ask{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:8px;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border:0;border-top:1px solid #22252c;border-radius:0;background:#131722}
+  .side .ask a{flex:1 1 0;min-width:0;height:44px;justify-content:center;background:var(--side2);color:#fff}.side .ask .pc{display:none}.side .ask .mo{display:inline}
   .grp a{height:36px;padding:0 11px;white-space:nowrap;font-size:14px}
   .grp a.on:before{display:none}
   .top{position:static;height:auto;padding:16px}
   .top .crumb,.top .btn,.search{display:none}
-  .body{padding:12px 12px 32px}
+  .body{padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
   .hero .copy{padding:24px 20px}
   .hero h2{font-size:24px}
   #chart{height:240px}
@@ -405,7 +407,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
     <h5>문의 · 바로 답장드립니다</h5>
     <a class="kt" id="ask-kt" href="#" target="_blank" rel="noopener" hidden><i class="ti ti-message-circle-filled"></i>카카오톡 문의</a>
     <a class="tg" id="ask-tg" href="#" target="_blank" rel="noopener" hidden><i class="ti ti-brand-telegram"></i>텔레그램 문의</a>
-    <a class="ml" href="mailto:dyrhl4321@gmail.com?subject=%5BTST%5D%20%EB%AC%B8%EC%9D%98"><i class="ti ti-mail"></i>dyrhl4321@gmail.com</a>
+    <a class="ml" href="mailto:dyrhl4321@gmail.com?subject=%5BTST%5D%20%EB%AC%B8%EC%9D%98"><i class="ti ti-mail"></i><span class="pc">dyrhl4321@gmail.com</span><span class="mo">메일 문의</span></a>
   </div>
   <button class="acct" type="button" id="acct"><i class="av" id="acct-av"><i class="ti ti-user"></i></i><span><b id="acct-name">로그인</b><small id="acct-mail">카카오 · 구글로 시작</small></span></button>
   <div class="mkt n">
