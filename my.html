@@ -80,11 +80,11 @@ function paint(){const ok=devs.filter(x=>x.confirmed_at),wait=devs.find(x=>!x.co
   else if(stop==="flat"){const f=s.flat||{};off=true;if(f.state==="done"){t="꺼짐";d="전부 정리됐습니다."}else{t="정리하는 중";d="남은 포지션 "+(f.left??"확인 중")+"개"}}
   else if(stop==="no_new"){t="새 진입 꺼짐";d="들고 있는 세트는 원래 손절·익절대로 갑니다.";off=true}
   else if(s.halted||s.account_mismatch||!s.mt5_ok||!s.trade_ok){t="멈춤";d="위의 안내를 확인해 주세요.";off=true}
-  else if(stop==="run"){t="켜짐";d="정한 규칙대로 돌고 있습니다."}else{t="확인 중";d="상태를 기다리고 있습니다."}
+  else if(stop==="run"){t="켜짐";d="정한 규칙대로 돌고 있습니다."}else{t="확인 안 됨";d="켜져 있는지 아직 알 수 없습니다. 끄기는 누를 수 있습니다.";off=true}
   $("t").textContent=t;$("t").className="st"+(off?" off":"");$("d").textContent=d;
   const b=k=>document.querySelector(`[data-s=${k}]`);
   b("run").hidden=stop!=="no_new"&&stop!=="flat";b("run").disabled=busy||!!p||!eng||!ctl||s.account_mismatch||(stop==="flat"&&(!s.flat||s.flat.state!=="done"));
-  b("no_new").hidden=eng&&stop!=="run"&&!(p&&p.stop==="run");b("no_new").disabled=busy||(p&&p.stop!=="run");b("flat").hidden=eng&&stop==="flat"&&!!s.flat&&s.flat.state!=="failed";b("flat").disabled=busy||(p&&p.stop==="flat");
+  b("no_new").hidden=eng&&(stop==="no_new"||stop==="flat")&&!(p&&p.stop==="run");b("no_new").disabled=busy||(p&&p.stop!=="run");b("flat").hidden=eng&&stop==="flat"&&!!s.flat&&s.flat.state!=="failed";b("flat").disabled=busy||(p&&p.stop==="flat");
   $("cf").hidden=!ask;$("bt").hidden=!!ask;if(ask){$("cq").textContent=ask.q;$("cy").textContent=ask.ok;$("cy").className="btn "+ask.c;$("cy").disabled=busy||b(ask.s).disabled}
   $("f").innerHTML=[["계좌","····"+esc(s.account_tail||"")+" · "+(s.account_tail?(s.is_demo?"데모":"실계좌"):"확인 중")],["잔고",mny(s.balance,s.currency)],["오늘 손익",mny(s.day_pnl,s.currency)],["하루 한도까지",mny(s.day_left,s.currency)]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");
   const nm=k=>esc((NAME[k]||k||"").split(" /")[0]);
