@@ -2,71 +2,145 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#131722">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="TST">
+<link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <title>내 자동매매 · TST</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 폰용 '내 자동매매'. 색·버튼 = 패널과 같은 값 */
-:root{--bg:#f0f3fa;--rule:#e0e3eb;--rule2:#d1d4dc;--tx:#2a2e39;--hi:#131722;--dim:#6a6d78;--pt:#3e6e5c;--bad:#b3202f;--up:#f23645;--dn:#2962ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
-h1,h2,p,dl,dd{margin:0}button,input{font:inherit;color:inherit}a{color:inherit}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
-header{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;background:#131722;color:#fff}header b{font-weight:800;letter-spacing:.06em;font-size:17px}header span{color:#b2b5be;font-size:14px;flex:1}header button{border:1px solid #3a3f4b;border-radius:6px;background:none;color:#d6d9de;height:34px;padding:0 10px;font-size:13.5px}
-main{max-width:560px;margin:0 auto;padding:12px 12px 40px;display:grid;gap:12px}
-.box{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:16px}.box h2{font-size:16px;color:var(--hi);margin-bottom:8px}
-.st{font-size:22px;font-weight:700;color:var(--hi);line-height:1.3}.st.off{color:var(--bad)}.dim{color:var(--dim);font-size:14px}
-.btn{display:block;width:100%;min-height:50px;padding:10px 16px;border:1px solid var(--rule2);border-radius:6px;background:#fff;font-weight:600;cursor:pointer;margin-top:10px}.btn.ink{background:var(--hi);border-color:var(--hi);color:#fff}.btn.red{background:#d7263a;border-color:#d7263a;color:#fff}.btn.pt{background:var(--pt);border-color:var(--pt);color:#fff}.btn.kk{background:#fee500;border-color:#fee500;color:#191600}.btn[disabled]{opacity:.4}
-.cf{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px}.al{border-color:#e3b5ba;color:var(--bad);font-weight:600;font-size:15px}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}dt{font-size:13px;color:var(--dim)}dd{font-size:18px;font-weight:700;color:var(--hi)}
-.ln{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #f0f1f3}.ln:first-of-type{border:0}.ln b{color:var(--hi)}.ln span{color:var(--dim);text-align:right}.u{color:var(--up)!important}.d{color:var(--dn)!important}
-.ck{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--hi);flex:none}
-select{width:100%;height:44px;border:1px solid var(--rule2);border-radius:6px;background:#fff;padding:0 10px;font:inherit}
+/* 폰용 '내 자동매매'. 색 = 플랫폼·패널과 같은 값 */
+:root{--bg:#f0f3fa;--rule:#e0e3eb;--rule2:#d1d4dc;--tx:#2a2e39;--hi:#131722;--dim:#5d606b;--pt:#3e6e5c;--pts:#e8f0ec;--up:#f23645;--ups:#fdecee;--dn:#2962ff;--dns:#e9effe;--bad:#b3202f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--dn);outline-offset:2px}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.demo{background:#fff;border-bottom:1px solid var(--rule);text-align:center;font-size:12.5px;color:var(--dim);padding:5px}
+.wrap{max-width:520px;margin:0 auto;padding-bottom:92px}
+.hero{background:var(--hi);color:#d6d9de}
+.bar{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px}.bar svg.mk{width:34px;height:26px}.bar b{color:#fff;font-weight:800;letter-spacing:.06em;font-size:17px;flex:1}
+.bar button{position:relative;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#fff}.bar .i{width:22px;height:22px}.bar em{position:absolute;top:6px;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--up);color:#fff;font-size:11px;font-weight:700;line-height:17px;font-style:normal;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px}.chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:4px;background:#2a2e39;color:#d6d9de;font-size:12.5px;font-weight:600}.chip .i{width:14px;height:14px}.chip.ok .i{color:#7fb39a}.chip.no{background:#4a1f26;color:#ffb3ba}
+.bal{padding:16px 16px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.bal small{display:block;font-size:13px;color:#b2b5be}.bal strong{font-size:30px;line-height:1.2;color:#fff;font-weight:700;letter-spacing:-.02em}.bal .r{text-align:right}.bal .r b{font-size:17px;display:block}.hero .u{color:#ff6b78}.hero .d{color:#6f97ff}
+.eq{display:block;width:100%;height:112px;margin-top:8px}
+.seg{display:flex;padding:0 16px 14px;gap:4px}.seg button{flex:1;height:34px;border:0;border-radius:6px;background:none;color:#b2b5be;font-size:13.5px;font-weight:600}.seg button.on{background:#2a2e39;color:#fff}
+main{padding:12px;display:grid;gap:12px}
+.box{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden}.box>.t{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--rule)}.box>.t h2{font-size:16px;color:var(--hi);flex:1}.box>.t .i{color:var(--hi)}.box>.t span{font-size:13px;color:var(--dim)}.box>.t button{border:0;background:none;color:var(--dim);font-size:13.5px;display:flex;align-items:center;height:32px;padding:0}.box>.t button .i{width:16px;height:16px;color:inherit}
+.run{display:flex;align-items:center;gap:12px;padding:16px}.run .dot{width:46px;height:46px;border-radius:6px;background:var(--pts);color:var(--pt);display:grid;place-items:center}.run .dot .i{width:24px;height:24px}.run.off .dot{background:var(--ups);color:var(--bad)}.run.ing .dot{background:#f0f1f3;color:var(--dim)}.run b{display:block;font-size:19px;color:var(--hi);line-height:1.3}.run p{font-size:13.5px;color:var(--dim)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}.btn{min-height:50px;border:1px solid var(--rule2);border-radius:6px;background:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px}.btn.ink{background:var(--hi);border-color:var(--hi);color:#fff}.btn.red{background:#d7263a;border-color:#d7263a;color:#fff}.btn.pt{background:var(--pt);border-color:var(--pt);color:#fff}.btn[disabled]{opacity:.4}.btn.w{grid-column:1/-1}
+.cf{border-top:1px solid var(--rule);background:#f6f7fa;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.cf p{grid-column:1/-1;font-weight:600;color:var(--hi)}
+.lim{padding:14px 16px}.lim div{display:flex;justify-content:space-between;font-size:14px}.lim div b{color:var(--hi)}.lim .g{height:8px;border-radius:4px;background:var(--bg);margin:8px 0 6px;overflow:hidden}.lim .g i{display:block;height:100%;background:var(--hi)}.lim small{color:var(--dim);font-size:13px}
+.set{padding:14px 16px;border-bottom:1px solid var(--rule)}.set:last-child{border:0}.set .h{display:flex;align-items:center;gap:8px}.set .h b{font-size:16px;color:var(--hi)}.tag{height:22px;line-height:22px;padding:0 7px;border-radius:4px;font-size:12.5px;font-weight:700}.tag.b{background:var(--ups);color:#c01526}.tag.s{background:var(--dns);color:#1d4fd8}.tag.n{background:var(--bg);color:var(--hi)}.tag.g{background:var(--pts);color:var(--pt)}.set .h .p{margin-left:auto;font-size:18px;font-weight:700}.u{color:#d81f30}.d{color:var(--dn)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border:1px solid var(--rule);border-radius:6px}.kv div{padding:8px 10px;border-right:1px solid var(--rule)}.kv div:last-child{border:0}.kv small{display:block;font-size:12.5px;color:var(--dim)}.kv b{font-size:14.5px;color:var(--hi)}
+.sym{display:grid;grid-template-columns:40px minmax(0,1fr) 74px auto;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule)}.sym:last-child{border:0}.sym .lg{width:40px;height:40px;border-radius:6px;background:var(--hi);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}.sym b{display:block;color:var(--hi);line-height:1.3}.sym small{font-size:12.5px;color:var(--dim);display:block}.sym .r{text-align:right}.sym .r small{font-weight:600}.sym svg{width:74px;height:32px}.sym .r .u{color:#d81f30}.sym .r .d{color:var(--dn)}
+.week{display:block;width:100%;height:128px}
+.al{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule)}.al:last-child{border:0}.al .ic{width:36px;height:36px;border-radius:6px;display:grid;place-items:center;background:var(--bg);color:var(--hi)}.al .ic.b{background:var(--ups);color:#c01526}.al .ic.s{background:var(--dns);color:#1d4fd8}.al .ic.g{background:var(--pts);color:var(--pt)}.al .ic.x{background:var(--hi);color:#fff}.al .tx{flex:1;min-width:0}.al b{display:block;color:var(--hi)}.al p{font-size:13.5px;color:var(--dim)}.al time{font-size:12.5px;color:var(--dim);white-space:nowrap}.al.new{background:#f8f9fc}
+.flt{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--rule);overflow-x:auto}.flt button{height:36px;padding:0 12px;border:1px solid var(--rule2);border-radius:6px;background:#fff;font-size:13.5px;font-weight:600;white-space:nowrap}.flt button.on{background:var(--hi);border-color:var(--hi);color:#fff}
+.sw{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 16px;border:0;border-bottom:1px solid var(--rule);background:#fff;text-align:left}.sw:last-child{border:0}.sw>span{flex:1}.sw b{display:block;color:var(--hi);font-weight:600}.sw small{color:var(--dim);font-size:13px}.sw u{width:44px;height:26px;border-radius:13px;background:#b9bdc8;position:relative;flex:none;transition:background .15s}.sw u:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}.sw[aria-checked=true] u{background:var(--pt)}.sw[aria-checked=true] u:after{left:21px}
+.sw .i{color:var(--hi)}.pad{padding:14px 16px;font-size:13.5px;color:var(--dim)}.pad .btn{width:100%;margin-top:10px;color:var(--hi);font-size:15px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule2);padding-bottom:env(safe-area-inset-bottom);z-index:5}nav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}nav button{height:60px;border:0;background:none;color:var(--dim);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}nav .i{width:23px;height:23px}nav button.on{color:var(--hi)}nav button.on .i{stroke-width:2.3}
+.push{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));max-width:504px;margin:0 auto;background:#fff;border:1px solid var(--rule2);border-radius:8px;box-shadow:0 6px 20px rgba(19,23,34,.22);padding:12px 14px;display:flex;gap:12px;z-index:20;transform:translateY(-140%);transition:transform .25s}.push.on{transform:none}.push .lg{width:38px;height:38px;border-radius:8px;background:var(--hi);display:grid;place-items:center;flex:none}.push .lg svg{width:26px}.push b{display:block;color:var(--hi)}.push p{font-size:14px}.push time{margin-left:auto;font-size:12.5px;color:var(--dim);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.card{padding:16px}.card h2{font-size:16px;color:var(--hi);margin-bottom:8px}.card .btn{width:100%;margin-top:10px}.btn.kk{background:#fee500;border-color:#fee500;color:#191600}.dim{color:var(--dim);font-size:14px}
+.warn{padding:12px 16px;border-color:#e3b5ba;color:var(--bad);font-weight:600}.ck{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--hi);flex:none}
+select{width:100%;height:46px;border:1px solid var(--rule2);border-radius:6px;background:#fff;padding:0 10px}.pg{display:grid;gap:12px}.bar button#out{width:auto;padding:0 10px;font-size:13.5px;color:#d6d9de}.eqn{padding:26px 16px;font-size:13.5px;color:#b2b5be}
 </style>
 </head>
 <body>
-<header><b>TST</b><span>내 자동매매</span><button id="out" hidden>로그아웃</button></header>
-<main>
- <section class="box al" id="al" role="alert" hidden></section>
- <section class="box" id="load">불러오는 중입니다.</section>
- <section class="box" id="login" hidden><h2>로그인</h2><p class="dim">설치 때 연결한 계정으로 로그인하면 폰에서 상태를 보고 끄고 켤 수 있습니다.</p><button class="btn kk" id="kk">카카오로 로그인</button><p class="dim" id="lm" role="status"></p></section>
- <section class="box" id="link" hidden><h2>이 PC를 연결할까요?</h2><p>연결하면 이 계정으로 폰에서 상태를 보고, 끄고, 켤 수 있습니다.</p>
-  <label class="ck"><input type="checkbox" id="agree"><span>잔고, 손익, 들고 있는 세트, 종목별 상태와 리스크(%), 계좌 끝 4자리가 TST 서버를 거쳐 내 폰에 보이는 것에 동의합니다. 비밀번호와 전략은 보내지 않습니다. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span></label>
-  <button class="btn ink" id="lk" disabled>이 PC 연결</button><button class="btn" id="lx">취소</button></section>
- <section class="box" id="wait" hidden><h2>PC에서 확인해 주세요</h2><p>PC 설치 화면에 내 계정이 뜹니다. [맞습니다]를 누르면 연결됩니다.</p><button class="btn" id="wx">연결 취소</button></section>
- <section class="box" id="none" hidden><h2>연결된 PC가 없습니다</h2><p class="dim">PC 설치 화면에 나오는 QR을 폰 카메라로 찍어 주세요.</p></section>
- <select id="sel" aria-label="PC 고르기" hidden></select>
- <div id="app" hidden style="display:grid;gap:12px">
-  <section class="box"><p class="st" id="t"></p><p class="dim" id="d"></p>
-   <div id="bt"><button class="btn pt" data-s="run">다시 켜기</button><button class="btn ink" data-s="no_new">새 진입 끄기</button><button class="btn red" data-s="flat">전부 정리하고 끄기</button></div>
-   <div class="cf" id="cf" hidden><p id="cq"></p><button class="btn" id="cy"></button><button class="btn" id="cn">취소</button></div></section>
-  <section class="box"><dl id="f"></dl></section>
-  <section class="box"><h2>들고 있는 세트</h2><div id="o"></div></section>
-  <section class="box"><h2>종목</h2><div id="y"></div><p class="dim" style="margin-top:8px">종목과 리스크는 PC 패널에서 바꿉니다.</p></section>
-  <section class="box"><p class="dim">이 화면이 안 되면 PC에서 끄세요. PC도 어려우면 MT5 폰 앱에서 포지션을 직접 닫을 수 있습니다. 다만 앱으로는 자동매매가 꺼지지 않습니다.</p><button class="btn" id="un">이 PC 연결 끊기</button></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" /><path d="M12 16h.01" /></symbol><symbol id="i-arrow-down-right" viewBox="0 0 24 24"><path d="M7 7l10 10" /><path d="M17 8l0 9l-9 0" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></symbol><symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M4 19l16 0" /><path d="M4 15l4 -6l4 2l4 -5l4 4" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M9 12h6" /><path d="M12 9v6" /></symbol><symbol id="i-device-desktop" viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" /><path d="M7 20h10" /><path d="M9 16v4" /><path d="M15 16v4" /></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></symbol><symbol id="i-player-pause" viewBox="0 0 24 24"><path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /><path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /></symbol><symbol id="i-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8z" /></symbol><symbol id="i-plug-connected" viewBox="0 0 24 24"><path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z" /><path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z" /><path d="M3 21l2.5 -2.5" /><path d="M18.5 5.5l2.5 -2.5" /><path d="M10 11l-2 2" /><path d="M13 14l-2 2" /></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M7 6a7.75 7.75 0 1 0 10 0" /><path d="M12 4l0 8" /></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M8 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h5.697" /><path d="M18 14v4h4" /><path d="M18 11v-4a2 2 0 0 0 -2 -2h-2" /><path d="M8 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" /><path d="M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M8 11h4" /><path d="M8 15h3" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol><symbol id="i-shield-x" viewBox="0 0 24 24"><path d="M13.252 20.601c-.408 .155 -.826 .288 -1.252 .399a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.19 7.357" /><path d="M22 22l-5 -5" /><path d="M17 22l5 -5" /></symbol><symbol id="i-stack-2" viewBox="0 0 24 24"><path d="M12 4l-8 4l8 4l8 -4l-8 -4" /><path d="M4 12l8 4l8 -4" /><path d="M4 16l8 4l8 -4" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" /><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></symbol><symbol id="i-unlink" viewBox="0 0 24 24"><path d="M17 22v-2" /><path d="M9 15l6 -6" /><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" /><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" /><path d="M20 17h2" /><path d="M2 7h2" /><path d="M7 2v2" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" /><path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" /></symbol><symbol id="i-tst" viewBox="0 0 34 26"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></symbol></svg>
+<div class="wrap">
+<header class="hero">
+ <div class="bar"><svg class="mk" viewBox="0 0 34 26"><use href="#i-tst"/></svg><b>TST</b><button id="out" hidden>로그아웃</button><button id="bell" data-go="alert" aria-label="알림 보기" hidden><svg class="i"><use href="#i-bell"/></svg><em id="cnt" hidden></em></button></div>
+ <div id="hm" hidden>
+  <div class="chips" id="chips"></div>
+  <div class="bal"><div><small id="el"></small><strong id="eqv"></strong></div><div class="r"><small id="pl"></small><b id="pv"></b></div></div>
+  <svg class="eq" id="eq" viewBox="0 0 390 112" preserveAspectRatio="none" role="img" aria-label="평가금 흐름"></svg><p class="eqn" id="eqn" hidden>평가금 기록이 쌓이면 여기에 그래프가 보입니다.</p>
+  <div class="seg"><button data-r="1" class="on">오늘</button><button data-r="7">1주</button><button data-r="30">1달</button></div>
  </div>
+</header>
+<main>
+ <section class="box warn" id="al" role="alert" hidden></section>
+ <section class="box card" id="load">불러오는 중입니다.</section>
+ <section class="box card" id="login" hidden><h2>로그인</h2><p class="dim">설치 때 연결한 계정으로 로그인하면 폰에서 상태를 보고 끄고 켤 수 있습니다.</p><button class="btn kk" id="kk">카카오로 로그인</button><p class="dim" id="lm" role="status"></p></section>
+ <section class="box card" id="link" hidden><h2>이 PC를 연결할까요?</h2><p>연결하면 이 계정으로 폰에서 상태를 보고, 끄고, 켤 수 있습니다.</p>
+  <label class="ck"><input type="checkbox" id="agree"><span>잔고, 평가금 기록, 손익, 들고 있는 세트와 가격, 종목별 상태와 리스크(%), 진입·청산 알림, 계좌 끝 4자리가 TST 서버를 거쳐 내 폰에 보이는 것에 동의합니다. 비밀번호와 전략은 보내지 않습니다. <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">개인정보처리방침</a></span></label>
+  <button class="btn ink" id="lk" disabled>이 PC 연결</button><button class="btn" id="lx">취소</button></section>
+ <section class="box card" id="wait" hidden><h2>PC에서 확인해 주세요</h2><p>PC 설치 화면에 내 계정이 뜹니다. [맞습니다]를 누르면 연결됩니다.</p><button class="btn" id="wx">연결 취소</button></section>
+ <section class="box card" id="none" hidden><h2>연결된 PC가 없습니다</h2><p class="dim">PC 설치 화면에 나오는 QR을 폰 카메라로 찍어 주세요.</p></section>
+ <select id="sel" aria-label="PC 고르기" hidden></select>
+ <section class="pg" id="p-home" hidden>
+  <div class="box"><div class="run" id="run"><span class="dot"><svg class="i"><use id="ri" href="#i-power"/></svg></span><div><b id="t"></b><p id="d"></p></div></div>
+   <div class="acts" id="bt"><button class="btn pt" data-s="run"><svg class="i"><use href="#i-player-play"/></svg>다시 켜기</button><button class="btn ink" data-s="no_new"><svg class="i"><use href="#i-player-pause"/></svg>새 진입 끄기</button><button class="btn red" data-s="flat"><svg class="i"><use href="#i-power"/></svg>전부 정리</button></div>
+   <div class="cf" id="cf" hidden><p id="cq"></p><button class="btn" id="cy"></button><button class="btn" id="cn">취소</button></div></div>
+  <div class="box lim" id="lim" hidden></div>
+  <div class="box"><div class="t"><svg class="i"><use href="#i-stack-2"/></svg><h2>들고 있는 세트</h2><span class="sc"></span></div><div class="sets"></div></div>
+  <div class="box"><div class="t"><svg class="i"><use href="#i-chart-line"/></svg><h2>종목</h2><span>리스크는 PC에서 변경</span></div><div id="y"></div></div>
+  <div class="box"><div class="t"><svg class="i"><use href="#i-bell"/></svg><h2>최근 알림</h2><button data-go="alert">전체 <svg class="i"><use href="#i-chevron-right"/></svg></button></div><div id="al3"></div></div>
+  <div class="box" id="wkb" hidden><div class="t"><svg class="i"><use href="#i-report"/></svg><h2>최근 7일 손익</h2><span>닫힌 것 · 한국 날짜</span></div><svg class="week" id="week" viewBox="0 0 366 128" role="img" aria-label="최근 7일 손익 막대"></svg></div>
+ </section>
+ <section class="pg" id="p-set" hidden><div class="box"><div class="t"><svg class="i"><use href="#i-stack-2"/></svg><h2>들고 있는 세트</h2><span class="sc"></span></div><div class="sets"></div></div><div class="box"><div class="t"><svg class="i"><use href="#i-report"/></svg><h2>오늘 닫힌 세트</h2><span id="clc"></span></div><div id="cl"></div></div></section>
+ <section class="pg" id="p-alert" hidden><div class="box"><div class="t"><svg class="i"><use href="#i-bell"/></svg><h2>알림</h2><span>30일 보관</span></div><div class="flt" id="flt"></div><div id="alall"></div></div></section>
+ <section class="pg" id="p-cfg" hidden><div class="box"><div class="t"><svg class="i"><use href="#i-bell"/></svg><h2>폰 알림</h2></div><div class="pad"><span id="pm"></span><button class="btn" id="pb" hidden></button></div><div id="sws"></div></div>
+  <div class="box"><div class="t"><svg class="i"><use href="#i-device-desktop"/></svg><h2>연결된 PC</h2><span id="pcn"></span></div><div class="pad">이 화면이 안 되면 PC에서 끄세요. PC도 어려우면 MT5 폰 앱에서 포지션을 직접 닫을 수 있습니다. 다만 앱으로는 자동매매가 꺼지지 않습니다.<button class="btn" id="un">이 PC 연결 끊기</button></div></div></section>
 </main>
+</div>
+<nav aria-label="메뉴" id="nv" hidden><div id="nav"></div></nav>
 <script>
 const $=i=>document.getElementById(i),qs=new URLSearchParams(location.search),MOCKED=["localhost","127.0.0.1"].includes(location.hostname)&&qs.has("mock");
 const SB_URL="https://tvmkfqmdpudtijxpejmc.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk"; // 공개 키(권한은 DB 규칙)
-const NAME={XAUUSD:"금",NAS100:"나스닥 100",EURUSD:"유로 / 달러",USOUSD:"WTI 원유"},WHY={off:"꺼 둠",min_lot:"리스크가 작아 안 들어감",ready:"기다리는 중",open:"세트 있음"};
+const NAME={XAUUSD:"금",NAS100:"나스닥 100",EURUSD:"유로 / 달러",USOUSD:"WTI 원유"},SHORT={XAUUSD:"XAU",NAS100:"NAS",EURUSD:"EUR",USOUSD:"WTI"},VAPID="",WHY={off:"꺼 둠",min_lot:"리스크가 작아 안 들어감",ready:"기다리는 중",open:"세트 있음"};
 const ERR={taken:"이미 다른 계정에 연결된 PC입니다. PC에서 새 QR을 받아 주세요.",too_many:"PC는 3대까지 연결됩니다. 안 쓰는 PC를 끊어 주세요.",offline:"PC가 응답하지 않아 켤 수 없습니다.",busy:"앞에 보낸 것이 아직 처리 중입니다.",too_fast:"너무 자주 눌렀습니다. 잠시 뒤에 다시 눌러 주세요.",not_confirmed:"PC에서 먼저 확인해 주세요."};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const mny=(v,c)=>v==null?"—":(v<0?"−":"")+(c&&c!=="USD"?esc(c)+" ":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const ls={get(){try{const x=JSON.parse(localStorage.getItem("tst_link")||"null");return x&&Date.now()-x.t<900000?x.h:null}catch(e){return null}},set(h){try{h?localStorage.setItem("tst_link",JSON.stringify({h,t:Date.now()})):localStorage.removeItem("tst_link")}catch(e){}}};
-let sb,me=null,devs=[],cmds=[],cur=null,ask=null,code=null,err="",busy=false,loaded=false,lastOk=0;
+let sb,me=null,devs=[],cmds=[],cur=null,ask=null,code=null,err="",busy=false,loaded=false,lastOk=0,tab=location.hash==="#alert"?"alert":"home",rg=1,evs=[],pts=[],ptAt=0,ptKey="",flt="all",sub=null;
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`,H=(e,h)=>{if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}},cls=v=>v>0?"u":v<0?"d":"",sgn=(v,c)=>(v>0?"+":"")+mny(v,c),px=v=>v==null?"—":v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:5});
+const kv={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}},kday=t=>new Date(Date.parse(t)+324e5).toISOString().slice(0,10);
+const SW=[["in","arrow-up-right","새 진입"],["add","circle-plus","추가 체결"],["tp","target","익절"],["sl","shield-x","손절"],["out","unlink","정리"],["stop","power","끄기·켜기"],["halt","alert-triangle","한도 도달"],["stall","refresh","자동매매 멈춤"],["mt5","plug-connected","MT5 끊김"],["off","device-desktop","PC 끊김"],["on","plug-connected","PC 다시 연결"],["day","report","하루 정리 (아침 7시)"]],TABS=[["home","home","홈"],["set","stack-2","세트"],["alert","bell","알림"],["cfg","settings","설정"]];
+const path=(v,w,h,p=6)=>{const a=Math.min(...v),z=Math.max(...v);return v.map((x,i)=>(i?"L":"M")+(i*w/(v.length-1)).toFixed(1)+" "+(p+(h-2*p)*(z>a?1-(x-a)/(z-a):.5)).toFixed(1)).join("")};
+const evText=(()=>{const NAME = { XAUUSD: "금", NAS100: "나스닥 100", EURUSD: "유로", USOUSD: "WTI 원유" };
+const n = (v, d) => v.toLocaleString("en-US", { maximumFractionDigits: d });
+const pnl = v => v == null ? "" : (v < 0 ? "−" : "+") + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function text(kind, d = {}) {
+  const s = NAME[d.symbol] || d.symbol || "", side = d.dir === "buy" ? " 매수" : d.dir === "sell" ? " 매도" : "", by = d.src === "phone" ? "폰에서 누름" : "PC에서 누름";
+  const b = [d.lot != null && n(d.lot, 2) + "랏", d.price != null && n(d.price, 5), pnl(d.pnl)].filter(Boolean).join(" · ");
+  switch (kind) {
+    case "in": return [s + side + " 들어갔습니다", b];
+    case "add": return [s + side + " 추가 체결", b];
+    case "tp": return [s + (d.pnl < 0 ? " 닫힘 (손실)" : " 익절"), b]; // 글은 손익 부호를 따른다
+    case "sl": return [s + (d.pnl > 0 ? " 닫힘 (이익)" : " 손절"), b];
+    case "out": return [s + " 정리", b];
+    case "stop": return [d.stop === "run" ? "다시 켰습니다" : d.stop === "flat" ? "전부 정리를 시작했습니다" : "새 진입을 껐습니다", by];
+    case "halt": return d.halt === "day" ? ["하루 손실 한도에 닿았습니다", "새 진입을 멈췄습니다. 다음 날 자동으로 풀립니다."] : ["한도에 닿아 멈췄습니다", "새 진입을 멈췄습니다."];
+    case "stall": return d.ok ? ["자동매매가 다시 돌고 있습니다", ""] : ["자동매매가 멈춘 것 같습니다", "PC는 켜져 있는데 3분 넘게 답이 없습니다."];
+    case "mt5": return d.ok ? ["MT5가 다시 연결됐습니다", ""] : ["MT5 연결이 끊겼습니다", "MT5 로그인과 자동매매 허용을 확인해 주세요."];
+    case "off": return ["PC가 응답하지 않습니다", "2분 넘게 답이 없습니다. PC 전원과 인터넷을 확인해 주세요."];
+    case "on": return ["PC가 다시 연결됐습니다", (d.min || 1) + "분 끊김"];
+    case "day": return ["어제 정리", `들어감 ${d.in || 0} · 익절 ${d.tp || 0} · 손절 ${d.sl || 0} · ${pnl(d.pnl || 0)}`];
+  }
+  return ["알림", ""];
+}
+return text})();
 {const m=/^#link=([0-9a-f]{64})$/.exec(location.hash);if(m){code=m[1];ls.set(code);history.replaceState(null,"",location.pathname+location.search)}else code=ls.get()}
 const age=t=>t?(Date.now()-Date.parse(t))/1000:1e9,fail=e=>{const k=Object.keys(ERR).find(x=>String(e&&e.message||e).includes(x));return k?ERR[k]:"처리하지 못했습니다. 잠시 뒤에 다시 해 주세요."};
+let evAt=0,evKey="";async function extra(){const id=cur;
+ if(evKey!==id||Date.now()-evAt>9000){if(evKey!==id)evs=[];evKey=id;evAt=Date.now();const e=await sb.from("device_events").select("id,kind,data,at").eq("device_id",id).order("id",{ascending:false}).limit(300);if(id===cur&&!e.error)evs=e.data}
+ const k=id+rg;if(ptKey!==k||Date.now()-ptAt>60000){if(ptKey!==k)pts=[];ptKey=k;ptAt=Date.now();const p=await sb.rpc("equity",{p_device:id,p_days:rg});if(ptKey===k&&!p.error)pts=p.data.map(x=>Number(x.eq))}}
 async function pull(){if(!me)return;try{
   const a=await sb.from("devices").select("id,created_at,confirmed_at,status,status_at,seen_at").order("created_at");if(a.error)throw a.error;devs=a.data;
   const ok=devs.filter(x=>x.confirmed_at);if(!ok.some(x=>x.id===cur))cur=ok[0]?ok[0].id:null;
   if(cur){const c=await sb.from("device_commands").select("id,stop,created_at,taken_at,done_at,expired").eq("device_id",cur).order("id",{ascending:false}).limit(5);if(c.error)throw c.error;cmds=c.data}else cmds=[];
+  if(cur)await extra();else{evs=[];pts=[]}
   loaded=true;lastOk=Date.now()}catch(e){}paint()}
 function paint(){const ok=devs.filter(x=>x.confirmed_at),wait=devs.find(x=>!x.confirmed_at&&age(x.created_at)<3600),D=ok.find(x=>x.id===cur);
  const net=me&&loaded&&Date.now()-lastOk>15000,al=[err,net?"인터넷 연결을 확인해 주세요. 지금 보이는 값은 예전 것입니다.":""].filter(Boolean);
- $("load").hidden=!!sb&&(!me||loaded);$("out").hidden=!me;$("login").hidden=!sb||!!me;$("link").hidden=!me||!code;$("wait").hidden=!me||!!code||!wait;$("none").hidden=!me||!loaded||!!code||!!wait||!!D;
+ $("load").hidden=!!sb&&(!me||loaded);$("login").hidden=!sb||!!me;$("link").hidden=!me||!code;$("wait").hidden=!me||!!code||!wait;$("none").hidden=!me||!loaded||!!code||!!wait||!!D;
  $("sel").hidden=ok.length<2;if(ok.length>1){const h=ok.map((x,i)=>`<option value="${x.id}" ${x.id===cur?"selected":""}>PC ${i+1} · 계좌 ${esc((x.status||{}).account_tail||"확인 중")}</option>`).join("");if($("sel").dataset.h!==h){$("sel").innerHTML=h;$("sel").dataset.h=h}}
- $("app").style.display=D?"grid":"none";$("app").hidden=!D;
+ TABS.forEach(x=>$("p-"+x[0]).hidden=!D||tab!==x[0]);$("hm").hidden=!D||tab!=="home";$("nv").hidden=$("bell").hidden=!D;$("out").hidden=!me||(!!D&&tab!=="cfg");
  if(D){const s=D.status||{},pc=age(D.seen_at)<=30&&!net,eng=pc&&age(D.status_at)<=60&&age(s.updated_at)<=150,ctl=pc&&age(s.ctl_at)<=45,p=cmds.find(c=>!c.done_at&&!c.expired),ex=cmds[0]&&cmds[0].expired&&age(cmds[0].created_at)<180,stop=s.stop;
   if(!pc)al.push("PC가 응답하지 않습니다. 마지막 확인 "+(D.seen_at?new Date(D.seen_at).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"없음")+". 지금 누른 끄기는 PC가 다시 연결되면 실행됩니다.");
   else if(!ctl)al.push("PC의 끄기 기능이 응답하지 않습니다. 급하면 PC의 MT5에서 [알고리즘 트레이딩]을 끄세요. 들고 있는 포지션은 따로 닫아야 합니다.");
@@ -81,16 +155,63 @@ function paint(){const ok=devs.filter(x=>x.confirmed_at),wait=devs.find(x=>!x.co
   else if(stop==="no_new"){t="새 진입 꺼짐";d="들고 있는 세트는 원래 손절·익절대로 갑니다.";off=true}
   else if(s.halted||s.account_mismatch||!s.mt5_ok||!s.trade_ok){t="멈춤";d="위의 안내를 확인해 주세요.";off=true}
   else if(stop==="run"){t="켜짐";d="정한 규칙대로 돌고 있습니다."}else{t="확인 안 됨";d="켜져 있는지 아직 알 수 없습니다. 끄기는 누를 수 있습니다.";off=true}
-  $("t").textContent=t;$("t").className="st"+(off?" off":"");$("d").textContent=d;
+  $("t").textContent=t;$("run").className="run"+(p?" ing":off?" off":"");$("ri").setAttribute("href","#i-"+(p?"refresh":stop==="no_new"?"player-pause":"power"));$("d").textContent=d;
   const b=k=>document.querySelector(`[data-s=${k}]`);
   b("run").hidden=stop!=="no_new"&&stop!=="flat";b("run").disabled=busy||!!p||!eng||!ctl||s.account_mismatch||(stop==="flat"&&(!s.flat||s.flat.state!=="done"));
   b("no_new").hidden=eng&&(stop==="no_new"||stop==="flat")&&!(p&&p.stop==="run");b("no_new").disabled=busy||(p&&p.stop!=="run");b("flat").hidden=eng&&stop==="flat"&&!!s.flat&&s.flat.state!=="failed";b("flat").disabled=busy||(p&&p.stop==="flat");
   $("cf").hidden=!ask;$("bt").hidden=!!ask;if(ask){$("cq").textContent=ask.q;$("cy").textContent=ask.ok;$("cy").className="btn "+ask.c;$("cy").disabled=busy||b(ask.s).disabled}
-  $("f").innerHTML=[["계좌","····"+esc(s.account_tail||"")+" · "+(s.account_tail?(s.is_demo?"데모":"실계좌"):"확인 중")],["잔고",mny(s.balance,s.currency)],["오늘 손익",mny(s.day_pnl,s.currency)],["하루 한도까지",mny(s.day_left,s.currency)]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");
-  const nm=k=>esc((NAME[k]||k||"").split(" /")[0]);
-  $("o").innerHTML=(s.open||[]).map(o=>`<div class="ln"><b>${nm(o.symbol)} ${o.dir==="buy"?"매수":"매도"} ${esc(o.lot)}랏</b><span class="${o.profit>0?"u":o.profit<0?"d":""}">${mny(o.profit,s.currency)}</span></div>`).join("")||'<p class="dim">없습니다.</p>';
-  $("y").innerHTML=Object.entries(s.symbols||{}).map(([k,v])=>`<div class="ln"><b>${nm(k)}</b><span>${v.on?esc(v.pct)+"% · ":""}${WHY[v.state]||"확인 중"}</span></div>`).join("")||'<p class="dim">확인 중입니다.</p>'}
+  view(s,D,pc,eng)}
  $("al").hidden=!al.length;$("al").innerHTML=al.map(esc).join("<br>")}
+const nm=k=>esc((NAME[k]||k||"").split(" /")[0]);
+const ICO={in:d=>d.dir==="sell"?["arrow-down-right","s"]:["arrow-up-right","b"],add:d=>["circle-plus",d.dir==="sell"?"s":"b"],tp:()=>["target","g"],sl:()=>["shield-x","x"],out:()=>["unlink","x"],stop:d=>["power",d.stop==="run"?"g":"x"],halt:()=>["alert-triangle","b"],stall:d=>["refresh",d.ok?"g":"b"],mt5:d=>["plug-connected",d.ok?"g":"b"],off:()=>["device-desktop","b"],on:()=>["plug-connected","g"],day:()=>["report",""]};
+const when=t=>{const d=new Date(t),h=d.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});return kday(t)===kday(new Date())?h:d.toLocaleDateString("ko-KR",{month:"numeric",day:"numeric"})+" "+h};
+const row=(e,seen)=>{const d=e.data||{},[t,b]=evText(e.kind,d),[i,c]=(ICO[e.kind]||ICO.day)(d);return`<div class="al ${e.id>seen?"new":""}"><span class="ic ${c}">${ic(i)}</span><div class="tx"><b>${esc(t)}</b><p>${esc(b)}</p></div><time>${when(e.at)}</time></div>`};
+let seenShow=null;
+function view(s,D,pc,eng){const C=s.currency,ses=s.equity??s.balance,top=evs.length?evs[0].id:0,seenK="tst_seen_"+cur,seen=kv.get(seenK,0);
+ if(tab==="alert"){if(seenShow===null)seenShow=seen;if(top>seen)kv.set(seenK,top)}else seenShow=null;
+ const un=tab==="alert"?0:evs.filter(e=>e.id>seen).length;$("cnt").hidden=!un;$("cnt").textContent=un>99?"99+":un;
+ const chip=(ok,i,a,b)=>`<span class="chip ${ok?"ok":"no"}">${ic(i)}${ok?a:b}</span>`,g=Math.round(age(D.seen_at));
+ H($("chips"),`<span class="chip">${s.account_tail?(s.is_demo?"데모":"실계좌")+" ····"+esc(s.account_tail):"계좌 확인 중"}</span>`+chip(pc,"device-desktop","PC 연결","PC 응답 없음")+(eng?chip(s.mt5_ok,"plug-connected","MT5 연결","MT5 끊김"):`<span class="chip no">값이 예전 것</span>`)+`<span class="chip">${g<10?"방금 확인":g<60?g+"초 전":g<3600?Math.floor(g/60)+"분 전":"오래전"}</span>`);
+ $("el").textContent=s.equity!=null?"평가금":"잔고";$("eqv").textContent=mny(ses,C);
+ const v=[...pts];if(ses!=null&&eng)v.push(ses);const diff=rg===1?s.day_pnl:v.length>1?v[v.length-1]-v[0]:null,base=ses!=null&&diff!=null?ses-diff:null;
+ $("pl").textContent={1:"오늘 손익",7:"1주 변화",30:"1달 변화"}[rg];$("pv").textContent=diff==null?"—":sgn(diff,C)+(base>0?` (${diff<0?"−":"+"}${Math.abs(diff/base*100).toFixed(2)}%)`:"");$("pv").className=cls(diff);
+ const ok=v.length>2;$("eq").style.display=ok?"":"none";$("eqn").hidden=ok;if(ok){const p=path(v,390,112,10),c=v[v.length-1]<v[0]?"#6f97ff":"#ff6b78";H($("eq"),[28,56,84].map(y=>`<path d="M0 ${y}H390" stroke="#2a2e39"/>`).join("")+`<path d="${p}L390 112L0 112Z" fill="${c}" opacity=".12"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/>`)}
+ $("lim").hidden=s.day_left==null;if(s.day_left!=null){const L=s.day_limit,use=L>0?Math.max(0,L-s.day_left):null;H($("lim"),`<div><span>오늘 손실 한도</span><b>${L>0?mny(L,C):""}</b></div>`+(use!=null?`<div class="g"><i style="width:${Math.min(100,use/L*100).toFixed(1)}%"></i></div><small>${mny(use,C)} 썼고 ${mny(s.day_left,C)} 남았습니다. 다 쓰면 오늘은 새로 들어가지 않습니다.</small>`:`<small>${mny(s.day_left,C)} 남았습니다.</small>`))}
+ const op=s.open||[],last=k=>(s.symbols&&s.symbols[k]||{}).last;document.querySelectorAll(".sc").forEach(e=>e.textContent=op.length+"개");
+ const setH=op.map(o=>`<div class="set"><div class="h"><b>${nm(o.symbol)}</b><span class="tag ${o.dir==="buy"?"b":"s"}">${o.dir==="buy"?"매수":"매도"}</span><span class="tag n">${esc(o.lot)}랏</span><span class="p ${cls(o.profit)}">${o.profit==null?"—":sgn(o.profit,C)}</span></div><div class="kv"><div><small>들어간 가격</small><b>${px(o.entry)}</b></div><div><small>지금 가격</small><b>${px(last(o.symbol))}</b></div><div><small>다 체결 후 손절되면</small><b>${o.worst==null?"—":mny(-Math.abs(o.worst),C)}</b></div></div></div>`).join("")||'<div class="pad">들고 있는 세트가 없습니다.</div>';
+ document.querySelectorAll(".sets").forEach(e=>H(e,setH));
+ H($("y"),Object.entries(s.symbols||{}).map(([k,x])=>{const c=x.last!=null&&x.prev?(x.last/x.prev-1)*100:null,z=[...(x.sp||[]),x.last].filter(n=>typeof n==="number");return`<div class="sym"><span class="lg">${esc(SHORT[k]||k.slice(0,3))}</span><div><b>${nm(k)}</b><small>${WHY[x.state]||"확인 중"}${x.on&&x.pct!=null?" · "+esc(x.pct)+"%":""}</small></div>${z.length>2?`<svg viewBox="0 0 74 32"><path d="${path(z,74,32,3)}" fill="none" stroke="${c<0?"#2962ff":"#f23645"}" stroke-width="1.6"/></svg>`:"<span></span>"}<div class="r"><b>${px(x.last)}</b><small class="${cls(c)}">${c==null?"":(c<0?"−":"+")+Math.abs(c).toFixed(2)+"%"}</small></div></div>`}).join("")||'<div class="pad">확인 중입니다.</div>');
+ const none='<div class="pad">아직 알림이 없습니다.</div>',GR={in:["in","add"],out:["tp","sl","out"],sys:["stop","halt","stall","mt5","off","on","day"]};
+ H($("al3"),evs.slice(0,3).map(e=>row(e,seen)).join("")||none);
+ H($("flt"),[["all","전체"],["in","진입"],["out","청산"],["sys","PC·끄기"]].map(x=>`<button data-f="${x[0]}" class="${flt===x[0]?"on":""}">${x[1]}</button>`).join(""));
+ H($("alall"),evs.filter(e=>flt==="all"||GR[flt].includes(e.kind)).map(e=>row(e,seenShow??seen)).join("")||none);
+ const closed=evs.filter(e=>["tp","sl","out"].includes(e.kind)),td=kday(new Date()),ct=closed.filter(e=>kday(e.at)===td),sum=l=>l.reduce((a,e)=>a+(e.data.pnl||0),0);
+ $("clc").textContent=ct.length?ct.length+"개 · "+sgn(sum(ct),C):"0개";H($("cl"),ct.map(e=>row(e,1e15)).join("")||'<div class="pad">오늘 닫힌 세트가 없습니다.</div>');
+ const W=[6,5,4,3,2,1,0].map(i=>{const t=new Date(Date.now()-i*864e5),k=kday(t);return[i?i===1?"어제":"일월화수목금토"[new Date(k).getUTCDay()]:"오늘",sum(closed.filter(e=>kday(e.at)===k)),closed.some(e=>kday(e.at)===k)]}),mx=Math.max(1,...W.map(x=>Math.abs(x[1])));$("wkb").hidden=!closed.length;
+ H($("week"),`<path d="M12 58H354" stroke="#d1d4dc"/>`+W.map(([l,x,has],i)=>{const X=16+i*49,h=Math.abs(x)/mx*36;return(x?`<rect x="${X}" y="${x>0?58-h:58}" width="32" height="${h}" fill="${x>0?"#f23645":"#2962ff"}"/>`:"")+`<text x="${X+16}" y="${x>=0?58-h-5:58+h+14}" text-anchor="middle" font-size="11" fill="#2a2e39">${has?(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(Math.abs(x)<100?1:0):""}</text><text x="${X+16}" y="122" text-anchor="middle" font-size="12" font-weight="${l==="오늘"?700:400}" fill="#5d606b">${l}</text>`}).join(""));
+ H($("nav"),TABS.map(x=>`<button data-go="${x[0]}" class="${tab===x[0]?"on":""}">${ic(x[1])}${x[2]}</button>`).join(""));
+ $("pcn").textContent=devs.filter(x=>x.confirmed_at).length+"대";pushView()}
+// 폰 알림
+const canPush=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window,isIOS=/iPhone|iPad/.test(navigator.userAgent),alone=()=>navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;
+let pmsg="";const mute=()=>kv.get("tst_mute",[]);
+function pushView(){const on=!!sub;let t,b="";
+ if(!VAPID)t="알림은 준비 중입니다. 알림 기록은 [알림]에서 보실 수 있습니다.";
+ else if(isIOS&&!alone())t="아이폰은 사파리에서 [공유 → 홈 화면에 추가]를 한 번 하고, 홈 화면의 TST를 열어 여기서 알림을 켜 주세요.";
+ else if(!canPush())t="이 브라우저는 알림을 받을 수 없습니다.";
+ else if(Notification.permission==="denied")t="폰 설정에서 TST 알림이 꺼져 있습니다. 폰 설정에서 켜 주세요.";
+ else{t=on?"이 폰에서 알림을 받고 있습니다.":"켜면 진입·청산과 PC 끊김을 폰으로 알려 드립니다.";b=on?"알림 끄기":"알림 켜기"}
+ $("pm").textContent=pmsg||t;$("pb").hidden=!b;$("pb").textContent=b;$("pb").disabled=busy;
+ H($("sws"),on?SW.map(x=>`<button class="sw" role="switch" aria-checked="${!mute().includes(x[0])}" data-w="${x[0]}">${ic(x[1])}<span><b>${x[2]}</b></span><u></u></button>`).join(""):"")}
+const u8=s=>Uint8Array.from(atob((s+"===".slice((s.length+3)%4)).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+async function subSave(m){const j=sub.toJSON();await rpc("push_save",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_mute:m})}
+async function pushInit(){if(MOCKED||!VAPID||!canPush())return;try{const r=await navigator.serviceWorker.register("sw.js");sub=await r.pushManager.getSubscription();if(sub)await subSave(mute())}catch(e){}paint()}
+$("pb").onclick=async()=>{if(busy)return;busy=true;pmsg="";paint();try{
+ if(sub){await rpc("push_off",{p_endpoint:sub.endpoint});await sub.unsubscribe();sub=null}
+ else{if(await Notification.requestPermission()!=="granted")throw 0;const r=await navigator.serviceWorker.ready;sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});try{await subSave(mute())}catch(e){await sub.unsubscribe();sub=null;throw e}}}catch(e){pmsg="알림을 바꾸지 못했습니다. 다시 눌러 주세요."}busy=false;paint()};
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go){tab=d.go;ask=null;pmsg="";scrollTo(0,0);paint()}else if(d.f){flt=d.f;paint()}
+ else if(d.r){rg=+d.r;document.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===b));paint();pull()}
+ else if(d.w&&sub&&!busy){const o=mute(),n=o.includes(d.w)?o.filter(x=>x!==d.w):[...o,d.w];busy=true;kv.set("tst_mute",n);pmsg="";paint();try{await subSave(n)}catch(x){kv.set("tst_mute",o);pmsg="저장하지 못했습니다. 다시 눌러 주세요."}busy=false;paint()}});
 async function rpc(f,a){const r=await sb.rpc(f,a);if(r.error)throw r.error;return r.data}
 async function send(s){const id=cur;if(busy)return;busy=true;err="";ask=null;paint();try{await rpc("send_stop",{p_device:id,p_stop:s})}catch(e){err=fail(e)}busy=false;await pull()}
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const s=b.dataset.s,D=devs.find(x=>x.id===cur),y=((D&&D.status)||{}).symbols||{};
@@ -104,17 +225,17 @@ $("lx").onclick=()=>{code=null;ls.set(null);paint()};
 async function drop(id){const r=await sb.from("devices").delete().eq("id",id);err=r.error?fail(r.error):"";await pull()}
 $("wx").onclick=()=>{const w=devs.find(x=>!x.confirmed_at);if(w)drop(w.id)};
 let unT=0;$("un").onclick=()=>{if(Date.now()-unT>5000){unT=Date.now();$("un").textContent="한 번 더 누르면 끊습니다";setTimeout(()=>$("un").textContent="이 PC 연결 끊기",5000);return}unT=0;drop(cur)};
-$("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+$("out").onclick=async()=>{try{if(sub){await rpc("push_off",{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}await sb.auth.signOut();location.reload()};
 $("kk").onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:"kakao",options:{redirectTo:location.origin+location.pathname}});if(r.error)$("lm").textContent="로그인을 시작하지 못했습니다. 다시 눌러 주세요."};
 async function init(){
  if(MOCKED)sb=mock();else{try{await new Promise((y,n)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=y;s.onerror=n;document.head.appendChild(s)})}catch(e){$("load").textContent="화면을 불러오지 못했습니다. 인터넷을 확인하고 다시 열어 주세요.";return}sb=supabase.createClient(SB_URL,SB_KEY)}
- sb.auth.onAuthStateChange((_e,s)=>{const u=s?s.user:null;if((u&&u.id)!==(me&&me.id)){devs=[];cmds=[];cur=null;loaded=false;ask=null}me=u;paint();if(me)setTimeout(pull,0)});
+ sb.auth.onAuthStateChange((_e,s)=>{const u=s?s.user:null;if((u&&u.id)!==(me&&me.id)){devs=[];cmds=[];evs=[];pts=[];evKey=ptKey="";cur=null;loaded=false;ask=null}const first=!me&&u;me=u;paint();if(me)setTimeout(pull,0);if(first)setTimeout(pushInit,0)});
  setInterval(()=>{if(!document.hidden&&me)pull();else paint()},3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
-function mock(){const iso=(s=0)=>new Date(Date.now()-s*1000).toISOString(),M=window.M={user:qs.has("login")?null:{id:"u"},dev:qs.has("none")?[]:[{id:"d1",created_at:iso(99),confirmed_at:iso(90)}],cm:[],dead:qs.has("dead"),stop:"run",flat:null,hash:null,n:0,fail:false},cbs=[];
- const tick=()=>{M.dev.forEach(d=>{if(!d.confirmed_at||M.dead)return;d.seen_at=d.status_at=iso();d.status={updated_at:iso(),ctl_at:iso(),stop:M.stop,flat:M.flat,account_tail:"0000",is_demo:true,mt5_ok:true,trade_ok:true,currency:"USD",balance:10000,day_pnl:-12.4,day_left:287.6,symbols:{XAUUSD:{state:M.flat?"ready":"open",on:true,pct:1},NAS100:{state:"ready",on:true,pct:1}},open:M.flat?[]:[{symbol:"XAUUSD",dir:"buy",lot:.02,profit:2.2}]}});
+function mock(){const iso=(s=0)=>new Date(Date.now()-s*1000).toISOString(),M=window.M={user:qs.has("login")?null:{id:"u"},dev:qs.has("none")?[]:[{id:"d1",created_at:iso(99),confirmed_at:iso(90)}],cm:[],dead:qs.has("dead"),stop:"run",flat:null,hash:null,n:0,fail:false,ev:qs.has("noev")?[]:[[5,"in",{symbol:"XAUUSD",dir:"buy",lot:.02,price:4012.3},600],[4,"on",{min:2},4000],[3,"sl",{symbol:"NAS100",lot:.1,price:25456,pnl:-14.6},8000],[2,"in",{symbol:"NAS100",dir:"sell",lot:.1,price:25310},9000],[1,"tp",{symbol:"XAUUSD",lot:.02,price:4001,pnl:6.1},90000]].map(x=>({id:x[0],kind:x[1],data:x[2],at:iso(x[3])}))},cbs=[];
+ const tick=()=>{M.dev.forEach(d=>{if(!d.confirmed_at||M.dead)return;d.seen_at=d.status_at=iso();d.status={updated_at:iso(),ctl_at:iso(),stop:M.stop,flat:M.flat,account_tail:"0000",is_demo:true,mt5_ok:true,trade_ok:true,currency:"USD",balance:10000,day_pnl:-12.4,day_left:287.6,day_limit:300,equity:9987.6,symbols:{XAUUSD:{state:M.flat?"ready":"open",on:true,pct:1,last:4013.4,prev:3998.2,sp:[3998,4002,4000,4007,4011,4009]},NAS100:{state:"ready",on:true,pct:1,last:25402.5,prev:25470,sp:[25470,25460,25480,25430,25410]}},open:M.flat?[]:[{symbol:"XAUUSD",dir:"buy",lot:.02,profit:2.2,entry:4012.3,worst:-100}]}});
   if(!M.dead)M.cm.forEach(c=>{if(!c.taken_at)c.taken_at=iso();else if(!c.done_at){c.done_at=iso();M.stop=c.stop;M.flat=c.stop==="flat"?{state:"done",left:0}:null}})};tick();setInterval(tick,1500);
- const q=t=>{const o={select:()=>o,order:()=>o,eq:(k,v)=>{o.v=v;return o},limit:()=>o,delete:()=>{o.del=1;return o},then:(y)=>{if(o.del)M.dev=M.dev.filter(d=>d.id!==o.v);y(M.fail?{error:{message:"net"}}:{data:JSON.parse(JSON.stringify(t==="devices"?M.dev:[...M.cm].reverse()))})}};return o};
- return{from:q,rpc:async(f,a)=>{if(f==="link_device"){M.hash=a.p_hash;M.dev.push({id:"d"+Date.now(),created_at:iso(),confirmed_at:null});return{data:1}}M.cm.push({id:++M.n,stop:a.p_stop,created_at:iso(),taken_at:null,done_at:null,expired:false});return{data:M.n}},
+ const q=t=>{const o={select:()=>o,order:()=>o,eq:(k,v)=>{o.v=v;return o},limit:()=>o,delete:()=>{o.del=1;return o},then:(y)=>{if(o.del)M.dev=M.dev.filter(d=>d.id!==o.v);y(M.fail?{error:{message:"net"}}:{data:JSON.parse(JSON.stringify(t==="devices"?M.dev:t==="device_events"?M.ev:[...M.cm].reverse()))})}};return o};
+ return{from:q,rpc:async(f,a)=>{if(f==="equity")return{data:Array.from({length:40},(_,i)=>({eq:10000-i*.31+Math.sin(i/3)*9}))};if(f==="link_device"){M.hash=a.p_hash;M.dev.push({id:"d"+Date.now(),created_at:iso(),confirmed_at:null});return{data:1}}M.cm.push({id:++M.n,stop:a.p_stop,created_at:iso(),taken_at:null,done_at:null,expired:false});return{data:M.n}},
   auth:{onAuthStateChange:c=>{cbs.push(c);c("",M.user?{user:M.user}:null)},signInWithOAuth:async()=>{M.user={id:"u"};cbs.forEach(c=>c("",{user:M.user}));return{}},signOut:async()=>{}}}}
 init();
 </script>
