@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>내 자료실 · TST</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+:root{--bg:#f5f6f8;--rule:#e3e5ea;--rule2:#d1d4dc;--tx:#2a2e39;--hi:#131722;--dim:#5d606b;--mute:#868a95;--up:#f23645;--ups:#fdecee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}button{font:inherit;cursor:pointer}[hidden]{display:none!important}a{color:inherit}
+.top{background:#fff;border-bottom:1px solid var(--rule);height:54px;display:flex;align-items:center;gap:10px;padding:0 16px;position:sticky;top:0;z-index:2}
+.top a.l{font-weight:800;color:var(--hi);text-decoration:none;letter-spacing:-.01em}.top .t{color:var(--dim);font-size:14px;flex:1}.top button{border:1px solid var(--rule2);background:#fff;height:32px;padding:0 10px;border-radius:4px;font-size:13px;color:var(--hi)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 48px;display:grid;gap:12px}
+.box{background:#fff;border:1px solid var(--rule);border-radius:6px}
+.hd{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--rule)}.hd h2{font-size:15px;color:var(--hi);flex:1}.hd span{font-size:12px;color:var(--mute)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pad{padding:14px 16px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:14px 16px 16px;gap:4px}
+.steps div{position:relative;font-size:12px;color:var(--mute);text-align:center;padding-top:22px}
+.steps div:before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--rule)}
+.steps div:after{content:"";position:absolute;top:1px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;border:2px solid var(--rule2)}
+.steps .done{color:var(--hi);font-weight:600}.steps .done:before{background:var(--hi)}.steps .done:after{background:var(--hi);border-color:var(--hi)}
+.steps .now{color:var(--hi);font-weight:700}.steps .now:after{border-color:var(--up);background:#fff;box-shadow:0 0 0 3px var(--ups)}
+.f{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--rule)}.f:first-child{border-top:0}
+.f .ic{width:36px;height:36px;border-radius:6px;background:var(--bg);display:grid;place-items:center;color:var(--hi)}
+.f b{display:block;color:var(--hi);font-size:15px}.f small{color:var(--dim);font-size:12.5px}
+.tag{display:inline-block;height:20px;line-height:20px;padding:0 6px;border-radius:3px;font-size:11.5px;font-weight:700;margin-left:6px;vertical-align:1px}
+.tag.new{background:var(--ups);color:var(--up)}.tag.n{background:var(--bg);color:var(--hi)}
+.btn{height:38px;padding:0 14px;border:1px solid var(--rule2);background:#fff;border-radius:5px;color:var(--hi);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.p{background:var(--hi);border-color:var(--hi);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.kk{width:100%;height:48px;border:0;border-radius:6px;background:#fee500;color:#191600;font-weight:700;margin-top:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--rule);border-radius:5px;cursor:pointer}.chk input{accent-color:#131722;width:18px;height:18px;margin:2px 0 0}.chk b{display:block;color:var(--hi)}.chk small{color:var(--dim)}
+textarea{width:100%;min-height:76px;border:1px solid var(--rule2);border-radius:5px;padding:10px;font:inherit;font-size:14px;resize:vertical;margin-top:10px}
+.dim{color:var(--dim);font-size:13px}.note{font-size:12px;color:var(--mute);line-height:1.6}
+ol{margin:0;padding:0 0 0 20px;display:grid;gap:6px;font-size:14px}ol b{color:var(--hi)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.empty{padding:28px 16px;text-align:center;color:var(--dim);font-size:14px;display:grid;justify-items:center;gap:6px}
+@media (max-width:520px){.steps div{font-size:11px}.f{grid-template-columns:auto 1fr}.f .btn{grid-column:1/-1;justify-content:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-dl" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 13h6M9 17h6"/></symbol>
+ <symbol id="i-cog" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.7l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.3 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+<div class="top"><a class="l" href="./">TST</a><span class="t">내 자료실</span><button id="out" hidden>로그아웃</button></div>
+<main>
+ <section class="box pad" id="lg" hidden><h2 style="font-size:17px;color:var(--hi)">로그인</h2><p class="dim" style="margin-top:4px">결제하신 계정으로 로그인하면 설치 프로그램과 안내서를 받을 수 있습니다.</p><button class="kk" id="kk">카카오로 로그인</button><p class="note" id="lm" role="status" style="margin-top:8px"></p></section>
+ <p class="dim" id="load">불러오는 중…</p>
+ <div id="app" hidden style="display:grid;gap:12px">
+  <section class="box"><div class="hd"><svg class="i"><use href="#i-list"/></svg><h2>진행</h2><span id="who"></span></div><div class="steps" id="steps"></div></section>
+  <section class="box" id="reqb"><div class="hd"><svg class="i"><use href="#i-lock"/></svg><h2>자료 신청</h2><span id="rqs"></span></div><div class="pad">
+   <p class="dim">결제를 확인하면 이 자료실이 열립니다. 확인되면 메일로도 알려 드립니다.</p>
+   <label class="chk" style="margin-top:12px"><input type="checkbox" id="wo"><span><b>대표 설정 그대로 쓰고 싶습니다</b><small>본인 규칙으로 따로 만들지 않고, TST 대표가 지금 쓰는 버전을 받습니다. 상담 뒤에 열어 드립니다.</small></span></label>
+   <textarea id="rb" maxlength="1000" placeholder="결제한 곳(크몽 · 계좌이체)과 입금자명, 전할 말을 적어 주세요. 계좌 비밀번호는 적지 마세요."></textarea>
+   <div class="row" style="margin-top:10px"><button class="btn p" id="rs">신청하기</button><span class="dim" id="rm" role="status" style="align-self:center"></span></div></div></section>
+  <section class="box" id="flb"><div class="hd"><svg class="i"><use href="#i-dl"/></svg><h2>받을 파일</h2><span>링크는 30분 동안 열립니다</span></div><div id="fl"></div></section>
+  <section class="box"><div class="hd"><svg class="i"><use href="#i-cog"/></svg><h2>설치 순서</h2><span>10~15분</span></div><div class="pad"><ol>
+   <li>MT5 를 켜고 <b>데모 계좌로 로그인</b>해 둡니다.</li>
+   <li><b>설치 프로그램</b>을 받아 <b>C:\</b> 에 압축을 풉니다.</li>
+   <li><b>C:\TST\TST_install.cmd</b> 를 두 번 누르고, 데모 계좌번호를 한 번 넣습니다.</li>
+   <li>열리는 TST 패널의 QR 을 폰으로 찍어 폰과 연결합니다.</li></ol>
+   <p class="note" style="margin-top:10px">자세한 순서는 '설치 안내서' 파일에 있습니다. 첫 1주일은 데모 계좌로만 돕니다.</p></div></section>
+  <section class="box"><div class="hd"><svg class="i"><use href="#i-chat"/></svg><h2>막히면</h2></div><div class="pad row">
+   <a class="btn" href="https://pf.kakao.com/_qnbeX/chat" target="_blank" rel="noopener">카카오톡 문의</a><a class="btn" href="https://t.me/turtle_system_ea_bot" target="_blank" rel="noopener">텔레그램 문의</a><a class="btn" href="my.html">폰 화면</a></div></section>
+  <p class="note">파일은 이 계정에서만 받을 수 있고, 받은 기록이 남습니다. 남에게 넘기지 마세요. TST 는 매매 방식이나 종목을 추천하지 않으며 수익을 보장하지 않습니다. 해외선물·CFD 는 원금보다 더 잃을 수 있습니다.</p>
+ </div>
+</main>
+<script>
+const SB_URL="https://tvmkfqmdpudtijxpejmc.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk"; // 공개 키(권한은 DB 규칙)
+const $=id=>document.getElementById(id),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MOCK=new URLSearchParams(location.search).has("mock")&&/^(localhost|127\.0\.0\.1|)$/.test(location.hostname); // 시안: 로컬 파일에서만
+const ICON={"설치 프로그램":"i-box","EA":"i-box","설정":"i-cog","안내서":"i-file","기타":"i-file"};
+let sb,me,d=null;
+const day=t=>t?new Date(t).toLocaleDateString("ko-KR",{month:"long",day:"numeric"}):"";
+function paint(){
+  $("load").hidden=true;$("lg").hidden=!!me;$("app").hidden=!me;$("out").hidden=!me||MOCK;
+  if(!me||!d)return;
+  $("who").textContent=me.email||"";
+  const req=d.requests[0],files=d.files,got=files.some(f=>f.got);
+  const st=[["신청",!!req||!!d.activated],["결제 확인",!!d.activated],["파일 받기",got],["설치",false],["데모 1주일",false]];
+  const now=st.findIndex(x=>!x[1]);
+  $("steps").innerHTML=st.map(([n,ok],i)=>`<div class="${ok?"done":i===now?"now":""}">${n}</div>`).join("");
+  $("reqb").hidden=!!d.activated;
+  if(req){$("wo").checked=req.want_owner;$("rqs").textContent=req.status==="접수"?`${day(req.at)} 신청 · 확인 중`:req.status;$("rs").textContent="신청 고치기"}
+  $("flb").hidden=!d.activated;
+  $("fl").innerHTML=files.length?files.map(f=>`<div class="f"><span class="ic"><svg class="i"><use href="#${ICON[f.kind]||"i-file"}"/></svg></span>
+    <div><b>${E(f.title)}${f.got?"":'<span class="tag new">새 파일</span>'}${f.path.startsWith("owner/")?'<span class="tag n">대표 버전</span>':""}</b><small>${E(f.kind)} · v${E(f.version)} · ${day(f.at)}${f.note?" · "+E(f.note):""}</small></div>
+    <button class="btn ${f.got?"":"p"}" data-id="${f.id}"><svg class="i"><use href="#i-dl"/></svg>${f.got?"다시 받기":"받기"}</button></div>`).join("")
+    :`<div class="empty"><svg class="i"><use href="#i-file"/></svg>파일을 준비하고 있습니다. 올라오면 메일로 알려 드립니다.</div>`;
+}
+async function pull(){
+  if(MOCK){d=d||mock();return paint()}
+  const r=await sb.rpc("my_files");if(r.error){$("load").hidden=false;$("load").textContent="불러오지 못했습니다. 새로고침해 주세요.";return}
+  d=r.data;paint();
+}
+$("fl").onclick=async e=>{const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;
+  try{if(MOCK){const f=d.files.find(x=>String(x.id)===b.dataset.id);f.got=true;paint();return}
+    const r=await sb.rpc("log_download",{p_file:Number(b.dataset.id)});if(r.error)throw r.error;
+    const u=await sb.storage.from("files").createSignedUrl(r.data,1800,{download:true});if(u.error)throw u.error;
+    location.href=u.data.signedUrl;setTimeout(pull,1500)}
+  catch(err){alert("받지 못했습니다. 잠시 뒤 다시 눌러 주세요.");b.disabled=false}};
+$("rs").onclick=async()=>{$("rs").disabled=true;$("rm").textContent="";
+  try{if(MOCK){d.requests=[{id:1,want_owner:$("wo").checked,status:"접수",at:new Date().toISOString()}]}
+    else{const r=await sb.rpc("request_files",{p_want_owner:$("wo").checked,p_body:$("rb").value.trim()||null});if(r.error)throw r.error;await pull()}
+    $("rm").textContent="받았습니다. 확인되면 메일로 알려 드립니다.";paint()}
+  catch(err){$("rm").textContent="보내지 못했습니다. 다시 눌러 주세요."}finally{$("rs").disabled=false}};
+$("kk").onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:"kakao",options:{redirectTo:location.origin+location.pathname}});if(r.error)$("lm").textContent="로그인을 시작하지 못했습니다."};
+$("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+function mock(){const q=new URLSearchParams(location.search),t=m=>new Date(Date.now()-m*60e3).toISOString();
+  if(q.has("new"))return{activated:null,owner_version:false,files:[],requests:[]};
+  return{activated:t(100),owner_version:q.has("owner"),requests:[{id:1,want_owner:q.has("owner"),status:"개통",at:t(300)}],
+   files:[{id:1,path:"common/TST_setup.zip",title:"TST 설치 프로그램",kind:"설치 프로그램",version:"1.00",at:t(3000),got:true},{id:2,path:"common/manual.pdf",title:"설치 안내서",kind:"안내서",version:"1.00",at:t(3000),got:false},
+    ...(q.has("owner")?[{id:3,path:"owner/TST_owner.zip",title:"대표 버전",kind:"EA",version:"1.03",at:t(60),got:false}]:[])]}}
+(async()=>{
+  if(MOCK){me={email:"test@example.com"};return pull()}
+  try{await new Promise((y,n)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=y;s.onerror=n;document.head.appendChild(s)})}catch(e){$("load").textContent="화면을 불러오지 못했습니다. 인터넷을 확인해 주세요.";return}
+  sb=supabase.createClient(SB_URL,SB_KEY);
+  sb.auth.onAuthStateChange((_e,s)=>{me=s?s.user:null;if(!me){d=null;paint()}else pull()});
+})();
+</script>
+</body>
+</html>

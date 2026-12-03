@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 · TST</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+:root{--bg:#f5f6f8;--rule:#e3e5ea;--rule2:#d1d4dc;--tx:#2a2e39;--hi:#131722;--dim:#5d606b;--pt:#131722;--pts:#eef0f3;--up:#d81f30;--ups:#fdecee;--dn:#2962ff;--dns:#e9effe;--warn:#a15c00;--warns:#fff4e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}button{font:inherit;cursor:pointer}[hidden]{display:none!important}
+.top{background:var(--hi);color:#d6d9de;display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;position:sticky;top:0;z-index:3}
+.top b{color:#fff;font-weight:800;letter-spacing:-.01em}.top .t{color:#b2b5be;font-size:13px;flex:1}.top button{border:1px solid #434651;background:none;color:#d6d9de;height:32px;padding:0 10px;border-radius:4px;font-size:13px}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.sum{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--rule);background:#fff;border-radius:6px;margin-bottom:12px}
+.sum div{padding:10px 14px;border-right:1px solid var(--rule)}.sum div:last-child{border:0}.sum small{display:block;color:var(--dim);font-size:12px}.sum b{font-size:20px;color:var(--hi)}
+.box{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:980px}
+th{position:sticky;top:0;background:#f6f7fa;color:var(--dim);font-size:12px;font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule2);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
+td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}tr.open td{background:#f6f7fa}
+.who b{display:block;color:var(--hi)}.who small{color:var(--dim);font-size:12px}
+.tag{display:inline-block;height:20px;line-height:20px;padding:0 6px;border-radius:3px;font-size:12px;font-weight:700;margin-right:3px}
+.tag.ok{background:var(--pts);color:var(--pt)}.tag.no{background:var(--ups);color:var(--up)}.tag.w{background:var(--warns);color:var(--warn)}.tag.n{background:var(--bg);color:var(--hi)}.tag.k{background:#fee500;color:#191600}
+.u{color:var(--up)}.d{color:var(--dn)}.dim{color:var(--dim);font-size:12px}
+.g{width:90px;height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:5px}.g i{display:block;height:100%;background:var(--hi)}.g i.hot{background:var(--up)}
+.det td{background:#fbfcfe;padding:12px 14px 16px;white-space:normal}
+.det .cols{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.det h2{font-size:13px;color:var(--hi);margin:0 0 6px}
+.det table{min-width:0;border:1px solid var(--rule)}.det th{position:static}
+.empty{padding:40px 16px;text-align:center;color:var(--dim)}
+.login{max-width:380px;margin:80px auto;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:24px}.login h1{font-size:18px;color:var(--hi);margin-bottom:6px}
+.kk{width:100%;height:46px;border:0;border-radius:6px;background:#fee500;color:#191600;font-weight:700;margin-top:14px}
+.note{font-size:12px;color:var(--dim);margin-top:10px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule2);margin-bottom:12px;overflow-x:auto}.tabs button{border:0;background:none;height:40px;padding:0 14px;color:var(--dim);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}.tabs button.on{color:var(--hi);border-color:var(--hi)}.tabs i{font-style:normal;background:var(--up);color:#fff;border-radius:3px;padding:0 5px;font-size:11px;margin-left:5px}
+.sw{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--dim);margin-right:8px;cursor:pointer}.sw input{accent-color:#131722;width:15px;height:15px;margin:0}
+.btn{height:30px;padding:0 10px;border:1px solid var(--rule2);background:#fff;border-radius:4px;font-size:13px;color:var(--hi)}.btn.p{background:var(--hi);border-color:var(--hi);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.up{display:grid;grid-template-columns:2fr 1.2fr 1.6fr 1fr .8fr auto;gap:8px;padding:12px;border-bottom:1px solid var(--rule);align-items:end}.up label{font-size:12px;color:var(--dim);display:grid;gap:3px}.up input,.up select{height:32px;border:1px solid var(--rule2);border-radius:4px;padding:0 8px;font:inherit;font-size:13px;min-width:0;background:#fff}
+.msg{font-size:12px;padding:6px 12px;color:var(--dim)}td.wrap{white-space:normal;max-width:320px}
+@media (max-width:760px){.sum{grid-template-columns:repeat(4,1fr)}.sum div:nth-child(4){border-right:0}.up{grid-template-columns:1fr 1fr}.det .cols{grid-template-columns:1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+<div class="top"><b>TST</b><span class="t">관리자</span><span class="dim" id="at" style="color:#b2b5be"></span><button id="re">새로고침</button><button id="out" hidden>로그아웃</button></div>
+<div class="login" id="lg" hidden><h1>관리자 로그인</h1><p class="dim">대표 계정으로만 열립니다.</p><button class="kk" id="kk">카카오로 로그인</button><p class="note" id="lm"></p></div>
+<main id="mn" hidden>
+  <div class="sum" id="sum"></div>
+  <div class="tabs" id="tabs"><button data-t="cus" class="on">고객 · 포지션</button><button data-t="req">자료 신청<i id="rq" hidden></i></button><button data-t="fil">자료실</button><button data-t="dl">받은 기록</button></div>
+  <section id="t-cus"><div class="box"><table><thead><tr>
+    <th>고객</th><th>자료실</th><th>PC 연결</th><th>상태</th><th>계좌</th><th class="n">잔고</th><th class="n">평가</th><th class="n">오늘</th><th>하루 한도</th><th class="n">포지션</th><th>켜진 종목</th><th>EA</th><th class="n">AS</th>
+  </tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="note">고객 PC 가 폰 화면용으로 보내는 값만 보입니다(전략 값·비밀번호 없음). 끄기·켜기·리스크 변경은 고객 본인 폰·PC 에서만 됩니다. 줄을 누르면 포지션이 펼쳐집니다. 15초마다 새로 읽습니다.</p></section>
+  <section id="t-req" hidden><div class="box"><table><thead><tr><th>신청</th><th>고객</th><th>원하는 것</th><th>메모</th><th>상태</th><th>처리</th></tr></thead><tbody id="reqs"></tbody></table></div>
+  <p class="note">[개통] = 결제 확인 뒤 그 고객 자료실을 엽니다. '대표 버전'을 함께 켜면 owner 폴더 파일(지금 쓰시는 버전)도 받을 수 있습니다. 개통 뒤 [메일]로 고객에게 알릴 수 있습니다.</p></section>
+  <section id="t-fil" hidden><div class="box"><form class="up" id="up">
+    <label>파일<input type="file" id="uf" required></label>
+    <label>누구에게<select id="ut"><option value="common">개통된 고객 모두</option><option value="owner">대표 버전 체크한 고객</option></select></label>
+    <label>이름<input id="un" maxlength="80" placeholder="예: TST 설치 프로그램" required></label>
+    <label>종류<select id="uk"><option>설치 프로그램</option><option>EA</option><option>설정</option><option>안내서</option><option>기타</option></select></label>
+    <label>버전<input id="uv" value="1.00" maxlength="20"></label>
+    <button class="btn p" id="ub">올리기</button></form><p class="msg" id="um">같은 이름의 파일을 다시 올리면 새 버전으로 바뀝니다. 고객에게는 '새 파일'로 보입니다.</p>
+    <table><thead><tr><th>이름</th><th>종류</th><th>대상</th><th>버전</th><th>올린 때</th><th class="n">받은 고객</th><th></th></tr></thead><tbody id="fls"></tbody></table></div></section>
+  <section id="t-dl" hidden><div class="box"><table><thead><tr><th>언제</th><th>고객</th><th>파일</th><th>버전</th></tr></thead><tbody id="dls"></tbody></table></div><p class="note">최근 50건.</p></section>
+</main>
+<script>
+const SB_URL="https://tvmkfqmdpudtijxpejmc.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk"; // 공개 키(권한은 DB 규칙)
+const $=id=>document.getElementById(id),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MOCK=new URLSearchParams(location.search).has("mock")&&/^(localhost|127\.0\.0\.1|)$/.test(location.hostname); // 시안: 로컬 파일에서만
+let sb,me,data=[],fx={requests:[],files:[],downloads:[]},openId=null,tab="cus";
+const day=t=>t?new Date(t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+const who=p=>p.startsWith("common/")?"모두":p.startsWith("owner/")?"대표 버전":"고객 1명";
+const ago=t=>{if(!t)return null;const s=(Date.now()-new Date(t))/1000;return s<60?"방금":s<3600?Math.floor(s/60)+"분 전":s<86400?Math.floor(s/3600)+"시간 전":Math.floor(s/86400)+"일 전"};
+const fresh=t=>t&&Date.now()-new Date(t)<90e3;
+const money=(x,c)=>x==null?"—":(c==="KRW"?"₩":c==="USD"||!c?"$":"")+Number(x).toLocaleString("ko-KR",{maximumFractionDigits:2});
+const sg=x=>x==null?"—":`<span class="${x>0?"u":x<0?"d":""}">${x>0?"+":""}${Number(x).toLocaleString("ko-KR",{maximumFractionDigits:2})}</span>`;
+function state(dv){
+  if(!dv)return['<span class="tag n">PC 없음</span>',"none"];
+  if(!dv.confirmed)return['<span class="tag w">PC 확인 전</span>',"wait"];
+  const s=dv.status||{};
+  if(!fresh(dv.seen_at))return['<span class="tag no">끊김</span>',"off"];
+  const t=[];
+  if(s.account_mismatch)t.push('<span class="tag no">계좌 다름</span>');
+  if(!s.mt5_ok)t.push('<span class="tag no">MT5 안 붙음</span>');else if(!s.trade_ok)t.push('<span class="tag no">자동매매 꺼짐</span>');
+  if(s.halted)t.push('<span class="tag no">한도 정지</span>');
+  if(s.stop==="flat")t.push('<span class="tag w">전부 정리</span>');else if(s.stop==="no_new")t.push('<span class="tag w">새 진입 꺼짐</span>');
+  if(!t.length)t.push('<span class="tag ok">켜짐</span>');
+  return[t.join(""),t.some(x=>x.includes("tag no"))?"bad":"ok"];
+}
+function row(c){
+  const dv=c.devices[0],s=(dv&&dv.status)||{},[st]=state(dv),ea=c.eas[c.eas.length-1];
+  const used=s.day_limit?Math.min(100,Math.max(0,(s.day_limit-(s.day_left??s.day_limit))/s.day_limit*100)):null;
+  const on=Object.entries(s.symbols||{}).filter(([,v])=>v.on).map(([k])=>k);
+  return`<tr class="c${openId===c.id?" open":""}" data-id="${c.id}">
+  <td class="who"><b>${E(c.email)}</b><small>${c.source==="kmong"?'<span class="tag k">크몽</span>':'<span class="tag n">직접</span>'}가입 ${E(new Date(c.joined).toLocaleDateString("ko-KR"))}</small></td>
+  <td>${acc(c.id,c.activated,c.owner_version)}${Number(c.req_open)?'<span class="tag w">신청</span>':""}${c.got?`<div class="dim">받음 ${E(ago(c.got))}</div>`:""}</td>
+  <td>${dv?(fresh(dv.seen_at)?'<span class="tag ok">연결</span>':'<span class="tag no">끊김</span>')+`<div class="dim">${E(ago(dv.seen_at)||"신호 없음")}</div>`:'<span class="dim">—</span>'}</td>
+  <td>${st}</td>
+  <td>${dv&&dv.status?`<span class="tag ${s.is_demo?"n":"w"}">${s.is_demo?"데모":"실계좌"}</span><span class="dim">…${E(s.account_tail)}</span>`:"—"}</td>
+  <td class="n">${money(s.balance,s.currency)}</td><td class="n">${money(s.equity,s.currency)}</td><td class="n">${sg(s.day_pnl)}</td>
+  <td>${used==null?"—":`${used.toFixed(0)}% 씀<div class="g"><i class="${used>=80?"hot":""}" style="width:${used}%"></i></div>`}</td>
+  <td class="n">${(s.open||[]).length||"—"}</td>
+  <td>${on.length?E(on.join(" · ")):'<span class="dim">없음</span>'}</td>
+  <td>${ea?`<b>${E(ea.name)}</b> <span class="dim">v${E(ea.version)} · ${E(ea.status)}</span>`:'<span class="dim">—</span>'}</td>
+  <td class="n">${Number(c.as_open)?`<span class="tag w">${Number(c.as_open)}</span>`:"—"}</td></tr>`+(openId===c.id?det(c):"");
+}
+function det(c){
+  const dv=c.devices[0],s=(dv&&dv.status)||{};
+  const pos=(s.open||[]).map(o=>`<tr><td><b>${E(o.symbol)}</b></td><td>${o.dir==="buy"||o.dir==="B"?'<span class="tag no">매수</span>':o.dir?'<span class="tag" style="background:var(--dns);color:#1d4fd8">매도</span>':"—"}</td><td class="n">${o.lot??"—"}</td><td class="n">${o.entry??"—"}</td><td class="n">${o.worst!=null?sg(o.worst):"—"}</td><td class="n">${sg(o.profit)}</td></tr>`).join("")||`<tr><td colspan="6" class="dim">열린 포지션 없음</td></tr>`;
+  const sy=Object.entries(s.symbols||{}).map(([k,v])=>`<tr><td><b>${E(k)}</b></td><td>${v.on?'<span class="tag ok">켜짐</span>':'<span class="tag n">꺼짐</span>'}</td><td class="n">${v.pct!=null?v.pct+"%":"—"}</td><td>${E(v.state||"—")}</td></tr>`).join("")||`<tr><td colspan="4" class="dim">종목 정보 없음</td></tr>`;
+  const eas=c.eas.map(e=>`${E(e.name)} v${E(e.version)} · ${E(e.symbol)} ${E(e.timeframe||"")} · ${E(e.status)} · 규칙 수정 AS ${e.rule_changes_used}/2`).join("<br>")||"등록된 EA 없음";
+  return`<tr class="det"><td colspan="13"><div class="cols">
+   <div><h2>포지션</h2><table><thead><tr><th>종목</th><th>방향</th><th class="n">수량</th><th class="n">진입가</th><th class="n">손절 시 손실</th><th class="n">지금 손익</th></tr></thead><tbody>${pos}</tbody></table></div>
+   <div><h2>종목 · 리스크</h2><table><thead><tr><th>종목</th><th>켜짐</th><th class="n">한 번 질 때</th><th>상태</th></tr></thead><tbody>${sy}</tbody></table>
+   <p class="note">하루 한도 ${s.day_pct!=null?s.day_pct+"%":"—"} · 남은 한도 ${money(s.day_left,s.currency)} · 마지막 상태 ${E(ago(dv&&dv.status_at)||"—")}</p>
+   <h2 style="margin-top:12px">EA</h2><p class="dim" style="font-size:13px">${eas}</p></div></div></td></tr>`;
+}
+function paint(){
+  $("lg").hidden=!!me;$("mn").hidden=!me;$("out").hidden=!me||MOCK;
+  if(!me)return;
+  const st=data.map(c=>state(c.devices[0])[1]);
+  const n=k=>st.filter(x=>x===k).length;
+  $("sum").innerHTML=[["고객",data.length],["연결됨",st.filter(x=>x==="ok"||x==="bad").length],["확인 필요",n("bad")],["끊김",n("off")],["열린 포지션",data.reduce((a,c)=>a+(((c.devices[0]||{}).status||{}).open||[]).length,0)],["열린 AS",data.reduce((a,c)=>a+Number(c.as_open||0),0)],["자료 신청",fx.requests.filter(r=>r.status==="접수").length]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join("");
+  $("rows").innerHTML=data.length?data.map(row).join(""):`<tr><td colspan="13" class="empty">아직 가입한 고객이 없습니다.</td></tr>`;
+  const rq=fx.requests.filter(r=>r.status==="접수").length;$("rq").hidden=!rq;$("rq").textContent=rq;
+  $("reqs").innerHTML=fx.requests.map(r=>`<tr><td>${day(r.at)}</td><td class="who"><b>${E(r.email)}</b><small>${r.source==="kmong"?'<span class="tag k">크몽</span>':'<span class="tag n">직접</span>'}</small></td>
+   <td>${r.want_owner?'<span class="tag n">대표 버전 그대로</span>':'<span class="dim">본인 규칙</span>'}</td><td class="wrap">${E(r.body||"")||'<span class="dim">—</span>'}</td>
+   <td>${r.status==="접수"?'<span class="tag w">접수</span>':r.status==="개통"?'<span class="tag ok">개통</span>':'<span class="tag n">'+E(r.status)+'</span>'}</td>
+   <td>${acc(r.user,r.activated,r.owner_version)}${r.activated?` <a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${mail(r.email)}">메일</a>`:""}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">들어온 자료 신청이 없습니다.</td></tr>`;
+  $("fls").innerHTML=fx.files.map(f=>`<tr><td><b>${E(f.title)}</b><div class="dim">${E(f.path)}</div></td><td>${E(f.kind)}</td><td>${who(f.path)}</td><td>v${E(f.version)}</td><td>${day(f.at)}</td><td class="n">${f.n||"—"}</td><td><button class="btn" data-del="${E(f.path)}">내리기</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">올린 파일이 없습니다. 위에서 설치 프로그램부터 올리세요.</td></tr>`;
+  $("dls").innerHTML=fx.downloads.map(d=>`<tr><td>${day(d.at)}</td><td>${E(d.email)}</td><td>${E(d.title)}</td><td>v${E(d.version)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">아직 받은 기록이 없습니다.</td></tr>`;
+  const sel=$("ut"),cur=sel.value;sel.innerHTML='<option value="common">개통된 고객 모두</option><option value="owner">대표 버전 체크한 고객</option>'+data.map(c=>`<option value="u/${E(c.id)}">${E(c.email)} 만</option>`).join("");sel.value=[...sel.options].some(o=>o.value===cur)?cur:"common";
+  $("at").textContent=new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" 기준";
+}
+async function pull(){
+  if(!me)return;
+  if(MOCK){if(!data.length){data=mock();fx=mockFx()}return paint()}
+  const r=await sb.rpc("admin_overview");
+  if(r.error){if(/not_admin/.test(r.error.message)){$("mn").hidden=true;$("lg").hidden=false;$("lm").textContent="이 계정은 관리자가 아닙니다.";$("kk").hidden=true;return}$("at").textContent="불러오지 못함 · 다시 시도";return}
+  data=r.data||[];const f=await sb.rpc("admin_files");if(!f.error)fx=f.data;paint();
+}
+function acc(id,on,own){return`<label class="sw"><input type="checkbox" data-acc="${E(id)}" ${on?"checked":""}>개통</label><label class="sw"><input type="checkbox" data-own="${E(id)}" ${own?"checked":""} ${on?"":"disabled"}>대표 버전</label>`}
+function mail(to){return`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent("[TST] 자료실이 열렸습니다")}&body=${encodeURIComponent("안녕하세요, TST 입니다.\n\n결제가 확인되어 자료실을 열었습니다. 아래 주소에서 로그인하시면 설치 프로그램과 안내서를 받으실 수 있습니다.\nhttps://tst-ea.pages.dev/files\n\n막히는 곳이 있으면 카카오톡 채널로 말씀해 주세요.\nhttps://pf.kakao.com/_qnbeX/chat")}`}
+async function setAcc(id,on,own){
+  if(MOCK){for(const c of data)if(c.id===id){c.activated=on?new Date().toISOString():null;c.owner_version=on&&own}for(const r of fx.requests)if(r.user===id){r.activated=on?new Date().toISOString():null;r.owner_version=on&&own;if(on&&r.status==="접수")r.status="개통"}return paint()}
+  const r=await sb.rpc("admin_set_access",{p_user:id,p_active:on,p_owner:own});if(r.error){alert("바꾸지 못했습니다: "+r.error.message);}pull();
+}
+document.addEventListener("change",e=>{const a=e.target.dataset.acc,o=e.target.dataset.own;if(a!=null){const own=document.querySelector(`[data-own="${CSS.escape(a)}"]`);if(!e.target.checked||confirm(e.target.checked?"결제를 확인하셨나요? 이 고객 자료실을 엽니다.":""))setAcc(a,e.target.checked,!!(own&&own.checked&&e.target.checked));else e.target.checked=false}
+ if(o!=null){if(e.target.checked&&!confirm("이 고객에게 지금 쓰시는 버전(owner 폴더)을 열어 줄까요?")){e.target.checked=false;return}setAcc(o,true,e.target.checked)}});
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;for(const x of $("tabs").children)x.classList.toggle("on",x===b);for(const k of["cus","req","fil","dl"])$("t-"+k).hidden=k!==tab};
+$("fls").onclick=async e=>{const p=e.target.dataset.del;if(!p||!confirm(p+" 를 자료실에서 내릴까요? 고객이 더 이상 못 받습니다."))return;
+  if(MOCK){fx.files=fx.files.filter(f=>f.path!==p);return paint()}
+  await sb.storage.from("files").remove([p]);const r=await sb.rpc("admin_file",{p_path:p,p_title:"-",p_kind:"기타",p_version:"-",p_delete:true});if(r.error)alert(r.error.message);pull()};
+$("up").onsubmit=async e=>{e.preventDefault();const f=$("uf").files[0];if(!f)return;
+  const safe=f.name.normalize("NFC").replace(/[^\w.\-가-힣]/g,"_").slice(-80),path=$("ut").value+"/"+safe;
+  if(f.size>50*1024*1024){$("um").textContent="50MB 넘는 파일은 올릴 수 없습니다.";return}
+  $("ub").disabled=true;$("um").textContent="올리는 중… "+safe;
+  try{if(MOCK){fx.files.push({path,title:$("un").value,kind:$("uk").value,version:$("uv").value,at:new Date().toISOString(),n:0})}
+  else{const u=await sb.storage.from("files").upload(path,f,{upsert:true,contentType:f.type||"application/octet-stream"});if(u.error)throw u.error;
+   const r=await sb.rpc("admin_file",{p_path:path,p_title:$("un").value,p_kind:$("uk").value,p_version:$("uv").value||"1.00"});if(r.error)throw r.error}
+   $("um").textContent="올렸습니다: "+path;$("up").reset();$("uv").value="1.00";pull()}
+  catch(err){$("um").textContent="올리지 못했습니다: "+(err.message||err)}finally{$("ub").disabled=false}};
+$("rows").onclick=e=>{if(e.target.closest(".sw"))return;const tr=e.target.closest("tr.c");if(!tr)return;openId=openId===tr.dataset.id?null:tr.dataset.id;paint()};
+$("re").onclick=pull;
+$("kk").onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:"kakao",options:{redirectTo:location.origin+location.pathname}});if(r.error)$("lm").textContent="로그인을 시작하지 못했습니다."};
+$("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+function mockFx(){const t=m=>new Date(Date.now()-m*60e3).toISOString();return{
+ requests:[{id:3,user:"c",email:"new***@naver.com",source:"direct",want_owner:true,body:"대표님 버전 그대로 쓰고 싶습니다",status:"접수",at:t(20),activated:null,owner_version:false},
+  {id:1,user:"a",email:"jae***@kakao.com",source:"direct",want_owner:false,body:"",status:"개통",at:t(2900),activated:t(2800),owner_version:false}],
+ files:[{path:"common/TST_setup.zip",title:"TST 설치 프로그램",kind:"설치 프로그램",version:"1.00",at:t(3000),n:1},{path:"common/manual.pdf",title:"설치 안내서",kind:"안내서",version:"1.00",at:t(3000),n:1},{path:"owner/TST_owner.zip",title:"대표 버전",kind:"EA",version:"1.03",at:t(600),n:0}],
+ downloads:[{email:"jae***@kakao.com",title:"TST 설치 프로그램",version:"1.00",at:t(2700)}]}}
+function mock(){const now=Date.now(),t=m=>new Date(now-m*60e3).toISOString();return[
+ {id:"a",email:"jae***@kakao.com",source:"direct",joined:t(3000),activated:t(2800),owner_version:false,got:t(2700),req_open:0,as_open:0,eas:[{name:"TST_A001",version:"1.00",status:"데모",symbol:"XAUUSD",timeframe:"M15",rule_changes_used:0}],
+  devices:[{confirmed:true,seen_at:t(.3),status_at:t(.3),status:{is_demo:true,account_tail:"4821",mt5_ok:true,trade_ok:true,stop:"run",currency:"USD",balance:10000,equity:10012.4,day_pnl:12.4,day_limit:500,day_left:470,day_pct:5,
+   symbols:{XAUUSD:{on:true,pct:1,state:"대기"},NAS100:{on:true,pct:1,state:"진입"},EURUSD:{on:false,pct:1,state:"꺼짐"}},open:[{symbol:"NAS100",dir:"buy",lot:.1,entry:21450.5,worst:-30,profit:12.4}]}}]},
+ {id:"b",email:"kim***@gmail.com",source:"kmong",joined:t(9000),as_open:1,eas:[{name:"TST_A002",version:"1.01",status:"납품",symbol:"EURUSD",timeframe:"H1",rule_changes_used:1}],
+  devices:[{confirmed:true,seen_at:t(42),status_at:t(42),status:{is_demo:false,account_tail:"0093",mt5_ok:true,trade_ok:false,stop:"no_new",currency:"USD",balance:5200,equity:5200,day_pnl:-40,day_limit:100,day_left:60,day_pct:2,symbols:{EURUSD:{on:true,pct:.5,state:"대기"}},open:[]}}]},
+ {id:"c",email:"new***@naver.com",source:"direct",joined:t(60),activated:null,owner_version:false,req_open:1,as_open:0,eas:[],devices:[]}]}
+(async()=>{
+  if(MOCK){me={id:"mock"};await pull();return}
+  try{await new Promise((y,n)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=y;s.onerror=n;document.head.appendChild(s)})}catch(e){$("lg").hidden=false;$("lm").textContent="화면을 불러오지 못했습니다.";return}
+  sb=supabase.createClient(SB_URL,SB_KEY);
+  sb.auth.onAuthStateChange((_e,s)=>{me=s?s.user:null;paint();if(me)pull()});
+  setInterval(pull,15000);
+})();
+</script>
+</body>
+</html>
