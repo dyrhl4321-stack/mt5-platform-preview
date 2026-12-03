@@ -149,6 +149,7 @@ async function pull(){
   if(!me)return;
   if(MOCK){if(!data.length){data=mock();fx=mockFx();mg=mockMg()}return paint()}
   const r=await sb.rpc("admin_overview");
+  if(!r.error){try{localStorage.setItem("tst-adm","1")}catch(_){}}
   if(r.error){if(/not_admin/.test(r.error.message)){$("mn").hidden=true;$("lg").hidden=false;$("lm").textContent="이 계정은 관리자가 아닙니다.";$("kk").hidden=true;return}$("at").textContent="불러오지 못함 · 다시 시도";return}
   data=r.data||[];const[f,g]=await Promise.all([sb.rpc("admin_files"),sb.rpc("admin_manage")]);if(!f.error)fx=f.data;if(!g.error)mg=g.data||{};paint();
 }

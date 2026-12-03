@@ -489,8 +489,15 @@ if(!t||!(t.refresh_token||t.expires_at*1000>Date.now()))return;var a=document.ge
 var e=(t.user&&t.user.email)||"";a.href="my.html";a.innerHTML='<i class="ti ti-cpu"></i>내 자동매매';if(e)a.title=e;
 // 관리자면 '관리자' 버튼 (12-03 대표 "관리자로 이미 로그인됐으니까 관리자화면으로 바로 가기 위한 버튼"). 권한은 서버 is_admin 이 정함
 // 만료된 세션도 라이브러리가 새로 받아 확인한다 (12-03 대표 "관리자화면안뜨잖아")
+function addAdm(){if(document.getElementById("hd-adm"))return;var b=document.createElement("a");b.id="hd-adm";b.className="btn s";b.href="admin.html";b.innerHTML='<i class="ti ti-shield-lock"></i>관리자';a.parentNode.insertBefore(b,a);
+ var m=document.querySelector('.side a[href="install.html"]')||document.querySelector('a[href="install.html"]');if(m){var l=document.createElement("a");l.id="sd-adm";l.href="admin.html";l.innerHTML='<i class="ti ti-shield-lock"></i>관리자';m.parentNode.insertBefore(l,m.nextSibling)}}
+function noAdm(){["hd-adm","sd-adm"].forEach(function(i){var x=document.getElementById(i);if(x)x.remove()})}
+// 한 번 관리자로 확인되면 기억해 두고 바로 띄운다 (12-03 대표 "아직도"). 실제 권한은 관리자 화면에서 서버가 다시 확인
+try{if(localStorage.getItem("tst-adm")==="1")addAdm()}catch(_){}
 var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
-sc.onload=function(){try{supabase.createClient("https://tvmkfqmdpudtijxpejmc.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk").rpc("is_admin").then(function(r){if(r.data!==true||document.getElementById("hd-adm"))return;var b=document.createElement("a");b.id="hd-adm";b.className="btn s";b.href="admin.html";b.innerHTML='<i class="ti ti-shield-lock"></i>관리자';a.parentNode.insertBefore(b,a)})}catch(_){}};document.head.appendChild(sc)}catch(_){}})();
+sc.onload=function(){var c;try{c=supabase.createClient("https://tvmkfqmdpudtijxpejmc.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk")}catch(_){return}
+ var n=0;(function go(){c.rpc("is_admin").then(function(r){if(r.data===true){try{localStorage.setItem("tst-adm","1")}catch(_){}addAdm()}else if(!r.error){try{localStorage.removeItem("tst-adm")}catch(_){}noAdm()}else if(++n<4)setTimeout(go,1500*n)},function(){if(++n<4)setTimeout(go,1500*n)})})()};
+document.head.appendChild(sc)}catch(_){}})();
 </script>
 <script>
 /* 플랜 카드: 누르면 크게, 다시 누르거나 바깥을 누르면 원래대로. 안의 링크·버튼은 그대로 동작 */
