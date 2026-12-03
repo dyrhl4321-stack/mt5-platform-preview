@@ -58,7 +58,7 @@ select{width:100%;height:46px;border:1px solid var(--rule2);border-radius:6px;ba
 .bar a.hb{display:inline-flex;align-items:center;gap:1px;height:32px;padding:0 9px 0 4px;border:1px solid #3a3f4b;border-radius:4px;color:#d6d9de;font-size:13px;font-weight:600;text-decoration:none;flex:none}.bar a.hb .i{width:16px;height:16px}
 .calg{display:block;width:100%;height:auto;padding:10px 12px 0}
 /* PC(넓은 화면) = 프로그램 창. PC 패널(link/panel.html)처럼 밝은 틀 + 검은 차트 · 위 메뉴줄 · 칸 3개 · 아래 상태줄 (대표 12-03 "mt5같이 만든 걸로 · 프로그램처럼") */
-.sh,#sbar{display:none}
+.sh,#sbar,.kv .pc{display:none}
 @media (min-width:1000px){
  body{background:#dfe2e7;font-size:13.5px}
  .wrap{max-width:none;padding-bottom:30px}
@@ -94,6 +94,28 @@ select{width:100%;height:46px;border:1px solid var(--rule2);border-radius:6px;ba
  #load{padding:18px}.card h2{background:#eef0f3;margin:0 0 12px;padding:8px 14px;font-size:13.5px;border-bottom:1px solid #c8ccd3}
  .card>p,.card>label{margin-left:16px;margin-right:16px}.card .btn{width:calc(100% - 32px);margin:12px 16px 0}
  #a2{display:none!important}
+ @keyframes cpin{from{opacity:0;transform:translateY(8px)}}
+ .ch u{flex:none;text-decoration:none;background:#f5c84c;color:#3a2a00;font-size:11px;font-weight:700;height:18px;line-height:18px;padding:0 6px;border-radius:2px}
+ .cleg{position:absolute;left:8px;top:34px;z-index:3;pointer-events:none;font:11.5px/1 "Cascadia Mono",Consolas,monospace;color:#d1d4dc;background:rgba(11,14,20,.72);padding:4px 6px;border-radius:2px}
+ .cleg:empty{display:none}.cleg span{color:#6b7385;margin:0 4px 0 9px}.cleg span:first-child{margin-left:0}.cleg .u{color:#ff4d5e}.cleg .d{color:#4d7cff}
+ .cw{flex-direction:column;gap:14px}.cw p{margin:0;max-width:300px;line-height:1.5}
+ .cskel{display:flex;align-items:flex-end;gap:7px;height:90px}.cskel i{width:9px;border-radius:1px;background:#1c2130;animation:skp 1.4s ease-in-out infinite}
+ .cskel i:nth-child(3n){height:58%}.cskel i:nth-child(3n+1){height:34%}.cskel i:nth-child(3n+2){height:76%}.cskel i:nth-child(4n){height:48%}
+ .cskel i:nth-child(2n){animation-delay:.2s}.cskel i:nth-child(5n){animation-delay:.4s}
+ @keyframes skp{50%{background:#2a3142}}
+ @media(prefers-reduced-motion:reduce){.cp,.cskel i{animation:none}}
+ .cgb{background:#0b0d12;border-color:#2a2e39}.cgb>.t{background:#131722;border-bottom-color:#2a2e39}.cgb>.t h2{color:#fff}.cgb>.t .i{color:#fff}.cgb>.t span{color:#9aa0ab}
+ #cg{display:grid;gap:3px;padding:3px;background:#2a2e39}
+ .cp{position:relative;background:#0b0e14;animation:cpin .55s cubic-bezier(.16,1,.3,1) both;display:flex;flex-direction:column;height:340px;min-width:0}.cp.top{box-shadow:inset 0 0 0 1px #f5c84c}
+ #cg:has(.cp:only-child) .cp{height:460px}
+ .ch{display:flex;align-items:center;gap:8px;height:28px;padding:0 8px;background:#e9ecf1;color:#131722;font-size:12.5px;border-bottom:1px solid #2a2e39;white-space:nowrap;overflow:hidden}
+ .ch span{overflow:hidden;text-overflow:ellipsis;min-width:0}.ch i{flex:none}.ch b{flex:none;font-family:"Cascadia Mono",Consolas,monospace;font-size:12.5px}.ch span{color:#5d606b}.ch em{font-style:normal;font-family:"Cascadia Mono",Consolas,monospace;font-weight:700;margin-left:4px}.ch em small{font-size:11.5px;margin-left:4px}
+ .ch i{margin-left:auto;display:flex;gap:4px;font-style:normal;align-items:center}.ch .pt{height:20px;line-height:20px;padding:0 6px;border-radius:2px;font-size:11.5px;font-weight:700}.ch .pt.b{background:#f23645;color:#fff}.ch .pt.s{background:#2962ff;color:#fff}.ch .pt.n{background:#d1d4dc;color:#2a2e39}
+ .ch .pl{font-family:"Cascadia Mono",Consolas,monospace;font-weight:700;font-size:12.5px}.cp.top .ch{background:#fff4d1}
+ .cv{flex:1;min-height:0}.cw{position:absolute;inset:28px 0 0;display:flex;align-items:center;justify-content:center;color:#868a95;font-size:13px;padding:20px;text-align:center}
+ #hm .eq{height:150px}
+ .sets .set{grid-template-columns:1.2fr .7fr .7fr 1fr 1fr .9fr .9fr 1fr .9fr}
+ .sets .set .kv .pc{display:block}.sets .set .kv .sl b{display:block;background:#f8b4b4;padding:0 4px}.sets .set .kv .tp b{display:block;background:#9ee89e;padding:0 4px}
  .push{left:auto;right:12px;max-width:380px;margin:0}
 }
 </style>
@@ -115,7 +137,7 @@ select{width:100%;height:46px;border:1px solid var(--rule2);border-radius:6px;ba
  <section class="box card" id="load">불러오는 중입니다.</section>
  <section class="box card" id="login" hidden><h2>로그인</h2><p class="dim">설치 때 연결한 계정으로 로그인하면 폰에서 상태를 보고 끄고 켤 수 있습니다.</p><button class="btn kk" id="kk">카카오로 로그인</button><p class="dim" id="lm" role="status"></p></section>
  <section class="box card" id="link" hidden><h2>이 PC를 연결할까요?</h2><p>연결하면 이 계정으로 폰에서 상태를 보고, 끄고, 켤 수 있습니다.</p>
-  <label class="ck"><input type="checkbox" id="agree"><span>잔고, 평가금 기록, 손익, 들고 있는 세트와 가격, 종목별 상태와 리스크(%), 진입·청산 알림, 계좌 끝 4자리가 TST 서버를 거쳐 내 폰에 보이는 것에 동의합니다. 비밀번호와 전략은 보내지 않습니다. <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">개인정보처리방침</a></span></label>
+  <label class="ck"><input type="checkbox" id="agree"><span>잔고, 평가금 기록, 손익, 들고 있는 세트와 가격(손절·익절 포함), 거래 종목의 1시간 봉 시세, 종목별 상태와 리스크(%), 진입·청산 알림, 계좌 끝 4자리가 TST 서버를 거쳐 내 폰에 보이는 것에 동의합니다. 비밀번호와 전략은 보내지 않습니다. <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">개인정보처리방침</a></span></label>
   <button class="btn ink" id="lk" disabled>이 PC 연결</button><button class="btn" id="lx">취소</button></section>
  <section class="box card" id="wait" hidden><h2>PC에서 확인해 주세요</h2><p>PC 설치 화면에 내 계정이 뜹니다. [맞습니다]를 누르면 연결됩니다.</p><button class="btn" id="wx">연결 취소</button></section>
  <section class="box card" id="none" hidden><h2>연결된 PC가 없습니다</h2><p class="dim">PC 설치 화면에 나오는 QR을 폰 카메라로 찍어 주세요.</p></section>
@@ -177,7 +199,8 @@ function text(kind, d = {}) {
 return text})();
 {const m=/^#link=([0-9a-f]{64})$/.exec(location.hash);if(m){code=m[1];ls.set(code);history.replaceState(null,"",location.pathname+location.search)}else code=ls.get()}
 const age=t=>t?(Date.now()-Date.parse(t))/1000:1e9,fail=e=>{const k=Object.keys(ERR).find(x=>String(e&&e.message||e).includes(x));return k?ERR[k]:"처리하지 못했습니다. 잠시 뒤에 다시 해 주세요."};
-let evAt=0,evKey="";async function extra(){const id=cur;
+let evAt=0,evKey="",bars={},barAt=0,barKey="";async function extra(){const id=cur;
+ if(WIDE.matches&&(barKey!==id||Date.now()-barAt>55000)){if(barKey!==id)bars={};barKey=id;barAt=Date.now();const b=await sb.from("device_bars").select("symbol,bars,at").eq("device_id",id).eq("tf","H1");if(id===cur&&!b.error){bars={};b.data.forEach(r=>bars[r.symbol]=r)}}
  if(evKey!==id||Date.now()-evAt>9000){if(evKey!==id)evs=[];evKey=id;evAt=Date.now();const e=await sb.from("device_events").select("id,kind,data,at").eq("device_id",id).order("id",{ascending:false}).limit(300);if(id===cur&&!e.error)evs=e.data}
  const k=id+rg;if(ptKey!==k||Date.now()-ptAt>60000){if(ptKey!==k)pts=[];ptKey=k;ptAt=Date.now();const p=await sb.rpc("equity",{p_device:id,p_days:rg});if(ptKey===k&&!p.error)pts=p.data.map(x=>Number(x.eq))}}
 async function pull(){if(!me)return;try{
@@ -250,8 +273,10 @@ function view(s,D,pc,eng){const C=s.currency,ses=s.equity??s.balance,top=evs.len
  const ok=v.length>2;$("eq").style.display=ok?"":"none";$("eqn").hidden=ok;if(ok){const p=path(v,390,112,10),c=v[v.length-1]<v[0]?"#6f97ff":"#ff6b78";H($("eq"),[28,56,84].map(y=>`<path d="M0 ${y}H390" stroke="#2a2e39"/>`).join("")+`<path d="${p}L390 112L0 112Z" fill="${c}" opacity=".12"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/>`)}
  $("lim").hidden=s.day_left==null;if(s.day_left!=null){const L=s.day_limit,use=L>0?Math.max(0,L-s.day_left):null;H($("lim"),`<div><span>오늘 손실 한도</span><b>${L>0?mny(L,C):""}</b></div>`+(use!=null?`<div class="g"><i style="width:${Math.min(100,use/L*100).toFixed(1)}%"></i></div><small>${mny(use,C)} 썼고 ${mny(s.day_left,C)} 남았습니다. 다 쓰면 오늘은 새로 들어가지 않습니다.</small>`:`<small>${mny(s.day_left,C)} 남았습니다.</small>`))}
  const op=s.open||[],last=k=>(s.symbols&&s.symbols[k]||{}).last;document.querySelectorAll(".sc").forEach(e=>e.textContent=op.length+"개");
- const setH=op.map(o=>`<div class="set"><div class="h"><b>${nm(o.symbol)}</b><span class="tag ${o.dir==="buy"?"b":"s"}">${o.dir==="buy"?"매수":"매도"}</span><span class="tag n">${esc(o.lot)}랏</span><span class="p ${cls(o.profit)}">${o.profit==null?"—":sgn(o.profit,C)}</span></div><div class="kv"><div><small>들어간 가격</small><b>${px(o.entry)}</b></div><div><small>지금 가격</small><b>${px(last(o.symbol))}</b></div><div><small>다 체결 후 손절되면</small><b>${o.worst==null?"—":mny(-Math.abs(o.worst),C)}</b></div></div></div>`).join("")||`<div class="empty">${ic("stack-2")}들고 있는 세트가 없습니다.</div>`;
- document.querySelectorAll(".sets").forEach(e=>H(e,(op.length?'<div class="set sh"><span>종목</span><span>종류</span><span>거래량</span><span>들어간 가격</span><span>지금 가격</span><span>다 손절되면</span><span>수익</span></div>':"")+setH));
+ const lastIn=k=>{const e=evs.find(e=>(e.kind==="in"||e.kind==="add")&&e.data&&e.data.symbol===k);return e?Date.parse(e.at):0},opS=[...op].sort((a,b)=>(Date.parse(b.at)||lastIn(b.symbol))-(Date.parse(a.at)||lastIn(a.symbol)));
+ const setH=opS.map(o=>`<div class="set"><div class="h"><b>${nm(o.symbol)}</b><span class="tag ${o.dir==="buy"?"b":"s"}">${o.dir==="buy"?"매수":"매도"}</span><span class="tag n">${esc(o.lot)}랏</span><span class="p ${cls(o.profit)}">${o.profit==null?"—":sgn(o.profit,C)}</span></div><div class="kv"><div><small>들어간 가격</small><b>${px(o.entry)}</b></div><div><small>지금 가격</small><b>${px(last(o.symbol))}</b></div><div class="pc sl"><small>S/L</small><b>${px(o.sl)}</b></div><div class="pc tp"><small>T/P</small><b>${px(o.tp)}</b></div><div><small>다 체결 후 손절되면</small><b>${o.worst==null?"—":mny(-Math.abs(o.worst),C)}</b></div></div></div>`).join("")||`<div class="empty">${ic("stack-2")}들고 있는 세트가 없습니다.</div>`;
+ document.querySelectorAll(".sets").forEach(e=>H(e,(op.length?'<div class="set sh"><span>종목</span><span>종류</span><span>거래량</span><span>들어간 가격</span><span>지금 가격</span><span>S / L</span><span>T / P</span><span>다 손절되면</span><span>수익</span></div>':"")+setH));
+ if(WIDE.matches)chartsView(s,C,opS);
  if($("sbar")){const day=s.day_pnl;H($("sbar"),`<span class="${pc?"":"no"}">${pc?"PC 연결됨":"PC 응답 없음"}</span><span class="${eng&&s.mt5_ok?"":"no"}">${eng?(s.mt5_ok?"MT5 연결됨":"MT5 끊김"):"엔진 응답 늦음"}</span><span>${s.account_tail?(s.is_demo?"데모":"실계좌")+" ····"+esc(s.account_tail):"계좌 확인 중"}</span><span>잔고 ${mny(s.balance,C)}</span><span>평가금 ${mny(s.equity,C)}</span><span class="${cls(day)}">오늘 ${day==null?"—":sgn(day,C)}</span><span>포지션 ${op.length}</span><span class="sp"></span><span>${new Date().toLocaleTimeString("ko-KR",{hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"})}</span>`)}
  H($("y"),Object.entries(s.symbols||{}).map(([k,x])=>{const c=x.last!=null&&x.prev?(x.last/x.prev-1)*100:null,z=[...(x.sp||[]),x.last].filter(n=>typeof n==="number");return`<div class="sym"><span class="lg">${esc(SHORT[k]||k.slice(0,3))}</span><div><b>${nm(k)}</b><small>${WHY[x.state]||"확인 중"}${x.on&&x.pct!=null?" · "+esc(x.pct)+"%":""}</small></div>${z.length>2?`<svg viewBox="0 0 74 32"><path d="${path(z,74,32,3)}" fill="none" stroke="${c<0?"#2962ff":"#f23645"}" stroke-width="1.6"/></svg>`:"<span></span>"}<div class="r"><b>${px(x.last)}</b><small class="${cls(c)}">${c==null?"":(c<0?"−":"+")+Math.abs(c).toFixed(2)+"%"}</small></div></div>`}).join("")||'<div class="pad">확인 중입니다.</div>');
  const none=`<div class="empty">${ic("bell")}아직 알림이 없습니다.</div>`,GR={in:["in","add"],out:["tp","sl","out"],sys:["stop","halt","stall","mt5","off","on","day"]};
@@ -318,16 +343,55 @@ async function init(){
  if(MOCKED)sb=mock();else{try{await new Promise((y,n)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=y;s.onerror=n;document.head.appendChild(s)})}catch(e){$("load").textContent="화면을 불러오지 못했습니다. 인터넷을 확인하고 다시 열어 주세요.";return}sb=supabase.createClient(SB_URL,SB_KEY)}
  sb.auth.onAuthStateChange((_e,s)=>{const u=s?s.user:null;if((u&&u.id)!==(me&&me.id)){devs=[];cmds=[];evs=[];pts=[];evKey=ptKey="";cur=null;loaded=false;ask=null}const first=!me&&u;me=u;paint();if(me)setTimeout(pull,0);if(first)setTimeout(pushInit,0)});
  setInterval(()=>{if(!document.hidden&&me)pull();else paint()},3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
-function mock(){const iso=(s=0)=>new Date(Date.now()-s*1000).toISOString(),M=window.M={user:qs.has("login")?null:{id:"u"},dev:qs.has("none")?[]:[{id:"d1",created_at:iso(99),confirmed_at:iso(90)}],cm:[],dead:qs.has("dead"),stop:"run",flat:null,hash:null,n:0,fail:false,rs:{XAUUSD:{enabled:true,set_worst_pct:1},NAS100:{enabled:false,set_worst_pct:2}},day:5,rk:null,rq:null,ev:qs.has("noev")?[]:[[5,"in",{symbol:"XAUUSD",dir:"buy",lot:.02,price:4012.3},600],[4,"on",{min:2},4000],[3,"sl",{symbol:"NAS100",lot:.1,price:25456,pnl:-14.6},8000],[2,"in",{symbol:"NAS100",dir:"sell",lot:.1,price:25310},9000],[1,"tp",{symbol:"XAUUSD",lot:.02,price:4001,pnl:6.1},90000]].map(x=>({id:x[0],kind:x[1],data:x[2],at:iso(x[3])}))},cbs=[];
- const tick=()=>{M.dev.forEach(d=>{if(!d.confirmed_at||M.dead)return;d.seen_at=d.status_at=iso();d.status={updated_at:iso(),ctl_at:iso(),stop:M.stop,flat:M.flat,account_tail:"0000",is_demo:true,mt5_ok:true,trade_ok:true,currency:"USD",balance:10000,day_pnl:-12.4,day_left:287.6,day_limit:300,equity:9987.6,symbols:{XAUUSD:{state:M.flat?"ready":"open",on:M.rs.XAUUSD.enabled,pct:M.rs.XAUUSD.set_worst_pct,last:4013.4,prev:3998.2,sp:[3998,4002,4000,4007,4011,4009]},NAS100:{state:"ready",on:M.rs.NAS100.enabled,pct:M.rs.NAS100.set_worst_pct,last:25402.5,prev:25470,sp:[25470,25460,25480,25430,25410]}},day_pct:M.day,lim:{set_worst_pct:[0.5,20,0.1],day_loss_pct:[1,30,0.5]},rk:M.rk,open:M.flat?[]:[{symbol:"XAUUSD",dir:"buy",lot:.02,profit:2.2,entry:4012.3,worst:-100}]}});
+function mock(){const iso=(s=0)=>new Date(Date.now()-s*1000).toISOString(),M=window.M={user:qs.has("login")?null:{id:"u"},dev:qs.has("none")?[]:[{id:"d1",created_at:iso(99),confirmed_at:iso(90)}],cm:[],dead:qs.has("dead"),stop:"run",flat:null,hash:null,n:0,fail:false,rs:{XAUUSD:{enabled:true,set_worst_pct:1},NAS100:{enabled:false,set_worst_pct:2}},day:5,rk:null,rq:null,ev:qs.has("noev")?[]:[[5,"in",{symbol:"XAUUSD",dir:"buy",lot:.02,price:4012.3},600],[4,"on",{min:2},4000],[3,"sl",{symbol:"NAS100",lot:.1,price:25456,pnl:-14.6},8000],[2,"in",{symbol:"NAS100",dir:"sell",lot:.1,price:25310},9000],[1,"tp",{symbol:"XAUUSD",lot:.02,price:4001,pnl:6.1},90000],[0.5,"in",{symbol:"XAUUSD",dir:"buy",lot:.02,price:3989},140000],[0.4,"sl",{symbol:"NAS100",lot:.1,price:25610,pnl:-11.2},200000],[0.3,"in",{symbol:"NAS100",dir:"sell",lot:.1,price:25540},230000],[0.2,"tp",{symbol:"XAUUSD",lot:.02,price:3975,pnl:4.4},300000],[0.1,"in",{symbol:"XAUUSD",dir:"sell",lot:.02,price:3996},330000]].map(x=>({id:x[0],kind:x[1],data:x[2],at:iso(x[3])}))},cbs=[];
+ const tick=()=>{M.dev.forEach(d=>{if(!d.confirmed_at||M.dead)return;d.seen_at=d.status_at=iso();d.status={updated_at:iso(),ctl_at:iso(),stop:M.stop,flat:M.flat,account_tail:"0000",is_demo:true,mt5_ok:true,trade_ok:true,currency:"USD",balance:10000,day_pnl:-12.4,day_left:287.6,day_limit:300,equity:9987.6,symbols:{XAUUSD:{state:M.flat?"ready":"open",on:M.rs.XAUUSD.enabled,pct:M.rs.XAUUSD.set_worst_pct,last:4013.4,prev:3998.2,sp:[3998,4002,4000,4007,4011,4009]},NAS100:{state:"ready",on:M.rs.NAS100.enabled,pct:M.rs.NAS100.set_worst_pct,last:25402.5,prev:25470,sp:[25470,25460,25480,25430,25410]}},day_pct:M.day,lim:{set_worst_pct:[0.5,20,0.1],day_loss_pct:[1,30,0.5]},rk:M.rk,open:M.flat?[]:[{symbol:"XAUUSD",dir:"buy",lot:.02,profit:2.2,entry:4012.3,worst:-100,sl:3991.5,tp:4046,at:iso(600)},{symbol:"NAS100",dir:"sell",lot:.1,profit:-4.1,entry:25398,worst:-80,sl:25520,tp:25180,at:iso(9000)}]}});
   if(!M.dead)M.cm.forEach(c=>{if(!c.taken_at)c.taken_at=iso();else if(!c.done_at){c.done_at=iso();M.stop=c.stop;M.flat=c.stop==="flat"?{state:"done",left:0}:null}})};tick();setInterval(tick,1500);
- const q=t=>{const o={select:()=>o,order:()=>o,eq:(k,v)=>{o.v=v;return o},limit:()=>o,delete:()=>{o.del=1;return o},then:(y)=>{if(o.del)M.dev=M.dev.filter(d=>d.id!==o.v);y(M.fail?{error:{message:"net"}}:{data:JSON.parse(JSON.stringify(t==="devices"?M.dev:t==="device_events"?M.ev:[...M.cm].reverse()))})}};return o};
+ const mbars=()=>{const h=Math.floor(Date.now()/36e5)*3600,g=(k,p,v)=>{let x=p,r=[];for(let i=149;i>=0;i--){const o=x,c=o+(Math.sin(i/11+k.length)*.5+Math.sin(i/3)*.4+(Math.random()-.5)*1.4)*v,hi=Math.max(o,c)+Math.random()*v*.6,lo=Math.min(o,c)-Math.random()*v*.6;r.push([h-i*3600,o,hi,lo,c]);x=c}const d=p-x;return r.map(b=>[b[0],b[1]+d,b[2]+d,b[3]+d,b[4]+d])};return[{symbol:"XAUUSD",bars:g("XAUUSD",4013.4,4),at:iso()},{symbol:"NAS100",bars:g("NAS100",25402.5,28),at:iso()}]};
+ const q=t=>{const o={select:()=>o,order:()=>o,eq:(k,v)=>{o.v=v;return o},limit:()=>o,delete:()=>{o.del=1;return o},then:(y)=>{if(o.del)M.dev=M.dev.filter(d=>d.id!==o.v);y(M.fail?{error:{message:"net"}}:{data:JSON.parse(JSON.stringify(t==="devices"?M.dev:t==="device_events"?M.ev:t==="device_bars"?mbars():[...M.cm].reverse()))})}};return o};
  return{from:q,rpc:async(f,a)=>{if(f==="equity")return{data:Array.from({length:40},(_,i)=>({eq:10000-i*.31+Math.sin(i/3)*9}))};if(f==="send_risk"){const i=(M.rk?M.rk.id:0)+1;setTimeout(()=>{const bad=Object.values(a.p_risk.symbols).some(x=>x.set_worst_pct>20);if(!bad){M.rs={...M.rs,...a.p_risk.symbols};M.day=a.p_risk.day_loss_pct}M.rk={id:i,ok:!bad,err:bad?"range":null}},2500);return{data:i}}if(f==="link_device"){M.hash=a.p_hash;M.dev.push({id:"d"+Date.now(),created_at:iso(),confirmed_at:null});return{data:1}}M.cm.push({id:++M.n,stop:a.p_stop,created_at:iso(),taken_at:null,done_at:null,expired:false});return{data:M.n}},
   auth:{onAuthStateChange:c=>{cbs.push(c);c("",M.user?{user:M.user}:null)},signInWithOAuth:async()=>{M.user={id:"u"};cbs.forEach(c=>c("",{user:M.user}));return{}},signOut:async()=>{}}}}
+/* PC 차트 (대표 12-03 "mt5 그래프처럼 분할해서 · 어디서 거래가 일어났고 · 화살표로 · 손절 어디고 · 최근 포지션은 가장 위로")
+   봉 = 고객 PC 의 MT5 1시간 봉(device_bars) · ▲매수 ▼매도 ●청산 = 알림 기록 · 선 = 들고 있는 세트의 진입·S/L·T/P. 시각은 한국 시각 */
+let LW=null,charts={};
+// 차트 왼쪽 위 시가·고가·저가·종가 (MT5 처럼, 마우스를 올리면 그 봉)
+const leg=(c,d)=>{if(!c.lg||!c.data||!c.data.length)return;d=d||c.data[c.data.length-1];const f=v=>v.toFixed(c.prec||2),m=d.close-d.open;c.lg.innerHTML=`<span>시</span>${f(d.open)}<span>고</span>${f(d.high)}<span>저</span>${f(d.low)}<span>종</span><b class="${m>0?"u":m<0?"d":""}">${f(d.close)}</b>`};
+// 진입 → 청산 점선 (매수 빨강 · 매도 파랑). 알림 기록은 최신이 앞이라 뒤집어 시간순으로 짝짓는다
+const links=(c,me,bt)=>{(c.links||[]).forEach(s=>c.ch.removeSeries(s));c.links=[];const opn=[];
+ [...me].reverse().forEach(e=>{const d=e.data,t=bt(Date.parse(e.at)/1000+KST);if(t==null||d.price==null)return;
+  if(e.kind==="in"||e.kind==="add")opn.push({t,p:d.price,buy:d.dir==="buy"});
+  else opn.splice(0).forEach(o=>{if(o.t>=t)return;const s=c.ch.addLineSeries({color:o.buy?"rgba(255,77,94,.9)":"rgba(77,124,255,.9)",lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});s.setData([{time:o.t,value:o.p},{time:t,value:d.price}]);c.links.push(s)})})};const KST=32400,dig=p=>p<10?5:p<1000?3:2;
+function chartsView(s,C,opS){const box=$("cg");if(!box)return;const syms=Object.keys(s.symbols||{});
+ const li=k=>{const e=evs.find(e=>(e.kind==="in"||e.kind==="add")&&e.data&&e.data.symbol===k);return e?Date.parse(e.at):0},hold=k=>opS.some(o=>o.symbol===k);
+ const ord=[...syms].sort((a,b)=>(hold(b)-hold(a))||(li(b)-li(a)));
+ if(box.dataset.k!==ord.join()+!!LW){box.dataset.k=ord.join()+!!LW;Object.values(charts).forEach(c=>c.ch&&c.ch.remove());charts={};box.innerHTML="";box.style.gridTemplateColumns=`repeat(${ord.length>4?3:ord.length>1?2:1},minmax(0,1fr))`;
+  ord.forEach((k,i)=>{const p=document.createElement("div");p.className="cp"+(i===0?" top":"");p.style.animationDelay=i*70+"ms";p.innerHTML=`<div class="ch"><b>${esc(k)},H1</b>${i===0&&li(k)?"<u>최근 진입</u>":""}<span>${nm(k)}</span><em></em><i></i></div><div class="cv"></div><div class="cleg"></div><div class="cw"><div class="cskel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>봉을 받는 중입니다. 고객 PC 의 TST 패널이 켜져 있어야 보입니다.</p></div>`;box.append(p);
+   const c=charts[k]={p,bk:"",mk:"",lk:"",lines:[]};if(!LW)return;
+   c.ch=LW.createChart(p.querySelector(".cv"),{autoSize:true,layout:{background:{color:"#0b0e14"},textColor:"#c9ccd3",fontFamily:'"Cascadia Mono",Consolas,monospace',fontSize:11},grid:{vertLines:{color:"#161a23"},horzLines:{color:"#161a23"}},rightPriceScale:{borderColor:"#2a2e39"},timeScale:{borderColor:"#2a2e39",timeVisible:true,secondsVisible:false,rightOffset:4},crosshair:{mode:0},handleScroll:true,handleScale:true});
+   c.se=c.ch.addCandlestickSeries({upColor:"#f23645",downColor:"#2962ff",borderUpColor:"#f23645",borderDownColor:"#2962ff",wickUpColor:"#f23645",wickDownColor:"#2962ff"});c.lg=p.querySelector(".cleg");c.ch.subscribeCrosshairMove(e=>{const d=e&&e.seriesData&&e.seriesData.get(c.se);c.hov=!!d;leg(c,d)})})}
+ ord.forEach(k=>{const c=charts[k],x=(s.symbols||{})[k]||{},o=opS.filter(o=>o.symbol===k),ch=x.last!=null&&x.prev?(x.last/x.prev-1)*100:null;if(!c)return;
+  const pl=o.reduce((a,b)=>a+(b.profit||0),0);
+  H(c.p.querySelector("em"),x.last==null?"":`${px(x.last)} <small class="${cls(ch)}">${ch==null?"":(ch<0?"−":"+")+Math.abs(ch).toFixed(2)+"%"}</small>`);
+  H(c.p.querySelector("i"),o.length?o.map(o=>`<span class="pt ${o.dir==="buy"?"b":"s"}">${o.dir==="buy"?"매수":"매도"} ${esc(o.lot)}</span>`).join("")+`<span class="pl ${cls(pl)}">${sgn(pl,C)}</span>`:`<span class="pt n">${x.on?"대기":"꺼 둠"}</span>`);
+  const B=bars[k],rows=B&&Array.isArray(B.bars)?B.bars:[];c.p.querySelector(".cw").hidden=!!rows.length||!LW;if(!c.se||!rows.length)return;
+  const prec=dig(rows[rows.length-1][4]);
+  if(c.bk!==B.at){c.bk=B.at;c.se.applyOptions({priceFormat:{type:"price",precision:prec,minMove:1/10**prec}});c.data=rows.map(r=>({time:r[0]+KST,open:r[1],high:r[2],low:r[3],close:r[4]}));c.se.setData(c.data);c.prec=prec;c.mk=""}
+  const L=c.data[c.data.length-1];if(x.last!=null&&L){L.close=x.last;L.high=Math.max(L.high,x.last);L.low=Math.min(L.low,x.last);c.se.update(L)}
+  if(!c.hov)leg(c);
+  const bt=ts=>{let r=null;for(const b of c.data){if(b.time<=ts)r=b.time;else break}return r};
+  const me=evs.filter(e=>e.data&&e.data.symbol===k&&TR.includes(e.kind)),mk=me.map(e=>e.id).join();
+  if(c.mk!==mk){c.mk=mk;c.se.setMarkers(me.map(e=>{const d=e.data,t=bt(Date.parse(e.at)/1000+KST);if(t==null)return null;const buy=d.dir==="buy";
+   if(e.kind==="in"||e.kind==="add")return{time:t,position:buy?"belowBar":"aboveBar",color:buy?"#ff4d5e":"#4d7cff",shape:buy?"arrowUp":"arrowDown",text:(buy?"매수 ":"매도 ")+(d.lot??"")+(d.price!=null?" @"+px(d.price):"")};
+   const w=(d.pnl||0)>=0;return{time:t,position:"aboveBar",color:w?"#ffb020":"#9aa4b8",shape:"circle",text:(e.kind==="tp"?"익절 ":e.kind==="sl"?"손절 ":"정리 ")+(d.pnl!=null?sgn(d.pnl,C):"")}}).filter(Boolean).sort((a,b)=>a.time-b.time));links(c,me,bt)}
+  const lk=JSON.stringify(o.map(o=>[o.dir,o.lot,o.entry,o.sl,o.tp]));
+  if(c.lk!==lk){c.lk=lk;c.lines.forEach(l=>c.se.removePriceLine(l));c.lines=[];
+   o.forEach(o=>{const buy=o.dir==="buy",add=(price,color,title,style)=>price!=null&&c.lines.push(c.se.createPriceLine({price,color,lineWidth:1,lineStyle:style,axisLabelVisible:true,title}));
+    add(o.entry,buy?"#ff4d5e":"#4d7cff",(buy?"매수 ":"매도 ")+o.lot,2);add(o.sl,"#ff2d55","S/L",0);add(o.tp,"#22c55e","T/P",0)})}})}
 // PC(넓은 화면): 프로그램 창 배치 — 홈 칸을 셋으로 나누고 메뉴는 위 줄로, 상태줄을 아래에. 폭이 경계를 넘으면 다시 불러옴
 const WIDE=matchMedia("(min-width:1000px)");
 if(WIDE.matches){const P=$("p-home"),k=[...P.children],c=[1,2,3].map(i=>Object.assign(document.createElement("div"),{className:"col c"+i}));
- c[0].append(k[0],k[1],k[3],k[4]);c[1].append($("hm"),k[2],k[6]);c[2].append(k[5]);P.append(...c);
+ const cg=Object.assign(document.createElement("div"),{className:"box cgb",innerHTML:'<div class="t"><svg class="i"><use href="#i-chart-line"/></svg><h2>차트</h2><span>1시간 봉 · 최근 진입한 종목부터 · ▲매수 ▼매도 ●청산 · 점선 = 진입에서 청산까지</span></div><div id="cg"></div>'});
+ c[0].append(k[0],k[1],k[3],k[4]);c[1].append(cg,k[2]);c[2].append($("hm"),k[5],k[6]);P.append(...c);
+ const ls=document.createElement("script");ls.src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js";ls.onload=()=>{LW=window.LightweightCharts;$("cg").dataset.k="";paint()};document.head.appendChild(ls);
  document.querySelector(".bar b").after($("nav"));document.body.insertAdjacentHTML("beforeend",'<footer id="sbar" role="status"></footer>')}
 WIDE.onchange=()=>location.reload();
 init();
