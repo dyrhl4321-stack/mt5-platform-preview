@@ -94,7 +94,7 @@ function paint(){
   if(req){$("wo").checked=req.want_owner;$("rqs").textContent=req.status==="접수"?`${day(req.at)} 신청 · 확인 중`:req.status;$("rs").textContent="신청 고치기"}
   $("flb").hidden=!d.activated;
   $("fl").innerHTML=files.length?files.map(f=>`<div class="f"><span class="ic"><svg class="i"><use href="#${ICON[f.kind]||"i-file"}"/></svg></span>
-    <div><b>${E(f.title)}${f.got?"":'<span class="tag new">새 파일</span>'}${f.path.startsWith("owner/")?'<span class="tag n">대표 버전</span>':""}</b><small>${E(f.kind)} · v${E(f.version)} · ${day(f.at)}${f.note?" · "+E(f.note):""}</small></div>
+    <div><b>${E(f.title)}${f.got?"":'<span class="tag new">새 파일</span>'}${f.path.startsWith("owner/")?'<span class="tag n">대표 전략 파일</span>':""}</b><small>${E(f.kind)} · v${E(f.version)} · ${day(f.at)}${f.note?" · "+E(f.note):""}</small></div>
     <button class="btn ${f.got?"":"p"}" data-id="${f.id}"><svg class="i"><use href="#i-dl"/></svg>${f.got?"다시 받기":"받기"}</button></div>`).join("")
     :`<div class="empty"><svg class="i"><use href="#i-file"/></svg>파일을 준비하고 있습니다. 올라오면 메일로 알려 드립니다.</div>`;
 }
