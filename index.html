@@ -245,9 +245,9 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
 .plans>.plan:nth-child(3):after{animation:sheen 1.4s .9s ease-in-out both}
 .plans>.plan.sel:after{animation:sheen .9s ease-in-out both}
 @media (hover:hover) and (min-width:700px){
- .plans>.plan:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 22px 44px -26px rgba(19,23,34,.45);z-index:1}
- .plans>.plan:nth-child(2):hover{transform:translateY(-5px) scale(1.03)}
- .plans>.plan:nth-child(3):hover{transform:translateY(-6px) scale(1.04);box-shadow:0 28px 56px -24px rgba(19,23,34,.55)}}
+ .plans>.plan:hover{transform:translateY(-10px) scale(1.08);box-shadow:0 22px 44px -26px rgba(19,23,34,.45);z-index:1}
+ .plans>.plan:nth-child(2):hover{transform:translateY(-11px) scale(1.09)}
+ .plans>.plan:nth-child(3):hover{transform:translateY(-12px) scale(1.1);box-shadow:0 28px 56px -24px rgba(19,23,34,.55)}}
 @media (min-width:700px){
  .plans>.plan.sel,.plans>.plan.sel:hover{transform:translateY(-12px) scale(1.12);z-index:2}}
 .plans>.plan.sel{border-color:var(--ink);box-shadow:0 30px 60px -24px rgba(19,23,34,.5)}
@@ -453,8 +453,8 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
   <div class="why">
     <h2>강의팔이, 리딩방 없이<br>트레이더들이 규칙을<br>이야기하는 곳</h2>
     <div class="p">
-      <p>저도 2024년에 알트코인으로 아무 생각 없이 들어갔다가 고점에 물려 몇천만 원을 잃었습니다. 그때는 책을 판 사람의 기준과 그날 뜬 뉴스를 보고 샀습니다.</p>
-      <p>그 뒤로 공부하고 백테하면서 알게 된 건 결국 원칙이었습니다. 우위가 나온 자리에서만, 정한 만큼만 걸고, 정한 자리에서 나오는 것. 사람이 그걸 매번 지키기는 어렵습니다. 그래서 지키는 일을 기계에 맡깁니다.</p>
+      <p>2024년, 저는 코인으로 투자를 시작했습니다. 그때 제게는 원칙이 없었습니다. 유튜브 강의와 알고리즘이 골라 준 시황 영상이 곧 제 기준이었고, 고점에 물려 수천만 원을 잃었습니다.</p>
+      <p>그 뒤 공부와 백테스트를 거듭하며 남은 결론은 하나, 원칙입니다. 우위가 확인된 자리에서만 들어가고, 정한 만큼만 걸고, 정한 자리에서 나옵니다. 말은 쉽지만 사람은 매번 지키지 못합니다. 그래서 그 일은 기계에 맡깁니다.</p>
       <div class="rows"><div><b>공부</b>차트를 연구한 글을 읽고 씁니다</div><div><b>백테</b>규칙을 지난 차트로 확인합니다</div><div><b>실행</b>정한 규칙을 EA가 그대로 지킵니다</div></div>
     </div>
   </div>
@@ -486,7 +486,9 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
 // 로그인돼 있으면 '로그인' 대신 '내 자동매매' (12-03 대표 "로그인해놨는데 본 홈페이지에서 로그인 표시 또 뜸"). supabase-js 없이 저장된 세션만 본다.
 (function(){try{var t=JSON.parse(localStorage.getItem("sb-tvmkfqmdpudtijxpejmc-auth-token")||"null");
 if(!t||!(t.refresh_token||t.expires_at*1000>Date.now()))return;var a=document.getElementById("hd-me");if(!a)return;
-var e=(t.user&&t.user.email)||"";a.href="my.html";a.innerHTML='<i class="ti ti-cpu"></i>내 자동매매';if(e)a.title=e}catch(_){}})();
+var e=(t.user&&t.user.email)||"";a.href="my.html";a.innerHTML='<i class="ti ti-cpu"></i>내 자동매매';if(e)a.title=e;
+// 관리자면 '관리자' 버튼 (12-03 대표 "관리자로 이미 로그인됐으니까 관리자화면으로 바로 가기 위한 버튼"). 권한은 서버 is_admin 이 정함
+if(t.access_token&&t.expires_at*1000>Date.now())fetch("https://tvmkfqmdpudtijxpejmc.supabase.co/rest/v1/rpc/is_admin",{method:"POST",headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk",Authorization:"Bearer "+t.access_token,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(ok){if(ok!==true)return;var b=document.createElement("a");b.className="btn s";b.href="admin.html";b.innerHTML='<i class="ti ti-shield-lock"></i>관리자';a.parentNode.insertBefore(b,a)}).catch(function(){})}catch(_){}})();
 </script>
 <script>
 /* 플랜 카드: 누르면 크게, 다시 누르거나 바깥을 누르면 원래대로. 안의 링크·버튼은 그대로 동작 */

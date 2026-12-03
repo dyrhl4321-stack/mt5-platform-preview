@@ -23,7 +23,7 @@ td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;white
 td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}tr.open td{background:#f6f7fa}
 .who b{display:block;color:var(--hi)}.who small{color:var(--dim);font-size:12px}
 .tag{display:inline-block;height:20px;line-height:20px;padding:0 6px;border-radius:3px;font-size:12px;font-weight:700;margin-right:3px}
-.tag.ok{background:var(--pts);color:var(--pt)}.tag.no{background:var(--ups);color:var(--up)}.tag.w{background:var(--warns);color:var(--warn)}.tag.n{background:var(--bg);color:var(--hi)}.tag.k{background:#fee500;color:#191600}
+.tag.ok{background:var(--pts);color:var(--pt)}.tag.no{background:var(--ups);color:var(--up)}.tag.w{background:var(--warns);color:var(--warn)}.tag.n{background:var(--bg);color:var(--hi)}.tag.k{background:#fee500;color:#191600}.tag.ag{background:#fff4d1;color:#7a5a00;margin-left:6px}
 .u{color:var(--up)}.d{color:var(--dn)}.dim{color:var(--dim);font-size:12px}
 .g{width:90px;height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:5px}.g i{display:block;height:100%;background:var(--hi)}.g i.hot{background:var(--up)}
 .det td{background:#fbfcfe;padding:12px 14px 16px;white-space:normal}
@@ -96,13 +96,13 @@ function warn(dv,c){const s=(dv&&dv.status)||{},m=c?M(c.id):{},t=[];if(!dv||!dv.
   if(s.is_demo===false&&!m.real_allowed)t.push('<span class="tag no">실계좌 허용 전</span>');
   const mx=m.max_risk_pct!=null?Number(m.max_risk_pct):null;if(mx!=null&&Object.values(s.symbols||{}).some(v=>v.on&&Number(v.pct)>mx))t.push('<span class="tag w">상한 초과</span>');return t}
 function rank(c){const k=state(c.devices[0],c)[1];return k==="bad"?0:Number(c.req_open)?1:k==="off"?2:k==="wait"?3:k==="ok"?4:5}
-function man(c){const m=M(c.id);return`<select data-plan="${E(c.id)}"><option value="">플랜 —</option>${["제작","백테","올인원"].map(x=>`<option ${m.plan===x?"selected":""}>${x}</option>`).join("")}</select><div style="margin-top:4px"><label class="sw"><input type="checkbox" data-real="${E(c.id)}" ${m.real_allowed?"checked":""}>실계좌 허용</label></div>${m.max_risk_pct!=null?`<div class="dim">한 번 질 때 ≤ ${E(m.max_risk_pct)}%</div>`:""}${m.note?'<div class="dim">메모 있음</div>':""}`}
+function man(c){const m=M(c.id);return`<select data-plan="${E(c.id)}"><option value="">플랜 —</option>${["제작","백테","올인원"].map(x=>`<option ${m.plan===x?"selected":""}>${x}</option>`).join("")}</select><div style="margin-top:4px"><label class="sw"><input type="checkbox" data-agr="${E(c.id)}" ${m.agreed?"checked":""}>대표와 의논한 전략</label></div><div style="margin-top:4px"><label class="sw"><input type="checkbox" data-real="${E(c.id)}" ${m.real_allowed?"checked":""}>실계좌 허용</label></div>${m.max_risk_pct!=null?`<div class="dim">한 번 질 때 ≤ ${E(m.max_risk_pct)}%</div>`:""}${m.note?'<div class="dim">메모 있음</div>':""}`}
 function row(c){
   const dv=c.devices[0],s=(dv&&dv.status)||{},[st]=state(dv,c),ea=c.eas[c.eas.length-1];
   const used=s.day_limit?Math.min(100,Math.max(0,(s.day_limit-(s.day_left??s.day_limit))/s.day_limit*100)):null;
   const on=Object.entries(s.symbols||{}).filter(([,v])=>v.on).map(([k])=>k);
   return`<tr class="c${openId===c.id?" open":""}" data-id="${c.id}">
-  <td class="who"><b>${E(c.email)}</b><small>${c.source==="kmong"?'<span class="tag k">크몽</span>':'<span class="tag n">직접</span>'}가입 ${E(new Date(c.joined).toLocaleDateString("ko-KR"))}</small></td>
+  <td class="who"><b>${E(c.email)}</b>${M(c.id).agreed?'<span class="tag ag">✓ 대표와 의논한 전략</span>':""}<small>${c.source==="kmong"?'<span class="tag k">크몽</span>':'<span class="tag n">직접</span>'}가입 ${E(new Date(c.joined).toLocaleDateString("ko-KR"))}</small></td>
   <td>${acc(c.id,c.activated,c.owner_version)}${Number(c.req_open)?'<span class="tag w">신청</span>':""}${c.got?`<div class="dim">받음 ${E(ago(c.got))}</div>`:""}</td>
   <td>${man(c)}</td>
   <td>${dv?(fresh(dv.seen_at)?'<span class="tag ok">연결</span>':'<span class="tag no">끊김</span>')+`<div class="dim">${E(ago(dv.seen_at)||"신호 없음")}</div>`:'<span class="dim">—</span>'}</td>
@@ -158,9 +158,10 @@ async function setAcc(id,on,own){
   if(MOCK){for(const c of data)if(c.id===id){c.activated=on?new Date().toISOString():null;c.owner_version=on&&own}for(const r of fx.requests)if(r.user===id){r.activated=on?new Date().toISOString():null;r.owner_version=on&&own;if(on&&r.status==="접수")r.status="개통"}return paint()}
   const r=await sb.rpc("admin_set_access",{p_user:id,p_active:on,p_owner:own});if(r.error){alert("바꾸지 못했습니다: "+r.error.message);}pull();
 }
-async function setMg(id,v){if(MOCK){mg[id]={...M(id),...Object.fromEntries(Object.entries({plan:v.p_plan,real_allowed:v.p_real,max_risk_pct:v.p_max_risk,note:v.p_note}).filter(([,x])=>x!=null))};if(v.p_clear_risk)mg[id].max_risk_pct=null;return paint()}
+async function setMg(id,v){if(MOCK){mg[id]={...M(id),...Object.fromEntries(Object.entries({plan:v.p_plan,real_allowed:v.p_real,max_risk_pct:v.p_max_risk,note:v.p_note,agreed:v.p_agreed}).filter(([,x])=>x!=null))};if(v.p_clear_risk)mg[id].max_risk_pct=null;return paint()}
   const r=await sb.rpc("admin_set_manage",{p_user:id,...v});if(r.error)alert("저장하지 못했습니다: "+r.error.message);await pull()}
-document.addEventListener("change",e=>{const pl=e.target.dataset.plan,re=e.target.dataset.real;
+document.addEventListener("change",e=>{const pl=e.target.dataset.plan,re=e.target.dataset.real,ag=e.target.dataset.agr;
+ if(ag!=null){setMg(ag,{p_agreed:e.target.checked});return}
  if(pl!=null){setMg(pl,{p_plan:e.target.value||null});return}
  if(re!=null){if(e.target.checked&&!confirm("이 고객의 실계좌 사용을 허용할까요? 고객 본인 돈으로 실제 주문이 나갑니다.")){e.target.checked=false;return}setMg(re,{p_real:e.target.checked});return}
  const a=e.target.dataset.acc,o=e.target.dataset.own;if(a!=null){const own=document.querySelector(`[data-own="${CSS.escape(a)}"]`);if(!e.target.checked||confirm(e.target.checked?"결제를 확인하셨나요? 이 고객 자료실을 엽니다.":""))setAcc(a,e.target.checked,!!(own&&own.checked&&e.target.checked));else e.target.checked=false}
@@ -183,7 +184,7 @@ $("rows").onclick=async e=>{const sv=e.target.dataset.save;if(sv){const v=$("mr-
 $("re").onclick=pull;$("q").oninput=e=>{q=e.target.value.trim().toLowerCase();paint()};
 $("kk").onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:"kakao",options:{redirectTo:location.origin+location.pathname}});if(r.error)$("lm").textContent="로그인을 시작하지 못했습니다."};
 $("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
-function mockMg(){return{a:{plan:"올인원",real_allowed:false,max_risk_pct:1,note:"첫 주 데모"},b:{plan:"제작",real_allowed:true,max_risk_pct:null,note:""}}}
+function mockMg(){return{a:{plan:"올인원",real_allowed:false,max_risk_pct:1,note:"첫 주 데모",agreed:true},b:{plan:"제작",real_allowed:true,max_risk_pct:null,note:""}}}
 function mockFx(){const t=m=>new Date(Date.now()-m*60e3).toISOString();return{
  requests:[{id:3,user:"c",email:"new***@naver.com",source:"direct",want_owner:true,body:"대표님 버전 그대로 쓰고 싶습니다",status:"접수",at:t(20),activated:null,owner_version:false},
   {id:1,user:"a",email:"jae***@kakao.com",source:"direct",want_owner:false,body:"",status:"개통",at:t(2900),activated:t(2800),owner_version:false}],
