@@ -27,6 +27,8 @@ td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}
 .u{color:var(--up)}.d{color:var(--dn)}.dim{color:var(--dim);font-size:12px}
 .g{width:90px;height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:5px}.g i{display:block;height:100%;background:var(--hi)}.g i.hot{background:var(--up)}
 .det td{background:#fbfcfe;padding:12px 14px 16px;white-space:normal}
+.btn.red{background:#c4142b;border-color:#c4142b;color:#fff}
+.act{border:1px solid var(--rule2);border-left:3px solid #c4142b;background:#fff;padding:10px 12px;margin-bottom:12px}.act h2{margin:0 0 6px}.iss{margin:0 0 8px;padding-left:18px;font-size:13px;line-height:1.6}.iss b{color:#c4142b;margin-right:4px}.stp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .det .cols{display:grid;grid-template-columns:3fr 2fr;gap:14px}
 .det h2{font-size:13px;color:var(--hi);margin:0 0 6px}
 .det table{min-width:0;border:1px solid var(--rule)}.det th{position:static}
@@ -69,6 +71,7 @@ td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}
 <script>
 const SB_URL="https://tvmkfqmdpudtijxpejmc.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk"; // 공개 키(권한은 DB 규칙)
 const $=id=>document.getElementById(id),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NL=String.fromCharCode(10);
 const MOCK=new URLSearchParams(location.search).has("mock")&&/^(localhost|127\.0\.0\.1|)$/.test(location.hostname); // 시안: 로컬 파일에서만
 let sb,me,data=[],fx={requests:[],files:[],downloads:[]},mg={},openId=null,tab="cus",q="";
 const M=id=>mg[id]||{};
@@ -115,12 +118,28 @@ function row(c){
   <td>${ea?`<b>${E(ea.name)}</b> <span class="dim">v${E(ea.version)} · ${E(ea.status)}</span>`:'<span class="dim">—</span>'}</td>
   <td class="n">${Number(c.as_open)?`<span class="tag w">${Number(c.as_open)}</span>`:"—"}</td></tr>`+(openId===c.id?det(c):"");
 }
+// 문제마다 무슨 일인지 + 대표가 할 일
+function issues(dv,c){const s=(dv&&dv.status)||{},m=M(c.id),o=[];if(!dv)return[["PC 연결 없음","고객이 아직 폰·PC 연결을 안 했습니다. 설치 화면 5번 QR 로 연결하게 안내하세요."]];
+ if(!dv.confirmed)o.push(["PC 확인 전","고객 PC 화면에서 [연결]을 눌러야 합니다."]);
+ if(dv.confirmed&&!fresh(dv.seen_at))o.push(["끊김 "+(ago(dv.seen_at)||""),"고객 PC 가 꺼졌거나 인터넷·TST 중계가 멈췄습니다. PC 를 켜고 바탕화면 TST 아이콘을 다시 열게 하세요. 열린 포지션은 MT5 쪽 손절·익절이 그대로 지킵니다."]);
+ if(s.account_mismatch)o.push(["계좌 다름","MT5 에 등록한 계좌와 다른 계좌로 로그인돼 주문을 안 냅니다. 고객 MT5 를 맞는 계좌로 다시 로그인하게 하세요."]);
+ if(dv.status&&!s.mt5_ok)o.push(["MT5 안 붙음","MT5 가 꺼졌거나 로그인이 풀렸습니다. MT5 를 켜고 로그인한 뒤 TST 아이콘을 다시 열게 하세요."]);else if(dv.status&&!s.trade_ok)o.push(["자동매매 꺼짐","MT5 위쪽 [Algo Trading] 버튼을 초록으로 켜게 하세요."]);
+ if(s.halted)o.push(["멈춤 · "+s.halted,s.halted==="day"||s.halted==="day_loss"?"하루 손실 한도에 닿았습니다. 다음 날 자동으로 풀립니다. 바로 풀려면 아래 PC 설정에서 하루 손실 한도를 올리고 저장하세요.":s.halted==="settings"?"PC 설정이 엔진 범위를 벗어났습니다. 아래 PC 설정을 다시 저장하세요.":"엔진이 멈췄습니다. 고객 PC 의 TST 창 [상태 복사]를 받아 보세요."]);
+ if(s.flat&&s.flat.state==="failed")o.push(["정리 실패","남은 포지션 "+(s.flat.left??"?")+"개. 1분마다 다시 시도합니다. 급하면 고객 MT5 에서 직접 닫게 하세요."]);
+ if(s.rejected)o.push(["명령 거절","마지막 끄기·켜기 명령을 PC 가 받지 않았습니다. 잠시 뒤 다시 누르세요."]);
+ if(s.rk&&s.rk.err)o.push(["설정 거절","PC 가 마지막 설정을 받지 않았습니다("+s.rk.err+"). PC 설정을 다시 저장하세요."]);
+ if(s.is_demo===false&&!m.real_allowed)o.push(["실계좌 허용 전","실계좌로 연결됐는데 [실계좌] 체크가 꺼져 있습니다. 맞으면 체크하세요."]);
+ return o}
+const STOPS=[["no_new","새 진입 끄기","",""],["flat","전부 정리하고 끄기","red","이 고객의 프로그램 포지션을 모두 시장가로 정리합니다. 손실이 확정될 수 있습니다."],["run","다시 켜기","p",""]];
+function act(c){const dv=c.devices[0],s=(dv&&dv.status)||{},is=issues(dv,c);
+ return`<div class="act"><h2>지금 상태 · 대응</h2>${is.length?`<ul class="iss">${is.map(x=>`<li><b>${E(x[0])}</b> ${E(x[1])}</li>`).join("")}</ul>`:'<p class="dim">문제 없음</p>'}
+ ${dv&&dv.confirmed?`<div class="stp"><span class="dim">지금: ${E({run:"켜짐",no_new:"새 진입 꺼짐",flat:"전부 정리"}[s.stop]||"확인 중")}</span> ${STOPS.map(x=>`<button class="btn ${x[2]}" data-stop="${E(dv.id)}:${x[0]}" data-q="${E(x[3])}">${x[1]}</button>`).join(" ")} <span class="dim" id="sp-${E(dv.id)}"></span></div>`:""}</div>`}
 function det(c){
   const dv=c.devices[0],s=(dv&&dv.status)||{};
   const pos=(s.open||[]).map(o=>`<tr><td><b>${E(o.symbol)}</b></td><td>${o.dir==="buy"||o.dir==="B"?'<span class="tag no">매수</span>':o.dir?'<span class="tag" style="background:var(--dns);color:#1d4fd8">매도</span>':"—"}</td><td class="n">${o.lot??"—"}</td><td class="n">${o.entry??"—"}</td><td class="n">${o.worst!=null?sg(o.worst):"—"}</td><td class="n">${sg(o.profit)}</td></tr>`).join("")||`<tr><td colspan="6" class="dim">열린 포지션 없음</td></tr>`;
   const sy=Object.entries(s.symbols||{}).map(([k,v])=>`<tr><td><b>${E(k)}</b></td><td>${v.on?'<span class="tag ok">켜짐</span>':'<span class="tag n">꺼짐</span>'}</td><td class="n">${v.pct!=null?v.pct+"%":"—"}</td><td>${E(v.state||"—")}</td></tr>`).join("")||`<tr><td colspan="4" class="dim">종목 정보 없음</td></tr>`;
   const eas=c.eas.map(e=>`${E(e.name)} v${E(e.version)} · ${E(e.symbol)} ${E(e.timeframe||"")} · ${E(e.status)} · 규칙 수정 AS ${e.rule_changes_used}/2`).join("<br>")||"등록된 EA 없음";
-  return`<tr class="det"><td colspan="14"><div class="cols">
+  return`<tr class="det"><td colspan="14">${act(c)}<div class="cols">
    <div><h2>포지션</h2><table><thead><tr><th>종목</th><th>방향</th><th class="n">수량</th><th class="n">진입가</th><th class="n">손절 시 손실</th><th class="n">지금 손익</th></tr></thead><tbody>${pos}</tbody></table></div>
    <div><h2>종목 · 리스크</h2><table><thead><tr><th>종목</th><th>켜짐</th><th class="n">한 번 질 때</th><th>상태</th></tr></thead><tbody>${sy}</tbody></table>
    <p class="note">하루 한도 ${s.day_pct!=null?s.day_pct+"%":"—"} · 남은 한도 ${money(s.day_left,s.currency)} · 마지막 상태 ${E(ago(dv&&dv.status_at)||"—")}</p>
@@ -150,17 +169,20 @@ function cfgForm(c,s){const m=M(c.id),r=m.risk||{},z=m.sizing||{},sp=z.split||nu
   <label>설정 메모 (PC 에도 감)<input maxlength="200" data-z="note" value="${v(z.note)}"></label>
   <div><button class="btn p" data-cfg="${id}">PC 설정 저장</button> <span class="dim" id="cs-${id}"></span></div></div></div>`}
 function readCfg(id){const f=document.getElementById("cf-"+id),q=s=>f.querySelector(s),num=x=>x===""?NaN:Number(x),sy={};
- f.querySelectorAll("[data-ck]").forEach(i=>{const k=i.dataset.ck,w=q(`[data-wp="${CSS.escape(k)}"]`).value;sy[k]={enabled:i.checked,set_worst_pct:w===""?5:num(w)}});
+ f.querySelectorAll("[data-ck]").forEach(i=>{const k=i.dataset.ck,w=q(`[data-wp="${CSS.escape(k)}"]`).value;sy[k]={enabled:i.checked,set_worst_pct:w===""?((M(id).risk||{}).symbols||{})[k]?.set_worst_pct??1:num(w)}});
  const g=k=>num(q(`[data-f="${k}"]`).value),risk={symbols:sy,max_open_sets:g("max_open_sets"),total_worst_pct:g("total_worst_pct"),day_loss_pct:g("day_loss_pct"),keep_usd:g("keep_usd")};
- const bad=Object.entries(risk).filter(([k,x])=>k!=="symbols"&&!isFinite(x)).map(([k])=>k);if(bad.length)throw new Error("빈 칸: "+bad.join(", "));
- for(const[k,o]of Object.entries(sy))if(o.enabled&&!(o.set_worst_pct>=0.5&&o.set_worst_pct<=50))throw new Error(k+" 세트 최악은 0.5~50 %");
+ // 빈 칸은 전에 저장한 값(없으면 무난한 값), 범위 밖은 엔진 범위 끝으로 맞추고 확인 창에 적는다
+ const old=M(id).risk||{},DEF={max_open_sets:2,total_worst_pct:10,day_loss_pct:5,keep_usd:0},LIM={max_open_sets:[1,10],total_worst_pct:[1,100],day_loss_pct:[1,100],keep_usd:[0,1e9]},fix=[];
+ const cl=(v,a,b,nm)=>{const x=Math.min(b,Math.max(a,v));if(x!==v)fix.push(nm+" "+v+" → "+x);return x};
+ for(const k in LIM){if(!isFinite(risk[k]))risk[k]=old[k]??DEF[k];risk[k]=cl(risk[k],LIM[k][0],LIM[k][1],{max_open_sets:"동시에 열 세트",total_worst_pct:"열린 세트 최악 합 %",day_loss_pct:"하루 손실 한도 %",keep_usd:"남겨 둘 돈 $"}[k])}risk.max_open_sets=Math.round(risk.max_open_sets);
+ for(const[k,o]of Object.entries(sy)){if(!isFinite(o.set_worst_pct))o.set_worst_pct=1;o.set_worst_pct=cl(o.set_worst_pct,0.5,50,k+" %")}
  const mode=q('[data-z="mode"]').value,use=q('[data-z="use_split"]').checked,s=k=>q(`[data-s="${k}"]`);let split=null;
  if(mode==="owner"&&use){const cap={};for(const ln of s("cap_lots").value.split("\n").map(x=>x.trim()).filter(Boolean)){const[k,a]=ln.split(":");if(!a)throw new Error("최대 랏 줄 모양: 종목: 랏, 랏");cap[k.trim()]=a.split(",").map(x=>num(x.trim()))}
   split={anchor_usd:num(s("anchor_usd").value),first:s("first").value.split(",").map(x=>x.trim()).filter(Boolean),pct:num(s("pct").value),keep_usd:num(s("keep_usd").value||"0"),cap_lots:cap,day_loss_off:s("day_loss_off").checked};
   if(!isFinite(split.anchor_usd)||!isFinite(split.pct))throw new Error("분배: 금 몫·종목 % 를 넣어 주세요")}
- return{risk,sizing:{mode,split,note:q('[data-z="note"]').value}}}
+ return{risk,sizing:{mode,split,note:q('[data-z="note"]').value},fix}}
 async function saveCfg(id){const o=$("cs-"+id);let v;try{v=readCfg(id)}catch(e){o.textContent=e.message;return}
- if(!confirm("이 고객 PC 설정을 바꿉니다. 1분 안에 고객 PC 가 읽어 적용하고, 실계좌라면 실제 주문 크기가 바뀝니다. 저장할까요?"))return;
+ if(!confirm("[주의사항]"+NL+NL+"이 고객 PC 설정을 바꿉니다. 1분 안에 고객 PC 가 읽어 적용하고, 실계좌라면 실제 주문 크기가 바뀝니다."+(v.fix.length?NL+NL+"범위를 벗어나 끝 값으로 맞춥니다:"+NL+"· "+v.fix.join(NL+"· "):"")+NL+NL+"투자 판단과 결과는 고객 본인 책임입니다. 저장할까요?"))return;delete v.fix;
  if(MOCK){mg[id]={...M(id),risk:v.risk,sizing:v.sizing,rev:(M(id).rev||0)+1};return paint()}
  const r=await sb.rpc("admin_set_config",{p_user:id,p_risk:v.risk,p_sizing:v.sizing});if(r.error){o.textContent="저장 못 함: "+(/bad_risk/.test(r.error.message)?"리스크 칸 범위를 확인해 주세요":/bad_sizing/.test(r.error.message)?"분배 칸을 확인해 주세요":r.error.message);return}await pull()}
 
@@ -216,7 +238,12 @@ $("up").onsubmit=async e=>{e.preventDefault();const f=$("uf").files[0];if(!f)ret
    const r=await sb.rpc("admin_file",{p_path:path,p_title:$("un").value,p_kind:$("uk").value,p_version:$("uv").value||"1.00"});if(r.error)throw r.error}
    $("um").textContent="올렸습니다: "+path;$("up").reset();$("uv").value="1.00";pull()}
   catch(err){$("um").textContent="올리지 못했습니다: "+(err.message||err)}finally{$("ub").disabled=false}};
-$("rows").onclick=async e=>{const cf=e.target.dataset.cfg;if(cf){await saveCfg(cf);return}if(e.target.closest(".cfg"))return;const sv=e.target.dataset.save;if(sv){const v=$("mr-"+sv).value.trim();await setMg(sv,{p_max_risk:v?Number(v):null,p_clear_risk:!v,p_note:$("mn-"+sv).value});return}
+async function stop(v,q){const[id,st]=v.split(":"),o=$("sp-"+id),nm={no_new:"새 진입 끄기",flat:"전부 정리하고 끄기",run:"다시 켜기"}[st];
+ if(!confirm("[주의사항]"+NL+NL+"이 고객 PC 에 '"+nm+"' 을 보냅니다. "+(q||"")+NL+NL+"투자 판단과 결과는 고객 본인 책임입니다. 보낼까요?"))return;
+ if(MOCK){o.textContent="보냄 (시안)";return}
+ const r=await sb.rpc("send_stop",{p_device:id,p_stop:st});
+ o.textContent=r.error?"못 보냄: "+({offline:"PC 가 꺼져 있습니다(켜기는 PC 가 켜져 있어야 함)",busy:"정리 중이라 끝난 뒤 다시",too_fast:"너무 빨리 눌렀습니다. 잠시 뒤",not_yours:"관리자 권한 확인 필요"}[(r.error.message.match(/offline|busy|too_fast|not_yours/)||[])[0]]||r.error.message):"보냄. PC 가 몇 초 안에 받습니다."}
+$("rows").onclick=async e=>{const sv0=e.target.dataset.stop;if(sv0){await stop(sv0,e.target.dataset.q);return}const cf=e.target.dataset.cfg;if(cf){await saveCfg(cf);return}if(e.target.closest(".cfg"))return;const sv=e.target.dataset.save;if(sv){const v=$("mr-"+sv).value.trim();await setMg(sv,{p_max_risk:v?Number(v):null,p_clear_risk:!v,p_note:$("mn-"+sv).value});return}
   if(e.target.closest(".sw,select,.mg"))return;const tr=e.target.closest("tr.c");if(!tr)return;openId=openId===tr.dataset.id?null:tr.dataset.id;paint()};
 $("re").onclick=pull;$("q").oninput=e=>{q=e.target.value.trim().toLowerCase();paint()};
 $("kk").onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:"kakao",options:{redirectTo:location.origin+location.pathname}});if(r.error)$("lm").textContent="로그인을 시작하지 못했습니다."};
