@@ -479,5 +479,8 @@ function pick(c){cs.forEach(function(x){x.classList.toggle("sel",x===c)});w.clas
 cs.forEach(function(c){c.tabIndex=c.tabIndex<0?0:c.tabIndex;c.addEventListener("click",function(e){if(e.target.closest("a,button,input,select,label"))return pick(c);pick(c.classList.contains("sel")?null:c)});c.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target===c)pick(c.classList.contains("sel")?null:c)})});
 document.addEventListener("click",function(e){if(!e.target.closest(".plans"))pick(null)});})();
 </script>
+<script>/* PC 에서 '내 자동매매'는 따로 뜨는 프로그램 창으로 (대표 12-03 "따로프로그램처럼 떠야") */
+document.addEventListener("click",function(e){var a=e.target.closest('a[href="my.html"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!matchMedia("(min-width:1000px) and (hover:hover)").matches)return;
+var w=window.open("my.html","tst-my","popup=yes,width=1360,height=880");if(w){e.preventDefault();try{w.focus()}catch(_){}}});</script>
 </body>
 </html>
