@@ -488,7 +488,9 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
 if(!t||!(t.refresh_token||t.expires_at*1000>Date.now()))return;var a=document.getElementById("hd-me");if(!a)return;
 var e=(t.user&&t.user.email)||"";a.href="my.html";a.innerHTML='<i class="ti ti-cpu"></i>내 자동매매';if(e)a.title=e;
 // 관리자면 '관리자' 버튼 (12-03 대표 "관리자로 이미 로그인됐으니까 관리자화면으로 바로 가기 위한 버튼"). 권한은 서버 is_admin 이 정함
-if(t.access_token&&t.expires_at*1000>Date.now())fetch("https://tvmkfqmdpudtijxpejmc.supabase.co/rest/v1/rpc/is_admin",{method:"POST",headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk",Authorization:"Bearer "+t.access_token,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(ok){if(ok!==true)return;var b=document.createElement("a");b.className="btn s";b.href="admin.html";b.innerHTML='<i class="ti ti-shield-lock"></i>관리자';a.parentNode.insertBefore(b,a)}).catch(function(){})}catch(_){}})();
+// 만료된 세션도 라이브러리가 새로 받아 확인한다 (12-03 대표 "관리자화면안뜨잖아")
+var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+sc.onload=function(){try{supabase.createClient("https://tvmkfqmdpudtijxpejmc.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk").rpc("is_admin").then(function(r){if(r.data!==true||document.getElementById("hd-adm"))return;var b=document.createElement("a");b.id="hd-adm";b.className="btn s";b.href="admin.html";b.innerHTML='<i class="ti ti-shield-lock"></i>관리자';a.parentNode.insertBefore(b,a)})}catch(_){}};document.head.appendChild(sc)}catch(_){}})();
 </script>
 <script>
 /* 플랜 카드: 누르면 크게, 다시 누르거나 바깥을 누르면 원래대로. 안의 링크·버튼은 그대로 동작 */
