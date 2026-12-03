@@ -50,6 +50,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 .empty{display:flex;align-items:center;gap:10px;padding:16px;font-size:13.5px;color:var(--dim)}.empty .i{width:16px;height:16px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .rk{display:grid;grid-template-columns:minmax(0,1fr) auto 56px;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule)}.rk b{color:var(--hi)}.rk small{display:block;color:var(--dim);font-size:12.5px}.st{display:flex;align-items:center;border:1px solid var(--rule2);border-radius:6px}.st button{width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--hi)}.st output{min-width:54px;text-align:center;font-weight:700;color:var(--hi);font-variant-numeric:tabular-nums}.tg{min-width:56px;height:40px;border:1px solid var(--rule2);border-radius:6px;background:#fff;font-weight:700;color:var(--dim)}.tg.on{background:var(--hi);border-color:var(--hi);color:#fff}.rkf{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 16px}.rkm{padding:12px 16px 0;font-size:13.5px;color:var(--dim)}
+.a2s{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.7}.a2s b{color:var(--hi)}.btn.ghost{background:none;border-color:transparent;color:var(--dim)}
 .card{padding:16px}.card h2{font-size:16px;color:var(--hi);margin-bottom:8px}.card .btn{width:100%;margin-top:10px}.btn.kk{background:#fee500;border-color:#fee500;color:#191600}.dim{color:var(--dim);font-size:14px}
 .warn{padding:12px 16px;border-color:#e3b5ba;color:var(--bad);font-weight:600}.ck{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--hi);flex:none}
 select{width:100%;height:46px;border:1px solid var(--rule2);border-radius:6px;background:#fff;padding:0 10px}.pg{display:grid;gap:12px}.bar button#out{width:auto;padding:0 10px;font-size:13.5px;color:#d6d9de}.eqn{padding:26px 16px;font-size:13.5px;color:#b2b5be}
@@ -76,6 +77,7 @@ select{width:100%;height:46px;border:1px solid var(--rule2);border-radius:6px;ba
   <button class="btn ink" id="lk" disabled>이 PC 연결</button><button class="btn" id="lx">취소</button></section>
  <section class="box card" id="wait" hidden><h2>PC에서 확인해 주세요</h2><p>PC 설치 화면에 내 계정이 뜹니다. [맞습니다]를 누르면 연결됩니다.</p><button class="btn" id="wx">연결 취소</button></section>
  <section class="box card" id="none" hidden><h2>연결된 PC가 없습니다</h2><p class="dim">PC 설치 화면에 나오는 QR을 폰 카메라로 찍어 주세요.</p></section>
+ <section class="box card" id="a2" hidden><h2>홈 화면에 TST를 추가해 주세요</h2><p class="dim">한 번만 해 두면 앱처럼 바로 열리고, 진입·청산 알림도 받을 수 있습니다.</p><ol class="a2s" id="a2s"></ol><button class="btn" id="a2b" hidden>홈 화면에 추가</button><button class="btn" id="a2c" hidden>주소 복사</button><a class="btn ghost" href="install.html">자세한 설치 안내</a><button class="btn ghost" id="a2x">나중에</button></section>
  <select id="sel" aria-label="PC 고르기" hidden></select>
  <section class="pg" id="p-home" hidden>
   <div class="box"><div class="run" id="run"><span class="dot"><svg class="i"><use id="ri" href="#i-power"/></svg></span><div><b id="t"></b><p id="d"></p></div></div>
@@ -98,8 +100,8 @@ select{width:100%;height:46px;border:1px solid var(--rule2);border-radius:6px;ba
 <script>
 const $=i=>document.getElementById(i),qs=new URLSearchParams(location.search),MOCKED=["localhost","127.0.0.1"].includes(location.hostname)&&qs.has("mock");
 const SB_URL="https://tvmkfqmdpudtijxpejmc.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk"; // 공개 키(권한은 DB 규칙)
-const NAME={XAUUSD:"금",NAS100:"나스닥 100",EURUSD:"유로 / 달러",USOUSD:"WTI 원유",USDCAD:"달러 / 캐나다"},SHORT={XAUUSD:"XAU",NAS100:"NAS",EURUSD:"EUR",USOUSD:"WTI",USDCAD:"CAD"},VAPID="",WHY={off:"꺼 둠",min_lot:"리스크가 작아 안 들어감",ready:"기다리는 중",open:"세트 있음"};
-const ERR={bad_risk:"보낼 값이 올바르지 않습니다. 다시 확인해 주세요.",taken:"이미 다른 계정에 연결된 PC입니다. PC에서 새 QR을 받아 주세요.",too_many:"PC는 3대까지 연결됩니다. 안 쓰는 PC를 끊어 주세요.",offline:"PC가 응답하지 않아 켤 수 없습니다.",busy:"앞에 보낸 것이 아직 처리 중입니다.",too_fast:"너무 자주 눌렀습니다. 잠시 뒤에 다시 눌러 주세요.",not_confirmed:"PC에서 먼저 확인해 주세요."};
+const NAME={XAUUSD:"금",NAS100:"나스닥 100",EURUSD:"유로 / 달러",USOUSD:"WTI 원유",USDCAD:"달러 / 캐나다"},SHORT={XAUUSD:"XAU",NAS100:"NAS",EURUSD:"EUR",USOUSD:"WTI",USDCAD:"CAD"},VAPID="BNFsPZ1t4c0-lpVurSWjwvaxhaF48xhazNwnrRJbrqjS4amTZ8gZ_TSCwQ1SuGFAzqtg0OomEWLrQs_dCE2oeC4",WHY={off:"꺼 둠",min_lot:"리스크가 작아 안 들어감",ready:"기다리는 중",open:"세트 있음"};
+const ERR={bad_risk:"보낼 값이 올바르지 않습니다. 다시 확인해 주세요.",taken:"이미 다른 계정에 연결된 PC입니다. PC에서 새 QR을 받아 주세요.",too_many:"PC는 3대까지 연결됩니다. 안 쓰는 PC를 끊어 주세요.",offline:"PC가 응답하지 않아 켤 수 없습니다.",busy:"앞에 보낸 것이 아직 처리 중입니다.",too_fast:"너무 자주 눌렀습니다. 잠시 뒤에 다시 눌러 주세요.",not_confirmed:"PC에서 먼저 확인해 주세요.",not_customer:"납품받은 계정으로 로그인해 주세요. 납품받으셨는데 이 문구가 뜨면 TST 카카오톡 채널로 말씀해 주세요(개통 확인 뒤 연결됩니다)."};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const mny=(v,c)=>v==null?"—":(v<0?"−":"")+(c&&c!=="USD"?esc(c)+" ":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const ls={get(){try{const x=JSON.parse(localStorage.getItem("tst_link")||"null");return x&&Date.now()-x.t<900000?x.h:null}catch(e){return null}},set(h){try{h?localStorage.setItem("tst_link",JSON.stringify({h,t:Date.now()})):localStorage.removeItem("tst_link")}catch(e){}}};
@@ -146,7 +148,7 @@ function paint(){const ok=devs.filter(x=>x.confirmed_at),wait=devs.find(x=>!x.co
  const net=me&&loaded&&Date.now()-lastOk>15000,al=[err,net?"인터넷 연결을 확인해 주세요. 지금 보이는 값은 예전 것입니다.":""].filter(Boolean);
  $("load").hidden=!!sb&&(!me||loaded);$("login").hidden=!sb||!!me;$("link").hidden=!me||!code;$("wait").hidden=!me||!!code||!wait;$("none").hidden=!me||!loaded||!!code||!!wait||!!D;
  $("sel").hidden=ok.length<2;if(ok.length>1){const h=ok.map((x,i)=>`<option value="${x.id}" ${x.id===cur?"selected":""}>PC ${i+1} · 계좌 ${esc((x.status||{}).account_tail||"확인 중")}</option>`).join("");if($("sel").dataset.h!==h){$("sel").innerHTML=h;$("sel").dataset.h=h}}
- TABS.forEach(x=>$("p-"+x[0]).hidden=!D||tab!==x[0]);$("hm").hidden=!D||tab!=="home";$("nv").hidden=$("bell").hidden=!D;$("out").hidden=!me||(!!D&&tab!=="cfg");
+ $("a2").hidden=!D||alone()||kv.get("tst_a2hs_no",false);TABS.forEach(x=>$("p-"+x[0]).hidden=!D||tab!==x[0]);$("hm").hidden=!D||tab!=="home";$("nv").hidden=$("bell").hidden=!D;$("out").hidden=!me||(!!D&&tab!=="cfg");
  if(D){const s=D.status||{},pc=age(D.seen_at)<=30&&!net,eng=pc&&age(D.status_at)<=60&&age(s.updated_at)<=150,ctl=pc&&age(s.ctl_at)<=45,p=cmds.find(c=>!c.done_at&&!c.expired),ex=cmds[0]&&cmds[0].expired&&age(cmds[0].created_at)<180,stop=s.stop;
   if(!pc)al.push("PC가 응답하지 않습니다. 마지막 확인 "+(D.seen_at?new Date(D.seen_at).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}):"없음")+". 지금 누른 끄기는 PC가 다시 연결되면 실행됩니다.");
   else if(!ctl)al.push("PC의 끄기 기능이 응답하지 않습니다. 급하면 PC의 MT5에서 [알고리즘 트레이딩]을 끄세요. 들고 있는 포지션은 따로 닫아야 합니다.");
@@ -222,6 +224,19 @@ function view(s,D,pc,eng){const C=s.currency,ses=s.equity??s.balance,top=evs.len
 // 폰 알림
 const canPush=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window,isIOS=/iPhone|iPad/.test(navigator.userAgent),alone=()=>navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;
 let pmsg="";const mute=()=>kv.get("tst_mute",[]);
+// 홈 화면에 추가 안내 — 기기·브라우저별 한 장
+let a2p=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();a2p=e;a2view()});
+function a2view(){const ua=navigator.userAgent,inapp=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\/|DaumApps/i.test(ua),and=/Android/i.test(ua),saf=isIOS&&!/CriOS|FxiOS|EdgiOS|Whale/i.test(ua)&&!inapp;let st;
+ if(isIOS&&!saf)st=["지금 브라우저에서는 홈 화면 추가가 안 됩니다.","<b>[주소 복사]</b>를 누르고 <b>사파리</b>를 열어 붙여 넣어 주세요.","사파리에서 다시 로그인하면 이 안내가 이어집니다."];
+ else if(isIOS)st=["화면 아래 가운데 <b>[공유]</b> 버튼(네모에 위 화살표)을 누릅니다.","목록을 올려 <b>[홈 화면에 추가]</b> → 오른쪽 위 <b>[추가]</b>.","홈 화면의 <b>TST</b> 아이콘으로 열고 [설정]에서 알림을 켭니다."];
+ else if(and&&inapp)st=["지금 브라우저에서는 홈 화면 추가가 안 됩니다.","<b>[주소 복사]</b>를 누르고 <b>크롬</b>을 열어 붙여 넣어 주세요."];
+ else if(a2p)st=["아래 <b>[홈 화면에 추가]</b>를 누르고 <b>[설치]</b>를 누릅니다.","홈 화면의 <b>TST</b> 아이콘으로 열고 [설정]에서 알림을 켭니다."];
+ else st=["오른쪽 위 <b>⋮</b> 메뉴 → <b>[홈 화면에 추가]</b>(또는 [앱 설치])를 누릅니다.","홈 화면의 <b>TST</b> 아이콘으로 열고 [설정]에서 알림을 켭니다."];
+ $("a2s").innerHTML=st.map(x=>"<li>"+x+"</li>").join("");$("a2b").hidden=!a2p||isIOS||inapp;$("a2c").hidden=!((isIOS&&!saf)||(and&&inapp))}
+a2view();
+$("a2b").onclick=async()=>{if(!a2p)return;a2p.prompt();try{await a2p.userChoice}catch(e){}a2p=null;a2view()};
+$("a2c").onclick=async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$("a2c").textContent="복사했습니다"}catch(e){prompt("이 주소를 복사해 주세요",u)}};
+$("a2x").onclick=()=>{kv.set("tst_a2hs_no",true);$("a2").hidden=true};
 function pushView(){const on=!!sub;let t,b="";
  if(!VAPID)t="알림은 준비 중입니다. 알림 기록은 [알림]에서 보실 수 있습니다.";
  else if(isIOS&&!alone())t="아이폰은 사파리에서 [공유 → 홈 화면에 추가]를 한 번 하고, 홈 화면의 TST를 열어 여기서 알림을 켜 주세요.";

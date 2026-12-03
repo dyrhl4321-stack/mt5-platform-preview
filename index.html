@@ -159,6 +159,12 @@ main{padding:28px 32px 60px;max-width:1320px;width:100%}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 .plan{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
 .plan.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),0 14px 30px -18px rgba(19,23,34,.35)}
+/* 플랜 카드: 기본은 셋 다 같게, 마우스·포커스·터치 때만 강조 (대표 12-03 "약간 확대되면서 강조") */
+.plan{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.plan:focus-within,.plan:active{border-color:var(--ink)}
+.plan:focus-within .btn,.plan:active .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (hover:hover){.plan:hover{border-color:var(--ink);transform:scale(1.03);box-shadow:0 14px 30px -18px rgba(19,23,34,.35);position:relative;z-index:1}.plan:hover .btn{background:var(--ink);border-color:var(--ink);color:#fff}}
+@media (prefers-reduced-motion:reduce){.plan,.plan:hover{transform:none;transition:none}}
 .plan .ph{display:flex;align-items:center;gap:8px}
 .plan h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .plan .pt{font-size:12px;font-weight:700;background:var(--ink);color:#fff;padding:2px 8px;border-radius:4px}
@@ -224,7 +230,33 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
 .why{padding:20px;gap:16px}.why h2{font-size:21px}.why .p{font-size:14.5px}.why .rows{grid-template-columns:1fr}.why .rows div{padding:10px 0 0}
 }
 .cols a.more b{font-size:13.5px;font-weight:500;color:var(--sub)}
+
+/* 플랜 카드 효과 (12-03 대표 "구독화면 카드식으로 · 이쁘게 샤샤샥 마우스클릭하면 확대되고 더 좋은플랜일수록 멋있게 · 이팩트도") — 좋은 플랜일수록 진하게 */
+@keyframes pin{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(19,23,34,.45),0 30px 60px -24px rgba(19,23,34,.5)}100%{box-shadow:0 0 0 14px rgba(19,23,34,0),0 30px 60px -24px rgba(19,23,34,.5)}}
+@keyframes sheen{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(320%) skewX(-18deg)}}
+.plans>.plan{position:relative;overflow:hidden;cursor:pointer;animation:pin .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .2s,opacity .3s,filter .3s}
+.plans>.plan:nth-child(2){animation-delay:.08s;border-color:#9aa0ab}
+.plans>.plan:nth-child(3){animation-delay:.16s;border:2px solid var(--ink);box-shadow:0 18px 40px -26px rgba(19,23,34,.55)}
+.plans>.plan:nth-child(2):before,.plans>.plan:nth-child(3):before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ink);z-index:2}
+.plans>.plan:nth-child(3):before{height:5px;background:linear-gradient(90deg,var(--ink),#5d6371,var(--ink));background-size:200% 100%;animation:bar 3s linear infinite}
+@keyframes bar{to{background-position:-200% 0}}
+.plans>.plan:after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none;z-index:3}
+.plans>.plan:nth-child(3):after{animation:sheen 1.4s .9s ease-in-out both}
+.plans>.plan.sel:after{animation:sheen .9s ease-in-out both}
+@media (hover:hover) and (min-width:700px){
+ .plans>.plan:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 22px 44px -26px rgba(19,23,34,.45);z-index:1}
+ .plans>.plan:nth-child(2):hover{transform:translateY(-5px) scale(1.03)}
+ .plans>.plan:nth-child(3):hover{transform:translateY(-6px) scale(1.04);box-shadow:0 28px 56px -24px rgba(19,23,34,.55)}}
+@media (min-width:700px){
+ .plans>.plan.sel{transform:translateY(-8px) scale(1.06)!important;z-index:2;border-color:var(--ink);animation:ring .7s ease-out both}
+ .plans>.plan:nth-child(3).sel{transform:translateY(-10px) scale(1.08)!important}}
+.plans>.plan.sel{border-color:var(--ink);box-shadow:0 30px 60px -24px rgba(19,23,34,.5)}
+.plans.has-sel>.plan:not(.sel){opacity:.55;filter:grayscale(1)}
+@media (min-width:700px){.plans.has-sel>.plan:not(.sel){transform:scale(.96)}}
+@media (prefers-reduced-motion:reduce){.plans>.plan,.plans>.plan:hover,.plans>.plan.sel{animation:none!important;transform:none!important;transition:none}.plans>.plan:after{display:none}}
 </style>
+<link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
 </head>
 <body>
 <div class="app">
@@ -236,7 +268,7 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
     <a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a>
     <a href="plans.html"><i class="ti ti-chart-candle"></i>백테</a>
     <a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a>
-    <a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a>
+    <a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a>
     <a href="app.html#as"><i class="ti ti-tool"></i>AS 신청</a>
     <div class="grp">연구</div>
     <a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점 공유<em>1</em></a>
@@ -253,7 +285,7 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
 <div>
 <nav class="mnav" aria-label="메뉴">
   <div class="row"><a class="logo" href="./"><span class="mark"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg></span><span><b>TST</b><small>터틀 시스템 트레이딩</small></span></a><div class="ask"><a href="https://pf.kakao.com/_qnbeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 문의"><i class="ti ti-message-circle"></i></a><a href="https://t.me/turtle_system_ea_bot" target="_blank" rel="noopener" aria-label="텔레그램 문의"><i class="ti ti-brand-telegram"></i></a></div></div>
-  <div class="tabs"><a class="on" href="./"><i class="ti ti-layout-dashboard"></i>홈</a><a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a><a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a><a href="columns.html"><i class="ti ti-notebook"></i>칼럼</a><a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점</a><a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="app.html#as"><i class="ti ti-tool"></i>AS</a></div>
+  <div class="tabs"><a class="on" href="./"><i class="ti ti-layout-dashboard"></i>홈</a><a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a><a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a><a href="columns.html"><i class="ti ti-notebook"></i>칼럼</a><a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점</a><a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a><a href="app.html#as"><i class="ti ti-tool"></i>AS</a></div>
 </nav>
 <div class="top">
   <div class="tape">
@@ -262,7 +294,7 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
     {"symbols":[{"proName":"FOREXCOM:NSXUSD","title":"나스닥 100"},{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"FX:USDJPY","title":"USD/JPY"},{"proName":"FX:GBPUSD","title":"GBP/USD"},{"proName":"OANDA:XAUUSD","title":"금"},{"proName":"TVC:USOIL","title":"WTI"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"light","locale":"kr"}
     </script></div>
   </div>
-  <div class="act"><a class="btn s" href="app.html#as"><i class="ti ti-tool"></i>AS 신청</a><a class="btn s k" href="app.html#mine"><i class="ti ti-user"></i>로그인</a></div>
+  <div class="act"><a class="btn s" href="app.html#as"><i class="ti ti-tool"></i>AS 신청</a><a class="btn s k" id="hd-me" href="app.html#mine"><i class="ti ti-user"></i>로그인</a></div>
 </div>
 
 <main>
@@ -327,12 +359,12 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
       <a class="btn" href="app.html#order">제작 상담 신청</a>
       <ul><li class=""><i class="ti ti-check"></i><span>내 규칙 그대로 자동매매 제작</span></li><li class=""><i class="ti ti-check"></i><span>설치 프로그램 (EA · 설정까지 자동)</span></li><li class=""><b>1주</b><span>데모로 돌려 보기</span></li><li class=""><b>무료</b><span>오류 AS</span></li><li class=""><b>2회</b><span>납품 뒤 규칙 수정</span></li><li class="off"><i class="ti ti-minus no"></i><span>본인 규칙 백테 보고서</span></li><li class="off"><i class="ti ti-minus no"></i><span>만드는 사람의 첨언</span></li><li class="off"><i class="ti ti-minus no"></i><span>값 바꿔 다시 돌려 보기</span></li><li class="off"><i class="ti ti-minus no"></i><span>보고 안 만들면 제작비 없음</span></li><li class="off"><i class="ti ti-minus no"></i><span>PC 패널 · 폰에서 끄고 켜기 · 알림</span></li><li class="off"><i class="ti ti-minus no"></i><span>TST가 포지션·연결 상태 같이 지켜봄</span></li><li class="off"><i class="ti ti-minus no"></i><span>매달 기록 보고 같이 분석</span></li></ul>
     </div>
-    <div class="plan on" data-k="bt">
+    <div class="plan" data-k="bt">
       <div class="ph"><h3>백테</h3><span class="pt">만들기 전에 확인</span></div>
       <span class="who">돈을 걸기 전에 먼저 보고 싶은 분</span>
       <p class="one">만들기 전에 보고, 아니면 제작비를 안 냅니다</p>
       <div class="price"><b>상담 후 견적</b><span>규칙과 종목을 듣고 말씀드립니다</span></div>
-      <a class="btn k" href="app.html#order">백테 상담 신청</a>
+      <a class="btn" href="app.html#order">백테 상담 신청</a>
       <ul><li class=""><i class="ti ti-check"></i><span>내 규칙 그대로 자동매매 제작</span></li><li class=""><i class="ti ti-check"></i><span>설치 프로그램 (EA · 설정까지 자동)</span></li><li class=""><b>1주</b><span>데모로 돌려 보기</span></li><li class=""><b>무료</b><span>오류 AS</span></li><li class=""><b>2회</b><span>납품 뒤 규칙 수정</span></li><li class=""><i class="ti ti-check"></i><span>본인 규칙 백테 보고서</span></li><li class=""><i class="ti ti-check"></i><span>만드는 사람의 첨언</span></li><li class=""><b>2회</b><span>값 바꿔 다시 돌려 보기</span></li><li class=""><i class="ti ti-check"></i><span>보고 안 만들면 제작비 없음</span></li><li class="off"><i class="ti ti-minus no"></i><span>PC 패널 · 폰에서 끄고 켜기 · 알림</span></li><li class="off"><i class="ti ti-minus no"></i><span>TST가 포지션·연결 상태 같이 지켜봄</span></li><li class="off"><i class="ti ti-minus no"></i><span>매달 기록 보고 같이 분석</span></li></ul>
     </div>
     <div class="plan" data-k="all">
@@ -423,11 +455,24 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
   document.getElementById('h-t').innerHTML=d.t;
   document.getElementById('h-l').textContent=d.l;
   document.getElementById('h-c').firstChild.textContent=d.c;
-  document.querySelectorAll('.plan').forEach(x=>x.classList.toggle('on',x.dataset.k===b.dataset.k));
+  document.querySelectorAll('.plan').forEach(x=>{x.classList.toggle('on',x.dataset.k===b.dataset.k);x.classList.toggle('sel',x.dataset.k===b.dataset.k)});document.querySelector('.plans').classList.add('has-sel');
   const pl=document.querySelector('.plans'),on=pl.querySelector('.plan.on');
   if(pl.scrollWidth>pl.clientWidth)pl.scrollTo({left:on.offsetLeft-pl.offsetLeft-16,behavior:'smooth'}); // 폰: 가로로 넘기는 플랜을 고른 것으로
   document.getElementById('h-f').innerHTML=d.f.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('');
 });
+</script>
+<script>
+// 로그인돼 있으면 '로그인' 대신 '내 자동매매' (12-03 대표 "로그인해놨는데 본 홈페이지에서 로그인 표시 또 뜸"). supabase-js 없이 저장된 세션만 본다.
+(function(){try{var t=JSON.parse(localStorage.getItem("sb-tvmkfqmdpudtijxpejmc-auth-token")||"null");
+if(!t||!(t.refresh_token||t.expires_at*1000>Date.now()))return;var a=document.getElementById("hd-me");if(!a)return;
+var e=(t.user&&t.user.email)||"";a.href="my.html";a.innerHTML='<i class="ti ti-cpu"></i>내 자동매매';if(e)a.title=e}catch(_){}})();
+</script>
+<script>
+/* 플랜 카드: 누르면 크게, 다시 누르거나 바깥을 누르면 원래대로. 안의 링크·버튼은 그대로 동작 */
+(function(){var w=document.querySelector(".plans");if(!w)return;var cs=[].slice.call(w.querySelectorAll(":scope>.plan"));
+function pick(c){cs.forEach(function(x){x.classList.toggle("sel",x===c)});w.classList.toggle("has-sel",!!c)}
+cs.forEach(function(c){c.tabIndex=c.tabIndex<0?0:c.tabIndex;c.addEventListener("click",function(e){if(e.target.closest("a,button,input,select,label"))return pick(c);pick(c.classList.contains("sel")?null:c)});c.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target===c)pick(c.classList.contains("sel")?null:c)})});
+document.addEventListener("click",function(e){if(!e.target.closest(".plans"))pick(null)});})();
 </script>
 </body>
 </html>
