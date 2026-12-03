@@ -50,11 +50,16 @@ main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px}
  .pl>.c:nth-child(2):hover{transform:translateY(-5px) scale(1.03)}
  .pl>.c:nth-child(3):hover{transform:translateY(-6px) scale(1.04);box-shadow:0 28px 56px -24px rgba(19,23,34,.55)}}
 @media (min-width:700px){
- .pl>.c.sel{transform:translateY(-8px) scale(1.06)!important;z-index:2;border-color:var(--hi);animation:ring .7s ease-out both}
- .pl>.c:nth-child(3).sel{transform:translateY(-10px) scale(1.08)!important}}
+ .pl>.c.sel,.pl>.c.sel:hover{transform:translateY(-12px) scale(1.12);z-index:2}}
 .pl>.c.sel{border-color:var(--hi);box-shadow:0 30px 60px -24px rgba(19,23,34,.5)}
-.pl.has-sel>.c:not(.sel){opacity:.55;filter:grayscale(1)}
-@media (min-width:700px){.pl.has-sel>.c:not(.sel){transform:scale(.96)}}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.pl>.c.sel{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),var(--hi) 0deg,#c3c7cf 70deg,var(--hi) 140deg,var(--hi) 220deg,#c3c7cf 290deg,var(--hi) 360deg) border-box;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,ring 1.1s .2s ease-out both,spin 3.2s linear infinite}
+.pl>.c:nth-child(3).sel{border-width:3px;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,ring 1.1s .2s ease-out both,spin 2.2s linear infinite}
+.pl>.c.sel:before{content:"선택한 플랜";left:auto;right:14px;top:14px;height:auto;padding:3px 9px;border-radius:4px;background:var(--hi);color:#fff;font-size:12px;font-weight:700;line-height:1.5;animation:tag .35s .15s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes tag{from{opacity:0;transform:translateY(-6px) scale(.8)}to{opacity:1;transform:none}}
+@media (max-width:699px){.pl>.c.sel,.pl>.c:nth-child(3).sel{animation:ring 1.1s .2s ease-out both,spin 3s linear infinite}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:translateY(-14px) scale(1.16)}100%{transform:translateY(-12px) scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.pl>.c,.pl>.c:hover,.pl>.c.sel{animation:none!important;transform:none!important;transition:none}.pl>.c:after{display:none}}
 </style>
 <link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
