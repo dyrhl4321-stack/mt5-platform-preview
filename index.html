@@ -504,6 +504,7 @@ document.head.appendChild(sc)}catch(_){}})();
 (function(){var w=document.querySelector(".plans");if(!w)return;var cs=[].slice.call(w.querySelectorAll(":scope>.plan"));
 function pick(c){cs.forEach(function(x){x.classList.toggle("sel",x===c)});w.classList.toggle("has-sel",!!c)}
 cs.forEach(function(c){c.tabIndex=c.tabIndex<0?0:c.tabIndex;c.addEventListener("click",function(e){if(e.target.closest("a,button,input,select,label"))return pick(c);pick(c.classList.contains("sel")?null:c)});c.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target===c)pick(c.classList.contains("sel")?null:c)})});
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){cs.forEach(function(c){c.addEventListener("mouseenter",function(){pick(c)})});w.addEventListener("mouseleave",function(){pick(null)})}
 document.addEventListener("click",function(e){if(!e.target.closest(".plans"))pick(null)});})();
 </script>
 <script>/* PC 에서 '내 자동매매'는 따로 뜨는 프로그램 창으로 (대표 12-03 "따로프로그램처럼 떠야") */
