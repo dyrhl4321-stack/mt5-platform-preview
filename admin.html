@@ -17,7 +17,7 @@ main{max-width:1680px;margin:0 auto;padding:16px}
 .sum{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--rule);background:#fff;border-radius:6px;margin-bottom:12px}
 .sum div{padding:10px 14px;border-right:1px solid var(--rule)}.sum div:last-child{border:0}.sum small{display:block;color:var(--dim);font-size:12px}.sum b{font-size:20px;color:var(--hi)}
 .box{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:980px}
+table{width:100%;border-collapse:collapse}#t-cus>.box>table{table-layout:fixed}#t-cus .box{overflow:visible}tr.c td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 th{position:sticky;top:0;background:#f6f7fa;color:var(--dim);font-size:12px;font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule2);white-space:nowrap}
 td{padding:7px 9px;font-size:13.5px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
 td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}tr.open td{background:#f6f7fa}
@@ -44,6 +44,8 @@ td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}
 .find{height:34px;border:1px solid var(--rule2);border-radius:4px;padding:0 10px;font:inherit;width:240px;margin-bottom:10px;background:#fff}
 .msg{font-size:12px;padding:6px 12px;color:var(--dim)}td.wrap{white-space:normal;max-width:320px}
 @media (max-width:760px){.sum{grid-template-columns:repeat(4,1fr)}.sum div:nth-child(4){border-right:0}.up{grid-template-columns:1fr 1fr}.det .cols{grid-template-columns:1fr}main{padding:12px}}
+.chb{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin-bottom:12px}.chb h2{display:flex;align-items:center;gap:8px}.chb h2 small{font-weight:400;color:var(--dim);font-size:12px}
+.chg{display:grid;gap:8px}.chp{border:1px solid #1c2030;border-radius:6px;overflow:hidden;background:#0b0e14;min-width:0}.chp .hd{display:flex;align-items:center;gap:8px;padding:5px 9px;font:12px "Cascadia Mono",Consolas,monospace;color:#c9ccd3;border-bottom:1px solid #1c2030}.chp .hd b{color:#fff}.chp .hd em{font-style:normal;margin-left:auto;color:#fff}.chp .hd .ma{color:#8a93a6}.chp .hd .ma i{font-style:normal}.chp .cv{height:300px}.chp .wt{color:#8a93a6;font-size:12px;padding:14px}
 </style>
 </head>
 <body>
@@ -53,7 +55,7 @@ td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}
   <div class="sum" id="sum"></div>
   <div class="tabs" id="tabs"><button data-t="cus" class="on">고객 · 포지션</button><button data-t="req">자료 신청<i id="rq" hidden></i></button><button data-t="fil">자료실</button><button data-t="dl">받은 기록</button></div>
   <section id="t-cus"><input class="find" id="q" placeholder="고객 이메일 찾기"><div class="box"><table><thead><tr>
-    <th>고객</th><th>자료실</th><th>관리</th><th>PC 연결</th><th>상태</th><th>계좌</th><th class="n">잔고</th><th class="n">평가</th><th class="n">오늘</th><th>하루 한도</th><th class="n">포지션</th><th>켜진 종목</th><th>EA</th><th class="n">AS</th>
+    <th style="width:21%">고객</th><th style="width:14%">연결 · 상태</th><th style="width:13%">계좌</th><th class="n" style="width:11%">잔고 · 평가</th><th class="n" style="width:8%">오늘</th><th style="width:15%">포지션 · 켜진 종목</th><th style="width:18%">관리 · 자료실</th>
   </tr></thead><tbody id="rows"></tbody></table></div>
   <p class="note">고객 PC 가 폰 화면용으로 보내는 값만 보입니다(전략 값·비밀번호 없음). 끄기·켜기·리스크 변경은 고객 본인 폰·PC 에서만 됩니다. 줄을 누르면 포지션·메모가 펼쳐집니다. 문제 있는 고객이 맨 위로 옵니다. 15초마다 새로 읽습니다.<br>관리 칸(플랜·실계좌 허용·한 번 질 때 상한)은 허락 범위입니다. 실제 켜기와 리스크 값은 고객이 정합니다.</p></section>
   <section id="t-req" hidden><div class="box"><table><thead><tr><th>신청</th><th>고객</th><th>원하는 것</th><th>메모</th><th>상태</th><th>처리</th></tr></thead><tbody id="reqs"></tbody></table></div>
@@ -100,24 +102,19 @@ function warn(dv,c){const s=(dv&&dv.status)||{},m=c?M(c.id):{},t=[];if(!dv||!dv.
   if(s.is_demo===false&&!m.real_allowed)t.push('<span class="tag no">실계좌 허용 전</span>');
   const mx=m.max_risk_pct!=null?Number(m.max_risk_pct):null;if(mx!=null&&Object.values(s.symbols||{}).some(v=>v.on&&Number(v.pct)>mx))t.push('<span class="tag w">상한 초과</span>');return t}
 function rank(c){const k=state(c.devices[0],c)[1];return k==="bad"?0:Number(c.req_open)?1:k==="off"?2:k==="wait"?3:k==="ok"?4:5}
-function man(c){const m=M(c.id);return`<select data-plan="${E(c.id)}"><option value="">플랜 —</option>${["제작","백테","올인원"].map(x=>`<option ${m.plan===x?"selected":""}>${x}</option>`).join("")}</select><div style="margin-top:4px"><label class="sw"><input type="checkbox" data-agr="${E(c.id)}" ${m.agreed?"checked":""}>대표 전략</label></div><div style="margin-top:4px"><label class="sw"><input type="checkbox" data-real="${E(c.id)}" ${m.real_allowed?"checked":""}>실계좌</label></div>${m.max_risk_pct!=null?`<div class="dim">한 번 질 때 ≤ ${E(m.max_risk_pct)}%</div>`:""}${m.note?'<div class="dim">메모 있음</div>':""}`}
+function man(c){const m=M(c.id);return`<select data-plan="${E(c.id)}"><option value="">플랜 —</option>${["제작","백테","올인원"].map(x=>`<option ${m.plan===x?"selected":""}>${x}</option>`).join("")}</select> <label class="sw"><input type="checkbox" data-agr="${E(c.id)}" ${m.agreed?"checked":""}>대표 전략</label> <label class="sw"><input type="checkbox" data-real="${E(c.id)}" ${m.real_allowed?"checked":""}>실계좌</label>${m.max_risk_pct!=null?`<div class="dim">한 번 질 때 ≤ ${E(m.max_risk_pct)}%</div>`:""}${m.note?'<div class="dim">메모 있음</div>':""}`}
 function row(c){
   const dv=c.devices[0],s=(dv&&dv.status)||{},[st]=state(dv,c),ea=c.eas[c.eas.length-1];
   const used=s.day_limit?Math.min(100,Math.max(0,(s.day_limit-(s.day_left??s.day_limit))/s.day_limit*100)):null;
   const on=Object.entries(s.symbols||{}).filter(([,v])=>v.on).map(([k])=>k);
   return`<tr class="c${openId===c.id?" open":""}" data-id="${c.id}">
-  <td class="who"><b>${E(c.email)}</b>${M(c.id).agreed?'<span class="tag ag">✓ 대표 전략</span>':""}<small>${c.source==="kmong"?'<span class="tag k">크몽</span>':'<span class="tag n">직접</span>'}가입 ${E(new Date(c.joined).toLocaleDateString("ko-KR"))}</small></td>
-  <td>${acc(c.id,c.activated)}${Number(c.req_open)?'<span class="tag w">신청</span>':""}${c.got?`<div class="dim">받음 ${E(ago(c.got))}</div>`:""}</td>
-  <td>${man(c)}</td>
-  <td>${dv?(fresh(dv.seen_at)?'<span class="tag ok">연결</span>':'<span class="tag no">끊김</span>')+`<div class="dim">${E(ago(dv.seen_at)||"신호 없음")}</div>`:'<span class="dim">—</span>'}</td>
-  <td>${st}</td>
-  <td>${dv&&dv.status?`<span class="tag ${s.is_demo?"n":"w"}">${s.is_demo?"데모":"실계좌"}</span><span class="dim">…${E(s.account_tail)}</span>${s.upd?`<br><span class="dim" title="${E(s.upd.why||"")}">판 ${E(String(s.upd.current||"—").slice(-8))}${s.upd.latest>s.upd.current?" → "+E(String(s.upd.latest).slice(-8)):""}${s.upd.failed_version?" · 실패 "+E(String(s.upd.failed_version).slice(-8)):""} · ${E(s.upd.state||"")}</span>`:""}`:"—"}</td>
-  <td class="n">${money(s.balance,s.currency)}</td><td class="n">${money(s.equity,s.currency)}</td><td class="n">${sg(s.day_pnl)}</td>
-  <td>${s.day_limit==null&&dv&&dv.status?'<span class="dim">끔</span>':used==null?"—":`${used.toFixed(0)}% 씀<div class="g"><i class="${used>=80?"hot":""}" style="width:${used}%"></i></div>`}</td>
-  <td class="n">${(s.open||[]).length||"—"}</td>
-  <td>${on.length?E(on.join(" · ")):'<span class="dim">없음</span>'}</td>
-  <td>${ea?`<b>${E(ea.name)}</b> <span class="dim">v${E(ea.version)} · ${E(ea.status)}</span>`:'<span class="dim">—</span>'}</td>
-  <td class="n">${Number(c.as_open)?`<span class="tag w">${Number(c.as_open)}</span>`:"—"}</td></tr>`+(openId===c.id?det(c):"");
+  <td class="who"><b>${E(c.email)}</b>${M(c.id).agreed?'<span class="tag ag">✓ 대표 전략</span>':""}<small>${c.source==="kmong"?'<span class="tag k">크몽</span>':'<span class="tag n">직접</span>'}가입 ${E(new Date(c.joined).toLocaleDateString("ko-KR"))}${ea?` · EA ${E(ea.name)} v${E(ea.version)}`:""}${Number(c.as_open)?` <span class="tag w">AS ${Number(c.as_open)}</span>`:""}</small></td>
+  <td>${dv?(fresh(dv.seen_at)?'<span class="tag ok">연결</span>':'<span class="tag no">끊김</span>')+`<span class="dim">${E(ago(dv.seen_at)||"신호 없음")}</span>`:'<span class="dim">PC 없음</span>'}<div>${st}</div></td>
+  <td>${dv&&dv.status?`<span class="tag ${s.is_demo?"n":"w"}">${s.is_demo?"데모":"실계좌"}</span><span class="dim">…${E(s.account_tail)}</span>${s.upd?`<div class="dim" title="${E(s.upd.why||"")}">판 ${E(String(s.upd.current||"—").slice(-4))}${s.upd.latest>s.upd.current?" → "+E(String(s.upd.latest).slice(-4)):""}${s.upd.failed_version?" · 실패 "+E(String(s.upd.failed_version).slice(-4)):""} · ${E(s.upd.state||"")}</div>`:""}`:"—"}</td>
+  <td class="n">${money(s.balance,s.currency)}<div class="dim">${money(s.equity,s.currency)}</div></td>
+  <td class="n">${sg(s.day_pnl)}${used!=null?`<div class="dim">한도 ${used.toFixed(0)}%</div>`:""}</td>
+  <td><b>${(s.open||[]).length?(s.open||[]).length+"개":'<span class="dim">없음</span>'}</b>${(s.open||[]).length?" "+E((s.open||[]).map(o=>o.symbol+(o.dir==="buy"||o.dir==="B"?"↑":"↓")).join(" ")):""}<div class="dim">${on.length?E(on.join(" · ")):"켜진 종목 없음"}</div></td>
+  <td>${man(c)}<div style="margin-top:4px">${acc(c.id,c.activated)}${Number(c.req_open)?'<span class="tag w">신청</span>':""}${c.got?` <span class="dim">받음 ${E(ago(c.got))}</span>`:""}</div></td></tr>`+(openId===c.id?det(c):"");
 }
 // 문제마다 무슨 일인지 + 대표가 할 일
 function issues(dv,c){const s=(dv&&dv.status)||{},m=M(c.id),o=[];if(!dv)return[["PC 연결 없음","고객이 아직 폰·PC 연결을 안 했습니다. 설치 화면 5번 QR 로 연결하게 안내하세요."]];
@@ -142,7 +139,7 @@ function det(c){
   const sy=Object.entries(s.symbols||{}).map(([k,v])=>`<tr><td><b>${E(k)}</b></td><td>${v.on?'<span class="tag ok">켜짐</span>':'<span class="tag n">꺼짐</span>'}</td><td class="n">${v.pct!=null?v.pct+"%":"—"}</td><td>${E(({open:"들고 있음",ready:"대기",off:"꺼둠",min_lot:"랏 부족",wait:"대기"})[v.state]||v.state||"—")}</td></tr>`).join("")||`<tr><td colspan="4" class="dim">종목 정보 없음</td></tr>`;
   const eas=c.eas.map(e=>`${E(e.name)} v${E(e.version)} · ${E(e.symbol)} ${E(e.timeframe||"")} · ${E(e.status)} · 규칙 수정 AS ${e.rule_changes_used}/2`).join("<br>")||"등록된 EA 없음";
   const own=OWN(c.id);
-  return`<tr class="det"><td colspan="14"><div class="in">${act(c)}<div class="cols">
+  return`<tr class="det"><td colspan="7"><div class="in">${act(c)}<div id="chs"></div><div class="cols">
    <div><h2>포지션</h2><table><thead><tr><th>종목</th><th>방향</th><th class="n">수량</th><th class="n">진입가</th><th class="n">S/L</th><th class="n">T/P</th><th class="n">손절 시</th><th class="n">지금 손익</th><th>진입</th></tr></thead><tbody>${pos}</tbody></table></div>
    <div><h2>종목 · 리스크</h2><table><thead><tr><th>종목</th><th>켜짐</th>${own?"":'<th class="n">한 번 질 때</th>'}<th>상태</th></tr></thead><tbody>${own?sy.replace(/<td class="n">[^<]*<\/td>/g,""):sy}</tbody></table>${own?'<p class="dim" style="font-size:12px;margin-top:6px">대표 설정 그대로</p>':""}
    </div><div><h2>상태</h2><p class="note">${s.day_limit==null?"하루 한도 없음":`하루 한도 ${s.day_pct!=null?s.day_pct+"%":"—"} · 남은 한도 ${money(s.day_left,s.currency)}`} · 마지막 상태 ${E(ago(dv&&dv.status_at)||"—")}</p>
@@ -199,7 +196,8 @@ function paint(){
   const n=k=>st.filter(x=>x===k).length;
   $("sum").innerHTML=[["고객",data.length],["연결됨",st.filter(x=>x==="ok"||x==="bad").length],["확인 필요",n("bad")],["끊김",n("off")],["열린 포지션",data.reduce((a,c)=>a+(((c.devices[0]||{}).status||{}).open||[]).length,0)],["실계좌",data.filter(c=>((c.devices[0]||{}).status||{}).is_demo===false).length],["열린 AS",data.reduce((a,c)=>a+Number(c.as_open||0),0)],["자료 신청",fx.requests.filter(r=>r.status==="접수").length]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join("");
   const shown=data.filter(c=>!q||String(c.email).toLowerCase().includes(q)).sort((a,b)=>rank(a)-rank(b));
-  $("rows").innerHTML=shown.length?shown.map(row).join(""):`<tr><td colspan="14" class="empty">${data.length?"찾는 고객이 없습니다.":"아직 가입한 고객이 없습니다."}</td></tr>`;
+  $("rows").innerHTML=shown.length?shown.map(row).join(""):`<tr><td colspan="7" class="empty">${data.length?"찾는 고객이 없습니다.":"아직 가입한 고객이 없습니다."}</td></tr>`;
+  mountCharts();
   const rq=fx.requests.filter(r=>r.status==="접수").length;$("rq").hidden=!rq;$("rq").textContent=rq;
   $("reqs").innerHTML=fx.requests.map(r=>`<tr><td>${day(r.at)}</td><td class="who"><b>${E(r.email)}</b><small>${r.source==="kmong"?'<span class="tag k">크몽</span>':'<span class="tag n">직접</span>'}</small></td>
    <td>${r.want_owner?'<span class="tag n">대표 전략 파일 원함</span>':'<span class="dim">본인 규칙</span>'}</td><td class="wrap">${E(r.body||"")||'<span class="dim">—</span>'}</td>
@@ -210,6 +208,36 @@ function paint(){
   const sel=$("ut"),cur=sel.value;sel.innerHTML='<option value="common">납품 완료 고객 모두</option><option value="owner">대표 전략 고객</option>'+data.map(c=>`<option value="u/${E(c.id)}">${E(c.email)} 만</option>`).join("");sel.value=[...sel.options].some(o=>o.value===cur)?cur:"common";
   $("at").textContent=new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" 기준";
 }
+/* 고객 차트 (대표 12-04 "mt5 폰 화면처럼 · 60 120 이평 · 들어간 포지션 · sl tp · 실시간으로 다 보이게")
+   봉 = 고객 PC MT5 1시간 봉(device_bars, 1분마다) · 마지막 봉은 15초마다 오는 현재가로 갱신 · 선 = 열린 포지션 진입·S/L·T/P */
+let LW=null,CH={dev:null,el:null,c:{},at:0,bars:{}};
+const SMA=(d,n)=>{const o=[];let t=0;d.forEach((b,i)=>{t+=b.close;if(i>=n)t-=d[i-n].close;if(i>=n-1)o.push({time:b.time,value:t/n})});return o};
+function mockBars(k,p){const h=Math.floor(Date.now()/36e5)*3600,v=p*.0015;let x=p,r=[];for(let i=199;i>=0;i--){const o=x,c=o+(Math.sin(i/13)*.6+(Math.random()-.5)*1.6)*v;r.push([h-i*3600,o,Math.max(o,c)+Math.random()*v*.5,Math.min(o,c)-Math.random()*v*.5,c]);x=c}return r}
+async function mountCharts(){const slot=$("chs");if(!slot)return;const c=data.find(x=>x.id===openId),dv=c&&c.devices[0],s=(dv&&dv.status)||{};
+ if(!dv){slot.innerHTML="";return}
+ if(CH.dev!==dv.id){Object.values(CH.c).forEach(x=>x.ch&&x.ch.remove());CH={dev:dv.id,el:document.createElement("div"),c:{},at:0,bars:{}};CH.el.className="chb";CH.el.innerHTML='<h2>차트 <small>1시간 봉 · 이평 60(노랑) 120(보라) · 선 = 진입 · S/L(빨강) · T/P(초록) · 15초마다 새로</small></h2><div class="chg"></div>'}
+ slot.replaceWith(CH.el);CH.el.id="chs";
+ if(!LW){if(!window._lw){window._lw=1;const t=document.createElement("script");t.src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js";t.onload=()=>{LW=window.LightweightCharts;mountCharts()};document.head.appendChild(t)}}
+ if(Date.now()-CH.at>55000){CH.at=Date.now();const id=dv.id;
+  if(MOCK)Object.entries(s.symbols||{}).forEach(([k,v])=>CH.bars[k]={bars:mockBars(k,v.last||1),at:"m"});
+  else{const b=await sb.from("device_bars").select("symbol,bars,at").eq("device_id",id).eq("tf","H1");if(CH.dev!==id)return;if(!b.error){CH.bars={};b.data.forEach(r=>CH.bars[r.symbol]=r)}}}
+ const op=s.open||[],syms=Object.keys(s.symbols||{}),ord=[...syms].sort((a,b)=>op.filter(o=>o.symbol===b).length-op.filter(o=>o.symbol===a).length);
+ const g=CH.el.querySelector(".chg");if(g.dataset.k!==ord.join()+!!LW){g.dataset.k=ord.join()+!!LW;Object.values(CH.c).forEach(x=>x.ch&&x.ch.remove());CH.c={};g.innerHTML="";
+  g.style.gridTemplateColumns=`repeat(${Math.min(ord.length,3)||1},minmax(0,1fr))`;
+  ord.forEach(k=>{const p=document.createElement("div");p.className="chp";p.innerHTML=`<div class="hd"><b>${E(k)},H1</b><span class="ma"><i style="color:#f5c518">MA60</i> <i style="color:#b48cff">MA120</i></span><span class="ps"></span><em></em></div><div class="cv"></div><div class="wt">봉을 받는 중입니다. 고객 PC 의 TST 패널이 켜져 있어야 보입니다.</div>`;g.append(p);
+   const x=CH.c[k]={p,bk:"",lk:"",lines:[]};if(!LW)return;
+   x.ch=LW.createChart(p.querySelector(".cv"),{autoSize:true,layout:{background:{color:"#0b0e14"},textColor:"#c9ccd3",fontFamily:'"Cascadia Mono",Consolas,monospace',fontSize:11},grid:{vertLines:{color:"#161a23"},horzLines:{color:"#161a23"}},rightPriceScale:{borderColor:"#2a2e39"},timeScale:{borderColor:"#2a2e39",timeVisible:true,secondsVisible:false,rightOffset:4},crosshair:{mode:0}});
+   x.se=x.ch.addCandlestickSeries({upColor:"#f23645",downColor:"#2962ff",borderUpColor:"#f23645",borderDownColor:"#2962ff",wickUpColor:"#f23645",wickDownColor:"#2962ff"});
+   const ml=c=>x.ch.addLineSeries({color:c,lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});x.m60=ml("#f5c518");x.m120=ml("#b48cff")})}
+ ord.forEach(k=>{const x=CH.c[k],v=(s.symbols||{})[k]||{},o=op.filter(o=>o.symbol===k);if(!x)return;
+  const pl=o.reduce((a,b)=>a+(b.profit||0),0);x.p.querySelector(".ps").innerHTML=o.length?o.map(o=>`<span style="color:${o.dir==="buy"||o.dir==="B"?"#ff4d5e":"#4d7cff"}">${o.dir==="buy"||o.dir==="B"?"매수":"매도"} ${E(o.lot)}</span>`).join(" ")+` <span style="color:${pl>=0?"#ff4d5e":"#4d7cff"}">${sg(pl)}</span>`:`<span style="color:#8a93a6">${v.on?"대기":"꺼둠"}</span>`;
+  x.p.querySelector("em").textContent=v.last??"";
+  const B=CH.bars[k],rows=B&&Array.isArray(B.bars)?B.bars:[];x.p.querySelector(".wt").hidden=!!rows.length&&!!LW;x.p.querySelector(".cv").hidden=!rows.length||!LW;if(!x.se||!rows.length)return;
+  if(x.bk!==B.at){x.bk=B.at;const l=rows[rows.length-1][4],pr=l<10?5:l<1000?3:2;x.se.applyOptions({priceFormat:{type:"price",precision:pr,minMove:1/10**pr}});x.d=rows.map(r=>({time:r[0]+32400,open:r[1],high:r[2],low:r[3],close:r[4]}));x.se.setData(x.d);x.m60.setData(SMA(x.d,60));x.m120.setData(SMA(x.d,120))}
+  const L=x.d[x.d.length-1];if(v.last!=null&&L){L.close=v.last;L.high=Math.max(L.high,v.last);L.low=Math.min(L.low,v.last);x.se.update(L)}
+  const lk=JSON.stringify(o.map(o=>[o.dir,o.lot,o.entry,o.sl,o.tp]));if(x.lk!==lk){x.lk=lk;x.lines.forEach(l=>x.se.removePriceLine(l));x.lines=[];
+   o.forEach(o=>{const buy=o.dir==="buy"||o.dir==="B",add=(price,color,title,st)=>price!=null&&x.lines.push(x.se.createPriceLine({price:+price,color,lineWidth:1,lineStyle:st,axisLabelVisible:true,title}));
+    add(o.entry,buy?"#ff4d5e":"#4d7cff",(buy?"매수 ":"매도 ")+o.lot,2);add(o.sl,"#ff2d55","S/L",0);add(o.tp,"#22c55e","T/P",0)})}})}
 async function pull(){
   if(!me)return;
   if(MOCK){if(!data.length){data=mock();fx=mockFx();mg=mockMg()}return paint()}
