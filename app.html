@@ -276,6 +276,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 .quote{padding:16px 18px;border-right:1px solid var(--rule)}
 .paybtns{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .paybtns .btn{height:auto;min-height:48px;justify-content:flex-start;gap:8px;padding:8px 14px;text-align:left}
+.payph{display:grid;gap:4px;font-size:12.5px;color:var(--dim)}.payph input{height:40px;border:1px solid var(--rule);border-radius:6px;padding:0 10px;font:inherit;color:inherit}
 .paybtns .btn span{margin-left:auto;font-size:12px;font-weight:500;opacity:.8}
 @media(max-width:760px){.pay{grid-template-columns:1fr}.quote{border-right:0;border-bottom:1px solid var(--rule)}}
 /* 증권사 고르기 */
@@ -646,11 +647,13 @@ p.emp{padding:22px 18px;color:var(--dim)}td.emp{color:var(--dim)}[data-ai][hidde
           <table class="ai-tb"><tbody>
             <tr><th>제작</th><td>상담에서 정한 고객님 규칙</td></tr>
             <tr><th>포함</th><td>원격 설치 · 세팅 / 데모 확인 1주일 / 오류 AS 무제한 · 규칙 변경 2회</td></tr>
-            <tr><th>금액</th><td><b>상담 후</b></td></tr>
+            <tr><th>금액</th><td id="pay-amt"><b>상담 후</b></td></tr>
           </tbody></table>
         </div>
         <div class="paybtns">
+          <label class="payph" id="pay-phw" hidden>휴대폰 번호 (결제창 본인 확인용 · 저장하지 않습니다)<input id="pay-ph" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="01012345678"></label>
           <button class="btn pt" type="button" id="pay-direct" disabled><i class="ti ti-credit-card"></i>바로 결제<span>카드 · 간편결제</span></button>
+          <p class="hint" id="pay-msg" hidden></p>
           <button class="btn g" type="button" disabled><i class="ti ti-shield-check"></i>크몽 안전결제로<span>납품 확인 뒤 정산 · 크몽 후기</span></button>
           <p class="hint">어느 쪽으로 결제하셔도 받는 것과 AS는 같습니다.</p>
         </div>
@@ -978,6 +981,25 @@ function ruleLeft(){
   $("rule-left").textContent=n?`(무료 2회 중 ${n}회 남음)`:"(무료 2회 다 쓰심 · 이번부터 견적)";
 }
 $("as-ea").addEventListener("change",ruleLeft);
+// 바로 결제(페이앱): 관리자가 넣은 견적이 있으면 금액이 보이고 버튼이 켜진다. 결제창은 서버 함수 'pay' 가 만들어 준다.
+let quote=null;
+async function loadPay(){
+  if(!sb||!me)return;
+  const {data,error}=await sb.from("orders").select("id,title,amount,status,paid_at").in("status",["quote","paid"]).order("created_at",{ascending:false}).limit(5);
+  if(error||!data)return; // 결제 표가 아직 없으면 지금 화면 그대로
+  quote=data.find(o=>o.status==="quote")||null;const paid=data.find(o=>o.status==="paid"),kmong=FROM_KMONG||prof.source==="kmong",m=$("pay-msg");
+  const o=quote||paid;if(o)$("pay-amt").innerHTML=`<b>${Number(o.amount).toLocaleString("ko-KR")}원</b> · ${esc(o.title)}${o.status==="paid"?" · 결제 완료":""}`;
+  $("pay-direct").disabled=!quote;$("pay-phw").hidden=!quote||kmong;
+  if(/[?&]paid=1/.test(location.search)){m.hidden=false;m.textContent=quote?"결제 확인을 기다리는 중입니다. 결제를 마치셨다면 잠시 뒤 새로고침해 주세요.":"결제가 확인됐습니다. 감사합니다."}
+}
+$("pay-direct").onclick=async()=>{
+  const m=$("pay-msg"),b=$("pay-direct"),say=t=>{m.hidden=false;m.textContent=t};if(!quote||!sb)return;
+  const phone=$("pay-ph").value.replace(/\D/g,"");if(!/^01[016789]\d{7,8}$/.test(phone)){say("휴대폰 번호를 숫자로 적어 주세요.");$("pay-ph").focus();return}
+  b.disabled=true;say("결제창을 여는 중입니다…");
+  const {data,error}=await sb.functions.invoke("pay",{body:{order:quote.id,phone}});
+  if(error||!data||!data.url){b.disabled=false;say("결제창을 열지 못했습니다. 잠시 뒤 다시 눌러 주시거나 카카오톡으로 알려 주세요.");return}
+  location.href=data.url;
+};
 async function loadMine(){
   if(!sb||!me)return;
   const [p,e,a]=await Promise.all([
@@ -986,7 +1008,7 @@ async function loadMine(){
     sb.from("as_requests").select("created_at,kind,status,ea_id").order("created_at",{ascending:false}).limit(30)]);
   prof=p.data||{source:"direct"};myEAs=e.data||[];const as=a.data||[];
   if(FROM_KMONG&&prof.source!=="kmong"){await sb.rpc("mark_kmong");prof.source="kmong"}  // 카카오·구글 가입은 가입 때 표시를 못 남겨서 로그인 뒤 한 번 표시
-  $("pay-direct").hidden=FROM_KMONG||prof.source==="kmong";
+  $("pay-direct").hidden=FROM_KMONG||prof.source==="kmong";loadPay();
   $("login-src").textContent=prof.source==="kmong"?"크몽으로 오신 고객님 · 결제는 크몽 안전결제로 진행됩니다":"직접 오신 고객님";
   document.querySelectorAll("[data-mock]").forEach(x=>x.textContent="");
   const sym=id=>{const x=myEAs.find(y=>y.id===id);return x?x.symbol+" "+(x.timeframe||""):"—"};
