@@ -113,7 +113,7 @@ function row(c){
   <td>${dv&&dv.status?`<span class="tag ${s.is_demo?"n":"w"}">${s.is_demo?"데모":"실계좌"}</span><span class="dim">…${E(s.account_tail)}</span>${s.upd?`<div class="dim" title="${E(s.upd.why||"")}">판 ${E(String(s.upd.current||"—").slice(-4))}${s.upd.latest>s.upd.current?" → "+E(String(s.upd.latest).slice(-4)):""}${s.upd.failed_version?" · 실패 "+E(String(s.upd.failed_version).slice(-4)):""} · ${E(s.upd.state||"")}</div>`:""}`:"—"}</td>
   <td class="n">${money(s.balance,s.currency)}<div class="dim">${money(s.equity,s.currency)}</div></td>
   <td class="n">${sg(s.day_pnl)}${used!=null?`<div class="dim">한도 ${used.toFixed(0)}%</div>`:""}</td>
-  <td><b>${(s.open||[]).length?(s.open||[]).length+"개":'<span class="dim">없음</span>'}</b>${(s.open||[]).length?" "+E((s.open||[]).map(o=>o.symbol+(o.dir==="buy"||o.dir==="B"?"↑":"↓")).join(" ")):""}<div class="dim">${on.length?E(on.join(" · ")):"켜진 종목 없음"}</div></td>
+  <td><b>${(s.open||[]).length?(s.open||[]).length+"개":'<span class="dim">없음</span>'}</b>${(s.open||[]).length?" "+E((s.open||[]).map(o=>o.symbol+(o.dir==="buy"||o.dir==="B"?"↑":"↓")).join(" ")):""}${(s.orders||[]).length?` <span class="tag w">대기 ${(s.orders||[]).length}</span>`:""}<div class="dim">${on.length?E(on.join(" · ")):"켜진 종목 없음"}</div></td>
   <td>${man(c)}<div style="margin-top:4px">${acc(c.id,c.activated)}${Number(c.req_open)?'<span class="tag w">신청</span>':""}${c.got?` <span class="dim">받음 ${E(ago(c.got))}</span>`:""}</div></td></tr>`+(openId===c.id?det(c):"");
 }
 // 문제마다 무슨 일인지 + 대표가 할 일
@@ -140,7 +140,7 @@ function det(c){
   const eas=c.eas.map(e=>`${E(e.name)} v${E(e.version)} · ${E(e.symbol)} ${E(e.timeframe||"")} · ${E(e.status)} · 규칙 수정 AS ${e.rule_changes_used}/2`).join("<br>")||"등록된 EA 없음";
   const own=OWN(c.id);
   return`<tr class="det"><td colspan="7"><div class="in">${act(c)}<div id="chs"></div><div class="cols">
-   <div><h2>포지션</h2><table><thead><tr><th>종목</th><th>방향</th><th class="n">수량</th><th class="n">진입가</th><th class="n">S/L</th><th class="n">T/P</th><th class="n">손절 시</th><th class="n">지금 손익</th><th>진입</th></tr></thead><tbody>${pos}</tbody></table></div>
+   <div><h2>포지션</h2><table><thead><tr><th>종목</th><th>방향</th><th class="n">수량</th><th class="n">진입가</th><th class="n">S/L</th><th class="n">T/P</th><th class="n">손절 시</th><th class="n">지금 손익</th><th>진입</th></tr></thead><tbody>${pos}</tbody></table>${(s.orders||[]).length?`<h2 style="margin-top:12px">걸어 둔 대기 주문 ${(s.orders||[]).length}개</h2><table><thead><tr><th>종목</th><th>방향</th><th>칸</th><th class="n">수량</th><th class="n">가격</th><th class="n">S/L</th><th class="n">T/P</th></tr></thead><tbody>${(s.orders||[]).map(q=>`<tr><td><b>${E(q.symbol)}</b></td><td>${q.dir==="buy"?'<span class="tag no">매수</span>':'<span class="tag" style="background:var(--dns);color:#1d4fd8">매도</span>'} <span class="dim">${q.kind==="stop"?"스톱":"지정가"}</span></td><td class="dim">${E(q.slot||"—")}</td><td class="n">${q.lot??"—"}</td><td class="n">${q.price??"—"}</td><td class="n" style="color:#c4142b">${q.sl??"—"}</td><td class="n" style="color:#0a7d4a">${q.tp??"—"}</td></tr>`).join("")}</tbody></table>`:""}</div>
    <div><h2>종목 · 리스크</h2><table><thead><tr><th>종목</th><th>켜짐</th>${own?"":'<th class="n">한 번 질 때</th>'}<th>상태</th></tr></thead><tbody>${own?sy.replace(/<td class="n">[^<]*<\/td>/g,""):sy}</tbody></table>${own?'<p class="dim" style="font-size:12px;margin-top:6px">대표 설정 그대로</p>':""}
    </div><div><h2>상태</h2><p class="note">${s.day_limit==null?"하루 한도 없음":`하루 한도 ${s.day_pct!=null?s.day_pct+"%":"—"} · 남은 한도 ${money(s.day_left,s.currency)}`} · 마지막 상태 ${E(ago(dv&&dv.status_at)||"—")}</p>
    ${c.eas.length?`<h2 style="margin-top:12px">EA</h2><p class="dim" style="font-size:13px">${eas}</p>`:""}
@@ -212,16 +212,16 @@ function paint(){
    봉 = 고객 PC MT5 1시간 봉(device_bars, 1분마다) · 마지막 봉은 15초마다 오는 현재가로 갱신 · 선 = 열린 포지션 진입·S/L·T/P */
 let LW=null,CH={dev:null,el:null,c:{},at:0,bars:{}};
 const SMA=(d,n)=>{const o=[];let t=0;d.forEach((b,i)=>{t+=b.close;if(i>=n)t-=d[i-n].close;if(i>=n-1)o.push({time:b.time,value:t/n})});return o};
-function mockBars(k,p){const h=Math.floor(Date.now()/36e5)*3600,v=p*.0015;let x=p,r=[];for(let i=199;i>=0;i--){const o=x,c=o+(Math.sin(i/13)*.6+(Math.random()-.5)*1.6)*v;r.push([h-i*3600,o,Math.max(o,c)+Math.random()*v*.5,Math.min(o,c)-Math.random()*v*.5,c]);x=c}return r}
+function mockBars(k,p){const h=Math.floor(Date.now()/36e5)*3600,v=p*.0015;let x=p,r=[];for(let i=199;i>=0;i--){const o=x,c=o+(Math.sin(i/13)*.6+(Math.random()-.5)*1.6)*v;r.push([h-i*3600,o,Math.max(o,c)+Math.random()*v*.5,Math.min(o,c)-Math.random()*v*.5,c]);x=c}const d=p-x;return r.map(b=>[b[0],b[1]+d,b[2]+d,b[3]+d,b[4]+d])}
 async function mountCharts(){const slot=$("chs");if(!slot)return;const c=data.find(x=>x.id===openId),dv=c&&c.devices[0],s=(dv&&dv.status)||{};
  if(!dv){slot.innerHTML="";return}
- if(CH.dev!==dv.id){Object.values(CH.c).forEach(x=>x.ch&&x.ch.remove());CH={dev:dv.id,el:document.createElement("div"),c:{},at:0,bars:{}};CH.el.className="chb";CH.el.innerHTML='<h2>차트 <small>1시간 봉 · 이평 60(노랑) 120(보라) · 선 = 진입 · S/L(빨강) · T/P(초록) · 15초마다 새로</small></h2><div class="chg"></div>'}
+ if(CH.dev!==dv.id){Object.values(CH.c).forEach(x=>x.ch&&x.ch.remove());CH={dev:dv.id,el:document.createElement("div"),c:{},at:0,bars:{}};CH.el.className="chb";CH.el.innerHTML='<h2>차트 <small>1시간 봉 · 이평 60(노랑) 120(보라) · 실선 = 들고 있는 포지션 진입·S/L·T/P · 옅은 선 = 걸어 둔 대기 주문(구간)과 그 S/L·T/P · 15초마다 새로</small></h2><div class="chg"></div>'}
  slot.replaceWith(CH.el);CH.el.id="chs";
  if(!LW){if(!window._lw){window._lw=1;const t=document.createElement("script");t.src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js";t.onload=()=>{LW=window.LightweightCharts;mountCharts()};document.head.appendChild(t)}}
  if(Date.now()-CH.at>55000){CH.at=Date.now();const id=dv.id;
   if(MOCK)Object.entries(s.symbols||{}).forEach(([k,v])=>CH.bars[k]={bars:mockBars(k,v.last||1),at:"m"});
   else{const b=await sb.from("device_bars").select("symbol,bars,at").eq("device_id",id).eq("tf","H1");if(CH.dev!==id)return;if(!b.error){CH.bars={};b.data.forEach(r=>CH.bars[r.symbol]=r)}}}
- const op=s.open||[],syms=Object.keys(s.symbols||{}),ord=[...syms].sort((a,b)=>op.filter(o=>o.symbol===b).length-op.filter(o=>o.symbol===a).length);
+ const op=s.open||[],syms=Object.keys(s.symbols||{}),w=k=>op.filter(o=>o.symbol===k).length*100+(s.orders||[]).filter(q=>q.symbol===k).length,ord=[...syms].sort((a,b)=>w(b)-w(a));
  const g=CH.el.querySelector(".chg");if(g.dataset.k!==ord.join()+!!LW){g.dataset.k=ord.join()+!!LW;Object.values(CH.c).forEach(x=>x.ch&&x.ch.remove());CH.c={};g.innerHTML="";
   g.style.gridTemplateColumns=`repeat(${Math.min(ord.length,3)||1},minmax(0,1fr))`;
   ord.forEach(k=>{const p=document.createElement("div");p.className="chp";p.innerHTML=`<div class="hd"><b>${E(k)},H1</b><span class="ma"><i style="color:#f5c518">MA60</i> <i style="color:#b48cff">MA120</i></span><span class="ps"></span><em></em></div><div class="cv"></div><div class="wt">봉을 받는 중입니다. 고객 PC 의 TST 패널이 켜져 있어야 보입니다.</div>`;g.append(p);
@@ -230,14 +230,16 @@ async function mountCharts(){const slot=$("chs");if(!slot)return;const c=data.fi
    x.se=x.ch.addCandlestickSeries({upColor:"#f23645",downColor:"#2962ff",borderUpColor:"#f23645",borderDownColor:"#2962ff",wickUpColor:"#f23645",wickDownColor:"#2962ff"});
    const ml=c=>x.ch.addLineSeries({color:c,lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});x.m60=ml("#f5c518");x.m120=ml("#b48cff")})}
  ord.forEach(k=>{const x=CH.c[k],v=(s.symbols||{})[k]||{},o=op.filter(o=>o.symbol===k);if(!x)return;
-  const pl=o.reduce((a,b)=>a+(b.profit||0),0);x.p.querySelector(".ps").innerHTML=o.length?o.map(o=>`<span style="color:${o.dir==="buy"||o.dir==="B"?"#ff4d5e":"#4d7cff"}">${o.dir==="buy"||o.dir==="B"?"매수":"매도"} ${E(o.lot)}</span>`).join(" ")+` <span style="color:${pl>=0?"#ff4d5e":"#4d7cff"}">${sg(pl)}</span>`:`<span style="color:#8a93a6">${v.on?"대기":"꺼둠"}</span>`;
+  const po=(s.orders||[]).filter(q=>q.symbol===k),pl=o.reduce((a,b)=>a+(b.profit||0),0);x.p.querySelector(".ps").innerHTML=(po.length?`<span style="color:#ffb020">대기 ${po.length}</span> `:"")+(o.length?o.map(o=>`<span style="color:${o.dir==="buy"||o.dir==="B"?"#ff4d5e":"#4d7cff"}">${o.dir==="buy"||o.dir==="B"?"매수":"매도"} ${E(o.lot)}</span>`).join(" ")+` <span style="color:${pl>=0?"#ff4d5e":"#4d7cff"}">${sg(pl)}</span>`:`<span style="color:#8a93a6">${v.on?(po.length?"":"신호 대기"):"꺼둠"}</span>`);
   x.p.querySelector("em").textContent=v.last??"";
   const B=CH.bars[k],rows=B&&Array.isArray(B.bars)?B.bars:[];x.p.querySelector(".wt").hidden=!!rows.length&&!!LW;x.p.querySelector(".cv").hidden=!rows.length||!LW;if(!x.se||!rows.length)return;
   if(x.bk!==B.at){x.bk=B.at;const l=rows[rows.length-1][4],pr=l<10?5:l<1000?3:2;x.se.applyOptions({priceFormat:{type:"price",precision:pr,minMove:1/10**pr}});x.d=rows.map(r=>({time:r[0]+32400,open:r[1],high:r[2],low:r[3],close:r[4]}));x.se.setData(x.d);x.m60.setData(SMA(x.d,60));x.m120.setData(SMA(x.d,120))}
   const L=x.d[x.d.length-1];if(v.last!=null&&L){L.close=v.last;L.high=Math.max(L.high,v.last);L.low=Math.min(L.low,v.last);x.se.update(L)}
-  const lk=JSON.stringify(o.map(o=>[o.dir,o.lot,o.entry,o.sl,o.tp]));if(x.lk!==lk){x.lk=lk;x.lines.forEach(l=>x.se.removePriceLine(l));x.lines=[];
+  const lk=JSON.stringify([o.map(o=>[o.dir,o.lot,o.entry,o.sl,o.tp]),po.map(q=>[q.dir,q.lot,q.price,q.sl,q.tp])]);if(x.lk!==lk){x.lk=lk;x.lines.forEach(l=>x.se.removePriceLine(l));x.lines=[];
    o.forEach(o=>{const buy=o.dir==="buy"||o.dir==="B",add=(price,color,title,st)=>price!=null&&x.lines.push(x.se.createPriceLine({price:+price,color,lineWidth:1,lineStyle:st,axisLabelVisible:true,title}));
-    add(o.entry,buy?"#ff4d5e":"#4d7cff",(buy?"매수 ":"매도 ")+o.lot,2);add(o.sl,"#ff2d55","S/L",0);add(o.tp,"#22c55e","T/P",0)})}})}
+    add(o.entry,buy?"#ff4d5e":"#4d7cff",(buy?"매수 ":"매도 ")+o.lot,2);add(o.sl,"#ff2d55","S/L",0);add(o.tp,"#22c55e","T/P",0)});
+   po.forEach(q=>{const buy=q.dir==="buy",add=(price,color,title,st)=>price!=null&&x.lines.push(x.se.createPriceLine({price:+price,color,lineWidth:1,lineStyle:st,axisLabelVisible:true,title}));const n=q.slot?" "+q.slot:"";
+    add(q.price,buy?"rgba(255,77,94,.75)":"rgba(77,124,255,.75)",`대기 ${buy?"매수":"매도"} ${q.lot??""}${n}`,1);add(q.sl,"rgba(255,45,85,.45)","S/L"+n,3);add(q.tp,"rgba(34,197,94,.45)","T/P"+n,3)})}})}
 async function pull(){
   if(!me)return;
   if(MOCK){if(!data.length){data=mock();fx=mockFx();mg=mockMg()}return paint()}
@@ -291,7 +293,7 @@ function mockFx(){const t=m=>new Date(Date.now()-m*60e3).toISOString();return{
 function mock(){const now=Date.now(),t=m=>new Date(now-m*60e3).toISOString();return[
  {id:"a",email:"jae***@kakao.com",source:"direct",joined:t(3000),activated:t(2800),owner_version:false,got:t(2700),req_open:0,as_open:0,eas:[{name:"TST_A001",version:"1.00",status:"데모",symbol:"XAUUSD",timeframe:"M15",rule_changes_used:0}],
   devices:[{confirmed:true,seen_at:t(.3),status_at:t(.3),status:{is_demo:true,account_tail:"4821",mt5_ok:true,trade_ok:true,stop:"run",currency:"USD",balance:10000,equity:10012.4,day_pnl:12.4,day_limit:500,day_left:470,day_pct:5,
-   symbols:{XAUUSD:{on:true,pct:1,state:"대기"},NAS100:{on:true,pct:1,state:"진입"},EURUSD:{on:false,pct:1,state:"꺼짐"}},open:[{symbol:"NAS100",dir:"buy",lot:.1,entry:21450.5,worst:-30,profit:12.4}]}}]},
+   symbols:{XAUUSD:{on:true,pct:1,state:"ready",last:3640.2},NAS100:{on:true,pct:1,state:"open",last:21462.3},EURUSD:{on:false,pct:1,state:"off",last:1.0805}},open:[{symbol:"NAS100",dir:"buy",lot:.1,entry:21450.5,sl:21380,tp:21520,worst:-30,profit:12.4}],orders:[{symbol:"XAUUSD",dir:"buy",kind:"limit",lot:.01,price:3628,sl:3600,tp:3660,slot:"1/3"},{symbol:"XAUUSD",dir:"buy",kind:"limit",lot:.02,price:3618,sl:3600,tp:3660,slot:"2/3"},{symbol:"XAUUSD",dir:"buy",kind:"limit",lot:.03,price:3608,sl:3600,tp:3660,slot:"3/3"}]}}]},
  {id:"b",email:"kim***@gmail.com",source:"kmong",joined:t(9000),as_open:1,eas:[{name:"TST_A002",version:"1.01",status:"납품",symbol:"EURUSD",timeframe:"H1",rule_changes_used:1}],
   devices:[{confirmed:true,seen_at:t(42),status_at:t(42),status:{is_demo:false,account_tail:"0093",mt5_ok:true,trade_ok:false,stop:"no_new",currency:"USD",balance:5200,equity:5200,day_pnl:-40,day_limit:100,day_left:60,day_pct:2,symbols:{EURUSD:{on:true,pct:.5,state:"대기"}},open:[]}}]},
  {id:"c",email:"new***@naver.com",source:"direct",joined:t(60),activated:null,owner_version:false,req_open:1,as_open:0,eas:[],devices:[]}]}
