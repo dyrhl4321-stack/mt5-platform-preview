@@ -63,7 +63,16 @@ function openPanel(first){
  pan.style.bottom=(72+lift())+"px";document.body.appendChild(pan);
  var log=pan.querySelector(".th-log");
  function say(h,me){var m=el('<div class="th-m'+(me?' me':'')+'"></div>');if(me)m.textContent=h;else m.innerHTML=h;log.appendChild(m);log.scrollTop=log.scrollHeight}
- function ask(t){if(!t.trim())return;say(t,true);setTimeout(function(){say(answer(t))},250)}
+ var hist=[];
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function link(s){return esc(s).replace(/https?:\/\/[^\s<)]+/g,function(u){return "<a href='"+u+"' target='_blank' rel='noopener'>"+u+"</a>"}).replace(/(?<![\/\w'])(files|install|plans|app|my)\.html(#[a-z]+)?/g,function(u){return "<a href='"+u+"'>"+u+"</a>"})}
+ function ask(t){if(!t.trim())return;say(t,true);hist.push({role:"user",content:t});
+  var w=el('<div class="th-m">…</div>');log.appendChild(w);log.scrollTop=log.scrollHeight;
+  // LLM(클라우드플레어 무료) 먼저, 안 되면(깃허브 주소·무료량 초과) 낱말 맞추기 답
+  fetch("/api/help",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-6)})})
+  .then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.answer)throw 0;hist.push({role:"assistant",content:j.answer});w.innerHTML=link(j.answer)})
+  .catch(function(){var a=answer(t);hist.push({role:"assistant",content:a.replace(/<[^>]+>/g,"")});w.innerHTML=a})
+  .then(function(){log.scrollTop=log.scrollHeight})}
  say("안녕하세요, TST 도우미입니다. 아래에서 고르시거나 그냥 적어 주세요.");
  pan.querySelector(".th-q").innerHTML=FAQ.slice(0,6).map(function(f,i){return '<button type="button" data-i="'+i+'">'+f.q+'</button>'}).join("");
  pan.querySelector(".th-q").onclick=function(e){var b=e.target.closest("button");if(b)ask(FAQ[b.dataset.i].q)};
@@ -98,7 +107,16 @@ function welcome(){
  }).catch(function(){});
 }
 
-function start(){mount();welcome()}
+// 앱(홈 화면에 설치)으로 열면 브라우저 뒤로가기가 없다 (12-04 대표 "칼럼 들어가면 뒤로가기 없고 X 누르면 다 닫힘") → 홈 말고 모든 페이지에 [← 뒤로] [홈]
+function backbar(){
+ if(page==="index"||page==="v2-home"||page==="admin")return;
+ var s=document.createElement("style");s.textContent=".th-n{position:fixed;left:18px;z-index:60;display:flex;height:44px;border-radius:22px;background:#fff;border:1px solid #d1d4dc;box-shadow:0 6px 20px rgba(19,23,34,.14);overflow:hidden;font-family:inherit}.th-n a,.th-n button{display:flex;align-items:center;gap:6px;padding:0 15px;border:0;background:none;color:#131722;font:600 14px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.th-n button{border-right:1px solid #e0e3eb}.th-n a:hover,.th-n button:hover{background:#f0f3fa}@media print{.th-n,.th-b{display:none}}";document.head.appendChild(s);
+ var n=el('<nav class="th-n" aria-label="이동"><button type="button">← 뒤로</button><a href="./">홈</a></nav>');
+ var inSite=document.referrer&&document.referrer.indexOf(location.origin)===0;
+ n.querySelector("button").onclick=function(){if(inSite&&history.length>1)history.back();else location.href="./"};
+ n.style.bottom=(18+lift())+"px";document.body.appendChild(n);
+}
+function start(){mount();backbar();welcome()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(start,300)});else setTimeout(start,300);
 window.TSTHelp={open:openPanel};
 })();
