@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TST 터틀 시스템 트레이딩</title>
@@ -386,7 +385,7 @@ p.emp{padding:22px 18px;color:var(--dim)}td.emp{color:var(--dim)}[data-ai][hidde
 <div class="app">
 
 <aside class="side">
-  <a class="logo" href="./"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg><span>TST<small>터틀 시스템 트레이딩</small></span></a>
+  <div class="logo"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg><span>TST<small>터틀 시스템 트레이딩</small></span></div>
   <div class="grp">
     <a href="#home" class="on" data-p="home"><span><i class="ti ti-home"></i>홈</span></a>
     <a href="columns.html"><span><i class="ti ti-article"></i>칼럼</span></a>
@@ -397,6 +396,7 @@ p.emp{padding:22px 18px;color:var(--dim)}td.emp{color:var(--dim)}[data-ai][hidde
     <a href="#order" data-p="order"><span><i class="ti ti-file-pencil"></i>제작 신청</span></a>
     <a href="#as" data-p="as"><span><i class="ti ti-tool"></i>AS 신청</span><small>오류 무제한</small></a>
     <a href="#mine" data-p="mine"><span><i class="ti ti-cpu"></i>내 EA</span></a>
+    <a href="files.html"><span><i class="ti ti-download"></i>자료실</span><small>결제 고객</small></a>
   </div>
   <div class="grp">
     <h4>커뮤니티</h4>
@@ -1091,5 +1091,6 @@ function chart(){
 new ResizeObserver(chart).observe(document.getElementById("chart"));
 go(location.hash.slice(1));
 </script>
+<script src="tst-help.js" defer></script>
 </body>
 </html>

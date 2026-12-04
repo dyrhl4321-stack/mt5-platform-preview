@@ -111,5 +111,6 @@ cs.forEach(function(c){c.tabIndex=c.tabIndex<0?0:c.tabIndex;c.addEventListener("
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){cs.forEach(function(c){c.addEventListener("mouseenter",function(){pick(c)})});w.addEventListener("mouseleave",function(){pick(null)})}
 document.addEventListener("click",function(e){if(!e.target.closest(".pl"))pick(null)});})();
 </script>
+<script src="tst-help.js" defer></script>
 </body>
 </html>

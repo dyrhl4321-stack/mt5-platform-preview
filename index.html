@@ -289,7 +289,7 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
     <a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a>
     <a href="plans.html"><i class="ti ti-chart-candle"></i>백테</a>
     <a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a>
-    <a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a>
+    <a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="files.html"><i class="ti ti-download"></i>자료실</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a>
     <a href="app.html#as"><i class="ti ti-tool"></i>AS 신청</a>
     <div class="grp">연구</div>
     <a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점 공유<em>1</em></a>
@@ -306,7 +306,7 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
 <div>
 <nav class="mnav" aria-label="메뉴">
   <div class="row"><a class="logo" href="./"><span class="mark"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg></span><span><b>TST</b><small>터틀 시스템 트레이딩</small></span></a><div class="ask"><a href="https://pf.kakao.com/_qnbeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 문의"><i class="ti ti-message-circle"></i></a><a href="https://t.me/turtle_system_ea_bot" target="_blank" rel="noopener" aria-label="텔레그램 문의"><i class="ti ti-brand-telegram"></i></a></div></div>
-  <div class="tabs"><a class="on" href="./"><i class="ti ti-layout-dashboard"></i>홈</a><a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a><a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a><a href="columns.html"><i class="ti ti-notebook"></i>칼럼</a><a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점</a><a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a><a href="app.html#as"><i class="ti ti-tool"></i>AS</a></div>
+  <div class="tabs"><a class="on" href="./"><i class="ti ti-layout-dashboard"></i>홈</a><a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a><a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a><a href="columns.html"><i class="ti ti-notebook"></i>칼럼</a><a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점</a><a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="files.html"><i class="ti ti-download"></i>자료실</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a><a href="app.html#as"><i class="ti ti-tool"></i>AS</a></div>
 </nav>
 <div class="top">
   <div class="tape">
@@ -510,5 +510,6 @@ document.addEventListener("click",function(e){if(!e.target.closest(".plans"))pic
 <script>/* PC 에서 '내 자동매매'는 따로 뜨는 프로그램 창으로 (대표 12-03 "따로프로그램처럼 떠야") */
 document.addEventListener("click",function(e){var a=e.target.closest('a[href="my.html"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!matchMedia("(min-width:1000px) and (hover:hover)").matches)return;
 var w=window.open("my.html","tst-my","popup=yes,width=1360,height=880");if(w){e.preventDefault();try{w.focus()}catch(_){}}});</script>
+<script src="tst-help.js" defer></script>
 </body>
 </html>

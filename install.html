@@ -141,5 +141,6 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
 <script>/* PC 에서 '내 자동매매'는 따로 뜨는 프로그램 창으로 (대표 12-03 "따로프로그램처럼 떠야") */
 document.addEventListener("click",function(e){var a=e.target.closest('a[href="my.html"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!matchMedia("(min-width:1000px) and (hover:hover)").matches)return;
 var w=window.open("my.html","tst-my","popup=yes,width=1360,height=880");if(w){e.preventDefault();try{w.focus()}catch(_){}}});</script>
+<script src="tst-help.js" defer></script>
 </body>
 </html>
