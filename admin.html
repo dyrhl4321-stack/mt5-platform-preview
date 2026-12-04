@@ -19,17 +19,17 @@ main{max-width:1680px;margin:0 auto;padding:16px}
 .box{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:auto}
 table{width:100%;border-collapse:collapse;min-width:980px}
 th{position:sticky;top:0;background:#f6f7fa;color:var(--dim);font-size:12px;font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule2);white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
+td{padding:7px 9px;font-size:13.5px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
 td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}tr.open td{background:#f6f7fa}
 .who b{display:block;color:var(--hi)}.who small{color:var(--dim);font-size:12px}
 .tag{display:inline-block;height:20px;line-height:20px;padding:0 6px;border-radius:3px;font-size:12px;font-weight:700;margin-right:3px}
 .tag.ok{background:var(--pts);color:var(--pt)}.tag.no{background:var(--ups);color:var(--up)}.tag.w{background:var(--warns);color:var(--warn)}.tag.n{background:var(--bg);color:var(--hi)}.tag.k{background:#fee500;color:#191600}.tag.ag{background:#fff4d1;color:#7a5a00;margin-left:6px}
 .u{color:var(--up)}.d{color:var(--dn)}.dim{color:var(--dim);font-size:12px}
 .g{width:90px;height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:5px}.g i{display:block;height:100%;background:var(--hi)}.g i.hot{background:var(--up)}
-.det td{background:#fbfcfe;padding:12px 14px 16px;white-space:normal}.det .in{position:sticky;left:14px;width:calc(min(1680px,100vw - 18px) - 62px)}
+.det td{background:#fbfcfe;padding:8px 12px 12px;white-space:normal}.det .in{min-width:0}
 .btn.red{background:#c4142b;border-color:#c4142b;color:#fff}
-.act{border:1px solid var(--rule2);border-left:3px solid #c4142b;background:#fff;padding:10px 12px;margin-bottom:12px}.act h2{margin:0 0 6px}.iss{margin:0 0 8px;padding-left:18px;font-size:13px;line-height:1.6}.iss b{color:#c4142b;margin-right:4px}.stp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.det .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}.det .cfg{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 24px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}.det .cfg>h2{grid-column:1/-1;margin-top:0!important}.det .cfg .mg{max-width:none}
+.act{border:1px solid var(--rule2);border-left:3px solid #c4142b;background:#fff;padding:10px 12px;margin-bottom:12px;border-radius:8px}.act.fine{display:flex;align-items:center;gap:14px;border-left-color:var(--hi);padding:8px 12px}.act.fine .stp{flex:1}.okt{font-size:13px;color:var(--hi);white-space:nowrap}.act h2{margin:0 0 6px}.iss{margin:0 0 8px;padding-left:18px;font-size:13px;line-height:1.6}.iss b{color:#c4142b;margin-right:4px}.stp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.det .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}.det .cols>div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px 14px;min-width:0;box-shadow:0 1px 2px rgba(19,23,34,.04)}.det .cols>div>table{width:100%;table-layout:auto}.det .in td,.det .in th{padding:5px 8px;font-size:13px;white-space:nowrap}.det .cols>div .mg{gap:6px}.det .cols>div .mg label{grid-template-columns:auto 1fr;align-items:center;gap:8px}.det .cols>div .mg input[type=number]{width:90px;justify-self:start}.det .cols>div .mg textarea{min-height:38px;height:38px}.det .in tbody tr:last-child td{border-bottom:0}.det .cols h2{display:flex;align-items:center;gap:6px}.det .cols h2:before{content:"";width:3px;height:12px;border-radius:2px;background:var(--hi)}@media (max-width:1100px){.det .cols{grid-template-columns:1fr 1fr}.det .cols>div:first-child{grid-column:1/-1}}.det .cfg{display:block;margin-top:12px;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:#fff}.det .cfg .mg{max-width:640px}.det .cfg .mg.g2{max-width:640px}.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule2);border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer;background:#fff}.chip:has(input:checked){border-color:var(--hi);background:#f0f3fa}.det details{margin:8px 0;max-width:640px}.det summary{cursor:pointer;font-size:13px;color:var(--dim);font-weight:600}.det .cfg>h2{grid-column:1/-1;margin-top:0!important}.det .cfg .mg{max-width:none}
 .det h2{font-size:13px;color:var(--hi);margin:0 0 6px}
 .det table{min-width:0;border:1px solid var(--rule)}.det th{position:static}
 .empty{padding:40px 16px;text-align:center;color:var(--dim)}
@@ -134,20 +134,20 @@ function issues(dv,c){const s=(dv&&dv.status)||{},m=M(c.id),o=[];if(!dv)return[[
  return o}
 const STOPS=[["no_new","새 진입 끄기","",""],["flat","전부 정리하고 끄기","red","이 고객의 프로그램 포지션을 모두 시장가로 정리합니다. 손실이 확정될 수 있습니다."],["run","다시 켜기","p",""]];
 function act(c){const dv=c.devices[0],s=(dv&&dv.status)||{},is=issues(dv,c);
- return`<div class="act"><h2>지금 상태 · 대응</h2>${is.length?`<ul class="iss">${is.map(x=>`<li><b>${E(x[0])}</b> ${E(x[1])}</li>`).join("")}</ul>`:'<p class="dim">문제 없음</p>'}
+ return`<div class="act${is.length?"":" fine"}">${is.length?`<h2>확인 필요</h2><ul class="iss">${is.map(x=>`<li><b>${E(x[0])}</b> ${E(x[1])}</li>`).join("")}</ul>`:'<b class="okt">문제 없음</b>'}
  ${dv&&dv.confirmed?`<div class="stp"><span class="dim">지금: ${E({run:"켜짐",no_new:"새 진입 꺼짐",flat:"전부 정리"}[s.stop]||"확인 중")}</span> ${STOPS.map(x=>`<button class="btn ${x[2]}" data-stop="${E(dv.id)}:${x[0]}" data-q="${E(x[3])}">${x[1]}</button>`).join(" ")} <span class="dim" id="sp-${E(dv.id)}"></span></div>`:""}</div>`}
 function det(c){
   const dv=c.devices[0],s=(dv&&dv.status)||{};
-  const pos=(s.open||[]).map(o=>`<tr><td><b>${E(o.symbol)}</b></td><td>${o.dir==="buy"||o.dir==="B"?'<span class="tag no">매수</span>':o.dir?'<span class="tag" style="background:var(--dns);color:#1d4fd8">매도</span>':"—"}</td><td class="n">${o.lot??"—"}</td><td class="n">${o.entry??"—"}</td><td class="n">${o.worst!=null?sg(o.worst):"—"}</td><td class="n">${sg(o.profit)}</td></tr>`).join("")||`<tr><td colspan="6" class="dim">열린 포지션 없음</td></tr>`;
-  const sy=Object.entries(s.symbols||{}).map(([k,v])=>`<tr><td><b>${E(k)}</b></td><td>${v.on?'<span class="tag ok">켜짐</span>':'<span class="tag n">꺼짐</span>'}</td><td class="n">${v.pct!=null?v.pct+"%":"—"}</td><td>${E(v.state||"—")}</td></tr>`).join("")||`<tr><td colspan="4" class="dim">종목 정보 없음</td></tr>`;
+  const pos=(s.open||[]).map(o=>`<tr><td><b>${E(o.symbol)}</b></td><td>${o.dir==="buy"||o.dir==="B"?'<span class="tag no">매수</span>':o.dir?'<span class="tag" style="background:var(--dns);color:#1d4fd8">매도</span>':"—"}</td><td class="n">${o.lot??"—"}</td><td class="n">${o.entry??"—"}</td><td class="n" style="color:#c4142b">${o.sl??"—"}</td><td class="n" style="color:#0a7d4a">${o.tp??"—"}</td><td class="n">${o.worst!=null?sg(-Math.abs(o.worst)):"—"}</td><td class="n"><b>${sg(o.profit)}</b></td><td class="dim">${o.at?E(ago(o.at)||""):"—"}</td></tr>`).join("")||`<tr><td colspan="9" class="dim">열린 포지션 없음</td></tr>`;
+  const sy=Object.entries(s.symbols||{}).map(([k,v])=>`<tr><td><b>${E(k)}</b></td><td>${v.on?'<span class="tag ok">켜짐</span>':'<span class="tag n">꺼짐</span>'}</td><td class="n">${v.pct!=null?v.pct+"%":"—"}</td><td>${E(({open:"들고 있음",ready:"대기",off:"꺼둠",min_lot:"랏 부족",wait:"대기"})[v.state]||v.state||"—")}</td></tr>`).join("")||`<tr><td colspan="4" class="dim">종목 정보 없음</td></tr>`;
   const eas=c.eas.map(e=>`${E(e.name)} v${E(e.version)} · ${E(e.symbol)} ${E(e.timeframe||"")} · ${E(e.status)} · 규칙 수정 AS ${e.rule_changes_used}/2`).join("<br>")||"등록된 EA 없음";
   const own=OWN(c.id);
   return`<tr class="det"><td colspan="14"><div class="in">${act(c)}<div class="cols">
-   <div><h2>포지션</h2><table><thead><tr><th>종목</th><th>방향</th><th class="n">수량</th><th class="n">진입가</th><th class="n">손절 시 손실</th><th class="n">지금 손익</th></tr></thead><tbody>${pos}</tbody></table></div>
-   <div><h2>종목 · 리스크</h2><table><thead><tr><th>종목</th><th>켜짐</th><th class="n">${own?"설정":"한 번 질 때"}</th><th>상태</th></tr></thead><tbody>${own?sy.replace(/<td class="n">[^<]*<\/td>/g,'<td class="n">대표 설정</td>'):sy}</tbody></table>
+   <div><h2>포지션</h2><table><thead><tr><th>종목</th><th>방향</th><th class="n">수량</th><th class="n">진입가</th><th class="n">S/L</th><th class="n">T/P</th><th class="n">손절 시</th><th class="n">지금 손익</th><th>진입</th></tr></thead><tbody>${pos}</tbody></table></div>
+   <div><h2>종목 · 리스크</h2><table><thead><tr><th>종목</th><th>켜짐</th>${own?"":'<th class="n">한 번 질 때</th>'}<th>상태</th></tr></thead><tbody>${own?sy.replace(/<td class="n">[^<]*<\/td>/g,""):sy}</tbody></table>${own?'<p class="dim" style="font-size:12px;margin-top:6px">대표 설정 그대로</p>':""}
    </div><div><h2>상태</h2><p class="note">${s.day_limit==null?"하루 한도 없음":`하루 한도 ${s.day_pct!=null?s.day_pct+"%":"—"} · 남은 한도 ${money(s.day_left,s.currency)}`} · 마지막 상태 ${E(ago(dv&&dv.status_at)||"—")}</p>
-   <h2 style="margin-top:12px">EA</h2><p class="dim" style="font-size:13px">${eas}</p>
-   </div><div><h2>관리</h2><div class="mg"><label>한 번 질 때 상한 % (비우면 없음)<input type="number" step="0.1" min="0.1" max="50" id="mr-${E(c.id)}" value="${M(c.id).max_risk_pct??""}"></label><label>메모 (고객에게 안 보임)<textarea maxlength="1000" id="mn-${E(c.id)}">${E(M(c.id).note||"")}</textarea></label><div><button class="btn p" data-save="${E(c.id)}">저장</button> <span class="dim" id="ms-${E(c.id)}"></span></div></div></div></div>${cfgForm(c,s)}</div></td></tr>`;
+   ${c.eas.length?`<h2 style="margin-top:12px">EA</h2><p class="dim" style="font-size:13px">${eas}</p>`:""}
+   <h2 style="margin-top:14px">관리</h2><div class="mg"><label>한 번 질 때 상한 % (비우면 없음)<input type="number" step="0.1" min="0.1" max="50" id="mr-${E(c.id)}" value="${M(c.id).max_risk_pct??""}"></label><label>메모 (고객에게 안 보임)<textarea maxlength="1000" id="mn-${E(c.id)}">${E(M(c.id).note||"")}</textarea></label><div><button class="btn p" data-save="${E(c.id)}">저장</button> <span class="dim" id="ms-${E(c.id)}"></span></div></div></div></div>${cfgForm(c,s)}</div></td></tr>`;
 }
 // 고객 PC 설정 (대표 12-03 "설정까지내가"). 이름은 엔진 risk_settings.json · sizing.json 그대로. 저장하면 PC 가 1분 안에 읽어 적용
 // 대표 전략 고객(대표 엔진 그대로): 전체 한도 칸은 안 쓰므로 숨기고, 저장 때는 가장 넓은 값으로 보낸다(대표 12-04 "제한 걸린 것 때문에")
@@ -155,22 +155,22 @@ const OWN=id=>M(id).agreed||((M(id).sizing||{}).mode||"owner")!=="customer";
 const SYMS=["XAUUSD","NAS100","EURUSD","USOUSD","USDCAD"];
 function cfgForm(c,s){const m=M(c.id),r=m.risk||{},z=m.sizing||{},sp=z.split||null,id=E(c.id),v=x=>x==null?"":E(x);
  const ks=[...new Set([...Object.keys(r.symbols||{}),...Object.keys(s.symbols||{}),...SYMS])];
- const rows=ks.map(k=>{const o=(r.symbols||{})[k]||{};return`<tr><td><b>${E(k)}</b></td><td><label class="sw"><input type="checkbox" data-ck="${E(k)}" ${(m.risk?o.enabled:((s.symbols||{})[k]||{}).on)?"checked":""}>켜기</label></td><td hidden><input type="number" data-wp="${E(k)}" value="${v(o.set_worst_pct)}"></td></tr>`}).join("");
+ const rows=ks.map(k=>{const o=(r.symbols||{})[k]||{};return`<label class="chip"><input type="checkbox" data-ck="${E(k)}" ${(m.risk?o.enabled:((s.symbols||{})[k]||{}).on)?"checked":""}>${E(k)}<input type="number" data-wp="${E(k)}" value="${v(o.set_worst_pct)}" hidden></label>`}).join("");
  const cap=sp&&sp.cap_lots?Object.entries(sp.cap_lots).map(([k,a])=>k+": "+a.join(", ")).join("\n"):"";
  return`<div class="cfg" id="cf-${id}"><h2 style="margin-top:12px">PC 설정 <small class="dim">${m.rev!=null?"rev "+E(m.rev):""}${m.risk?"":" · 아직 저장 안 함"}</small></h2>
-  <div><table><thead><tr><th>종목</th><th>켜기</th></tr></thead><tbody>${rows}</tbody></table></div><div>
+  <div class="chips"><span class="dim">켤 종목</span>${rows}</div><div>
   ${OWN(c.id)?'<p class="dim" style="font-size:13px;margin:6px 0">대표 설정 그대로 — 전체 한도 없음 (동시 세트·합계·하루 손실·남길 돈은 끝 값으로 보냄)</p>':""}<div class="mg g2" ${OWN(c.id)?"hidden":""}><label>동시에 열 세트 (1~10)<input type="number" min="1" max="10" step="1" data-f="max_open_sets" value="${v(r.max_open_sets)}"></label>
   <label>열린 세트 최악 합 (1~100 %)<input type="number" min="1" max="100" step="0.1" data-f="total_worst_pct" value="${v(r.total_worst_pct)}"></label>
   <label>하루 손실 한도 (1~100 %)<input type="number" min="1" max="100" step="0.1" data-f="day_loss_pct" value="${v(r.day_loss_pct)}"></label>
   <label>늘 남겨 둘 돈 ($)<input type="number" min="0" step="1" data-f="keep_usd" value="${v(r.keep_usd??0)}"></label></div>
   <div class="mg"><label>랏 계산<select data-z="mode"><option value="owner" ${z.mode!=="customer"?"selected":""}>대표 전략 그대로</option></select></label>
-  <label class="sw"><input type="checkbox" data-z="use_split" ${sp?"checked":""}>분배 쓰기</label></div>
+  </div><details ${sp?"open":""}><summary>분배 · 칸별 랏 (고급)</summary><label class="sw"><input type="checkbox" data-z="use_split" ${sp?"checked":""}>분배 쓰기</label>
   <div class="mg g2"><label>금 몫으로 남길 돈 ($)<input type="number" min="0" step="1" data-s="anchor_usd" value="${v(sp&&sp.anchor_usd)}"></label>
   <label>종목 하나당 잔고 %<input type="number" min="0.1" max="100" step="0.1" data-s="pct" value="${v(sp&&sp.pct)}"></label>
   <label>먼저 자리 잡는 종목 (쉼표)<input data-s="first" value="${v(sp&&(sp.first||[]).join(", "))}"></label>
   <label>남길 돈 ($)<input type="number" min="0" step="1" data-s="keep_usd" value="${v(sp?sp.keep_usd??0:0)}"></label></div>
   <div class="mg"><label>칸별 최대 랏 (한 줄에 종목: 랏, 랏, …)<textarea data-s="cap_lots" placeholder="XAUUSD: 0.01, 0.02">${E(cap)}</textarea></label>
-  <label class="sw"><input type="checkbox" data-s="day_loss_off" ${sp&&sp.day_loss_off?"checked":""}>분배 때 하루 손실 한도 끔</label>
+  <label class="sw"><input type="checkbox" data-s="day_loss_off" ${sp&&sp.day_loss_off?"checked":""}>분배 때 하루 손실 한도 끔</label></div></details><div class="mg">
   <label>설정 메모 (PC 에도 감)<input maxlength="200" data-z="note" value="${v(z.note)}"></label>
   <div><button class="btn p" data-cfg="${id}">PC 설정 저장</button> <span class="dim" id="cs-${id}"></span></div></div></div></div>`}
 function readCfg(id){const f=document.getElementById("cf-"+id),q=s=>f.querySelector(s),num=x=>x===""?NaN:Number(x),sy={};
