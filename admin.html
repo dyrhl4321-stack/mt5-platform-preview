@@ -110,7 +110,7 @@ function row(c){
   <td>${man(c)}</td>
   <td>${dv?(fresh(dv.seen_at)?'<span class="tag ok">연결</span>':'<span class="tag no">끊김</span>')+`<div class="dim">${E(ago(dv.seen_at)||"신호 없음")}</div>`:'<span class="dim">—</span>'}</td>
   <td>${st}</td>
-  <td>${dv&&dv.status?`<span class="tag ${s.is_demo?"n":"w"}">${s.is_demo?"데모":"실계좌"}</span><span class="dim">…${E(s.account_tail)}</span>`:"—"}</td>
+  <td>${dv&&dv.status?`<span class="tag ${s.is_demo?"n":"w"}">${s.is_demo?"데모":"실계좌"}</span><span class="dim">…${E(s.account_tail)}</span>${s.upd?`<br><span class="dim" title="${E(s.upd.why||"")}">판 ${E(String(s.upd.current||"—").slice(-8))}${s.upd.latest>s.upd.current?" → "+E(String(s.upd.latest).slice(-8)):""}${s.upd.failed_version?" · 실패 "+E(String(s.upd.failed_version).slice(-8)):""} · ${E(s.upd.state||"")}</span>`:""}`:"—"}</td>
   <td class="n">${money(s.balance,s.currency)}</td><td class="n">${money(s.equity,s.currency)}</td><td class="n">${sg(s.day_pnl)}</td>
   <td>${used==null?"—":`${used.toFixed(0)}% 씀<div class="g"><i class="${used>=80?"hot":""}" style="width:${used}%"></i></div>`}</td>
   <td class="n">${(s.open||[]).length||"—"}</td>
