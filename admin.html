@@ -26,10 +26,10 @@ td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}
 .tag.ok{background:var(--pts);color:var(--pt)}.tag.no{background:var(--ups);color:var(--up)}.tag.w{background:var(--warns);color:var(--warn)}.tag.n{background:var(--bg);color:var(--hi)}.tag.k{background:#fee500;color:#191600}.tag.ag{background:#fff4d1;color:#7a5a00;margin-left:6px}
 .u{color:var(--up)}.d{color:var(--dn)}.dim{color:var(--dim);font-size:12px}
 .g{width:90px;height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:5px}.g i{display:block;height:100%;background:var(--hi)}.g i.hot{background:var(--up)}
-.det td{background:#fbfcfe;padding:12px 14px 16px;white-space:normal}
+.det td{background:#fbfcfe;padding:12px 14px 16px;white-space:normal}.det .in{position:sticky;left:14px;width:min(1500px,calc(100vw - 110px))}
 .btn.red{background:#c4142b;border-color:#c4142b;color:#fff}
 .act{border:1px solid var(--rule2);border-left:3px solid #c4142b;background:#fff;padding:10px 12px;margin-bottom:12px}.act h2{margin:0 0 6px}.iss{margin:0 0 8px;padding-left:18px;font-size:13px;line-height:1.6}.iss b{color:#c4142b;margin-right:4px}.stp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.det .cols{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.det .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}.det .cfg{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 24px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}.det .cfg>h2{grid-column:1/-1;margin-top:0!important}.det .cfg .mg{max-width:none}
 .det h2{font-size:13px;color:var(--hi);margin:0 0 6px}
 .det table{min-width:0;border:1px solid var(--rule)}.det th{position:static}
 .empty{padding:40px 16px;text-align:center;color:var(--dim)}
@@ -112,7 +112,7 @@ function row(c){
   <td>${st}</td>
   <td>${dv&&dv.status?`<span class="tag ${s.is_demo?"n":"w"}">${s.is_demo?"데모":"실계좌"}</span><span class="dim">…${E(s.account_tail)}</span>${s.upd?`<br><span class="dim" title="${E(s.upd.why||"")}">판 ${E(String(s.upd.current||"—").slice(-8))}${s.upd.latest>s.upd.current?" → "+E(String(s.upd.latest).slice(-8)):""}${s.upd.failed_version?" · 실패 "+E(String(s.upd.failed_version).slice(-8)):""} · ${E(s.upd.state||"")}</span>`:""}`:"—"}</td>
   <td class="n">${money(s.balance,s.currency)}</td><td class="n">${money(s.equity,s.currency)}</td><td class="n">${sg(s.day_pnl)}</td>
-  <td>${used==null?"—":`${used.toFixed(0)}% 씀<div class="g"><i class="${used>=80?"hot":""}" style="width:${used}%"></i></div>`}</td>
+  <td>${s.day_limit==null&&dv&&dv.status?'<span class="dim">끔</span>':used==null?"—":`${used.toFixed(0)}% 씀<div class="g"><i class="${used>=80?"hot":""}" style="width:${used}%"></i></div>`}</td>
   <td class="n">${(s.open||[]).length||"—"}</td>
   <td>${on.length?E(on.join(" · ")):'<span class="dim">없음</span>'}</td>
   <td>${ea?`<b>${E(ea.name)}</b> <span class="dim">v${E(ea.version)} · ${E(ea.status)}</span>`:'<span class="dim">—</span>'}</td>
@@ -124,7 +124,7 @@ function issues(dv,c){const s=(dv&&dv.status)||{},m=M(c.id),o=[];if(!dv)return[[
  if(dv.confirmed&&!fresh(dv.seen_at))o.push(["끊김 "+(ago(dv.seen_at)||""),"고객 PC 가 꺼졌거나 인터넷·TST 중계가 멈췄습니다. PC 를 켜고 바탕화면 TST 아이콘을 다시 열게 하세요. 열린 포지션은 MT5 쪽 손절·익절이 그대로 지킵니다."]);
  if(s.account_mismatch)o.push(["계좌 다름","MT5 에 등록한 계좌와 다른 계좌로 로그인돼 주문을 안 냅니다. 고객 MT5 를 맞는 계좌로 다시 로그인하게 하세요."]);
  if(dv.status&&!s.mt5_ok)o.push(["MT5 안 붙음","MT5 가 꺼졌거나 로그인이 풀렸습니다. MT5 를 켜고 로그인한 뒤 TST 아이콘을 다시 열게 하세요."]);else if(dv.status&&!s.trade_ok)o.push(["자동매매 꺼짐","MT5 위쪽 [Algo Trading] 버튼을 초록으로 켜게 하세요."]);
- if(s.halted)o.push(["멈춤 · "+s.halted,s.halted==="day"||s.halted==="day_loss"?"하루 손실 한도에 닿았습니다. 다음 날 자동으로 풀립니다. 바로 풀려면 아래 PC 설정에서 하루 손실 한도를 올리고 저장하세요.":s.halted==="settings"?"PC 설정이 엔진 범위를 벗어났습니다. 아래 PC 설정을 다시 저장하세요.":"엔진이 멈췄습니다. 고객 PC 의 TST 창 [상태 복사]를 받아 보세요."]);
+ if(s.halted)o.push(["멈춤 · "+s.halted,s.halted==="day"||s.halted==="day_loss"?"하루 손실 한도로 멈췄습니다(옛 판 엔진). 새 판은 하루 한도를 안 씁니다. 바로 풀려면 고객 PC 에서 C:\TST\data\tst_day.json 을 지우고, 업데이트(TST_update_once.cmd)를 넣게 하세요.":s.halted==="settings"?"PC 설정이 엔진 범위를 벗어났습니다. 아래 PC 설정을 다시 저장하세요.":"엔진이 멈췄습니다. 고객 PC 의 TST 창 [상태 복사]를 받아 보세요."]);
  if(s.flat&&s.flat.state==="failed")o.push(["정리 실패","남은 포지션 "+(s.flat.left??"?")+"개. 1분마다 다시 시도합니다. 급하면 고객 MT5 에서 직접 닫게 하세요."]);
  if(s.rejected)o.push(["명령 거절","마지막 끄기·켜기 명령을 PC 가 받지 않았습니다. 잠시 뒤 다시 누르세요."]);
  if(s.rk&&s.rk.err)o.push(["설정 거절","PC 가 마지막 설정을 받지 않았습니다("+s.rk.err+"). PC 설정을 다시 저장하세요."]);
@@ -139,22 +139,25 @@ function det(c){
   const pos=(s.open||[]).map(o=>`<tr><td><b>${E(o.symbol)}</b></td><td>${o.dir==="buy"||o.dir==="B"?'<span class="tag no">매수</span>':o.dir?'<span class="tag" style="background:var(--dns);color:#1d4fd8">매도</span>':"—"}</td><td class="n">${o.lot??"—"}</td><td class="n">${o.entry??"—"}</td><td class="n">${o.worst!=null?sg(o.worst):"—"}</td><td class="n">${sg(o.profit)}</td></tr>`).join("")||`<tr><td colspan="6" class="dim">열린 포지션 없음</td></tr>`;
   const sy=Object.entries(s.symbols||{}).map(([k,v])=>`<tr><td><b>${E(k)}</b></td><td>${v.on?'<span class="tag ok">켜짐</span>':'<span class="tag n">꺼짐</span>'}</td><td class="n">${v.pct!=null?v.pct+"%":"—"}</td><td>${E(v.state||"—")}</td></tr>`).join("")||`<tr><td colspan="4" class="dim">종목 정보 없음</td></tr>`;
   const eas=c.eas.map(e=>`${E(e.name)} v${E(e.version)} · ${E(e.symbol)} ${E(e.timeframe||"")} · ${E(e.status)} · 규칙 수정 AS ${e.rule_changes_used}/2`).join("<br>")||"등록된 EA 없음";
-  return`<tr class="det"><td colspan="14">${act(c)}<div class="cols">
+  const own=OWN(c.id);
+  return`<tr class="det"><td colspan="14"><div class="in">${act(c)}<div class="cols">
    <div><h2>포지션</h2><table><thead><tr><th>종목</th><th>방향</th><th class="n">수량</th><th class="n">진입가</th><th class="n">손절 시 손실</th><th class="n">지금 손익</th></tr></thead><tbody>${pos}</tbody></table></div>
-   <div><h2>종목 · 리스크</h2><table><thead><tr><th>종목</th><th>켜짐</th><th class="n">한 번 질 때</th><th>상태</th></tr></thead><tbody>${sy}</tbody></table>
-   <p class="note">하루 한도 ${s.day_pct!=null?s.day_pct+"%":"—"} · 남은 한도 ${money(s.day_left,s.currency)} · 마지막 상태 ${E(ago(dv&&dv.status_at)||"—")}</p>
+   <div><h2>종목 · 리스크</h2><table><thead><tr><th>종목</th><th>켜짐</th><th class="n">${own?"설정":"한 번 질 때"}</th><th>상태</th></tr></thead><tbody>${own?sy.replace(/<td class="n">[^<]*<\/td>/g,'<td class="n">대표 설정</td>'):sy}</tbody></table>
+   </div><div><h2>상태</h2><p class="note">${s.day_limit==null?"하루 한도 없음":`하루 한도 ${s.day_pct!=null?s.day_pct+"%":"—"} · 남은 한도 ${money(s.day_left,s.currency)}`} · 마지막 상태 ${E(ago(dv&&dv.status_at)||"—")}</p>
    <h2 style="margin-top:12px">EA</h2><p class="dim" style="font-size:13px">${eas}</p>
-   <h2 style="margin-top:12px">관리</h2><div class="mg"><label>한 번 질 때 상한 % (비우면 없음)<input type="number" step="0.1" min="0.1" max="50" id="mr-${E(c.id)}" value="${M(c.id).max_risk_pct??""}"></label><label>메모 (고객에게 안 보임)<textarea maxlength="1000" id="mn-${E(c.id)}">${E(M(c.id).note||"")}</textarea></label><div><button class="btn p" data-save="${E(c.id)}">저장</button> <span class="dim" id="ms-${E(c.id)}"></span></div></div>${cfgForm(c,s)}</div></div></td></tr>`;
+   </div><div><h2>관리</h2><div class="mg"><label>한 번 질 때 상한 % (비우면 없음)<input type="number" step="0.1" min="0.1" max="50" id="mr-${E(c.id)}" value="${M(c.id).max_risk_pct??""}"></label><label>메모 (고객에게 안 보임)<textarea maxlength="1000" id="mn-${E(c.id)}">${E(M(c.id).note||"")}</textarea></label><div><button class="btn p" data-save="${E(c.id)}">저장</button> <span class="dim" id="ms-${E(c.id)}"></span></div></div></div></div>${cfgForm(c,s)}</div></td></tr>`;
 }
 // 고객 PC 설정 (대표 12-03 "설정까지내가"). 이름은 엔진 risk_settings.json · sizing.json 그대로. 저장하면 PC 가 1분 안에 읽어 적용
+// 대표 전략 고객(대표 엔진 그대로): 전체 한도 칸은 안 쓰므로 숨기고, 저장 때는 가장 넓은 값으로 보낸다(대표 12-04 "제한 걸린 것 때문에")
+const OWN=id=>M(id).agreed||((M(id).sizing||{}).mode||"owner")!=="customer";
 const SYMS=["XAUUSD","NAS100","EURUSD","USOUSD","USDCAD"];
 function cfgForm(c,s){const m=M(c.id),r=m.risk||{},z=m.sizing||{},sp=z.split||null,id=E(c.id),v=x=>x==null?"":E(x);
  const ks=[...new Set([...Object.keys(r.symbols||{}),...Object.keys(s.symbols||{}),...SYMS])];
- const rows=ks.map(k=>{const o=(r.symbols||{})[k]||{};return`<tr><td><b>${E(k)}</b></td><td><label class="sw"><input type="checkbox" data-ck="${E(k)}" ${o.enabled?"checked":""}>켜기</label></td><td hidden><input type="number" data-wp="${E(k)}" value="${v(o.set_worst_pct)}"></td></tr>`}).join("");
+ const rows=ks.map(k=>{const o=(r.symbols||{})[k]||{};return`<tr><td><b>${E(k)}</b></td><td><label class="sw"><input type="checkbox" data-ck="${E(k)}" ${(m.risk?o.enabled:((s.symbols||{})[k]||{}).on)?"checked":""}>켜기</label></td><td hidden><input type="number" data-wp="${E(k)}" value="${v(o.set_worst_pct)}"></td></tr>`}).join("");
  const cap=sp&&sp.cap_lots?Object.entries(sp.cap_lots).map(([k,a])=>k+": "+a.join(", ")).join("\n"):"";
  return`<div class="cfg" id="cf-${id}"><h2 style="margin-top:12px">PC 설정 <small class="dim">${m.rev!=null?"rev "+E(m.rev):""}${m.risk?"":" · 아직 저장 안 함"}</small></h2>
-  <table><thead><tr><th>종목</th><th>켜기</th></tr></thead><tbody>${rows}</tbody></table>
-  <div class="mg g2"><label>동시에 열 세트 (1~10)<input type="number" min="1" max="10" step="1" data-f="max_open_sets" value="${v(r.max_open_sets)}"></label>
+  <div><table><thead><tr><th>종목</th><th>켜기</th></tr></thead><tbody>${rows}</tbody></table></div><div>
+  ${OWN(c.id)?'<p class="dim" style="font-size:13px;margin:6px 0">대표 설정 그대로 — 전체 한도 없음 (동시 세트·합계·하루 손실·남길 돈은 끝 값으로 보냄)</p>':""}<div class="mg g2" ${OWN(c.id)?"hidden":""}><label>동시에 열 세트 (1~10)<input type="number" min="1" max="10" step="1" data-f="max_open_sets" value="${v(r.max_open_sets)}"></label>
   <label>열린 세트 최악 합 (1~100 %)<input type="number" min="1" max="100" step="0.1" data-f="total_worst_pct" value="${v(r.total_worst_pct)}"></label>
   <label>하루 손실 한도 (1~100 %)<input type="number" min="1" max="100" step="0.1" data-f="day_loss_pct" value="${v(r.day_loss_pct)}"></label>
   <label>늘 남겨 둘 돈 ($)<input type="number" min="0" step="1" data-f="keep_usd" value="${v(r.keep_usd??0)}"></label></div>
@@ -167,7 +170,7 @@ function cfgForm(c,s){const m=M(c.id),r=m.risk||{},z=m.sizing||{},sp=z.split||nu
   <div class="mg"><label>칸별 최대 랏 (한 줄에 종목: 랏, 랏, …)<textarea data-s="cap_lots" placeholder="XAUUSD: 0.01, 0.02">${E(cap)}</textarea></label>
   <label class="sw"><input type="checkbox" data-s="day_loss_off" ${sp&&sp.day_loss_off?"checked":""}>분배 때 하루 손실 한도 끔</label>
   <label>설정 메모 (PC 에도 감)<input maxlength="200" data-z="note" value="${v(z.note)}"></label>
-  <div><button class="btn p" data-cfg="${id}">PC 설정 저장</button> <span class="dim" id="cs-${id}"></span></div></div></div>`}
+  <div><button class="btn p" data-cfg="${id}">PC 설정 저장</button> <span class="dim" id="cs-${id}"></span></div></div></div></div>`}
 function readCfg(id){const f=document.getElementById("cf-"+id),q=s=>f.querySelector(s),num=x=>x===""?NaN:Number(x),sy={};
  f.querySelectorAll("[data-ck]").forEach(i=>{const k=i.dataset.ck,w=q(`[data-wp="${CSS.escape(k)}"]`).value;sy[k]={enabled:i.checked,set_worst_pct:w===""?((M(id).risk||{}).symbols||{})[k]?.set_worst_pct??1:num(w)}});
  const g=k=>num(q(`[data-f="${k}"]`).value),risk={symbols:sy,max_open_sets:g("max_open_sets"),total_worst_pct:g("total_worst_pct"),day_loss_pct:g("day_loss_pct"),keep_usd:g("keep_usd")};
@@ -175,6 +178,7 @@ function readCfg(id){const f=document.getElementById("cf-"+id),q=s=>f.querySelec
  const old=M(id).risk||{},DEF={max_open_sets:2,total_worst_pct:10,day_loss_pct:5,keep_usd:0},LIM={max_open_sets:[1,10],total_worst_pct:[1,100],day_loss_pct:[1,100],keep_usd:[0,1e9]},fix=[];
  const cl=(v,a,b,nm)=>{const x=Math.min(b,Math.max(a,v));if(x!==v)fix.push(nm+" "+v+" → "+x);return x};
  for(const k in LIM){if(!isFinite(risk[k]))risk[k]=old[k]??DEF[k];risk[k]=cl(risk[k],LIM[k][0],LIM[k][1],{max_open_sets:"동시에 열 세트",total_worst_pct:"열린 세트 최악 합 %",day_loss_pct:"하루 손실 한도 %",keep_usd:"남겨 둘 돈 $"}[k])}risk.max_open_sets=Math.round(risk.max_open_sets);
+ if(OWN(id))Object.assign(risk,{max_open_sets:10,total_worst_pct:100,day_loss_pct:100,keep_usd:0});
  for(const[k,o]of Object.entries(sy)){if(!isFinite(o.set_worst_pct))o.set_worst_pct=1;o.set_worst_pct=cl(o.set_worst_pct,0.5,50,k+" %")}
  const mode=q('[data-z="mode"]').value,use=q('[data-z="use_split"]').checked,s=k=>q(`[data-s="${k}"]`);let split=null;
  if(mode==="owner"&&use){const cap={};for(const ln of s("cap_lots").value.split("\n").map(x=>x.trim()).filter(Boolean)){const[k,a]=ln.split(":");if(!a)throw new Error("최대 랏 줄 모양: 종목: 랏, 랏");cap[k.trim()]=a.split(",").map(x=>num(x.trim()))}
