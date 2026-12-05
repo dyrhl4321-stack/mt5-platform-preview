@@ -95,6 +95,8 @@ function state(dv,c){
   if(s.account_mismatch)t.push('<span class="tag no">계좌 다름</span>');
   if(!s.mt5_ok)t.push('<span class="tag no">MT5 안 붙음</span>');else if(!s.trade_ok)t.push('<span class="tag no">자동매매 꺼짐</span>');
   if(s.halted)t.push('<span class="tag no">한도 정지</span>');
+  if(s.kit&&s.kit.v)t.push('<span class="tag">판 '+E(String(s.kit.v).slice(4))+'</span>');
+  if(s.kit&&s.kit.state==="rolled_back")t.push('<span class="tag no">새 판 되돌림</span>');
   if(s.clock_behind_s>0)t.push('<span class="tag no">시계 '+Math.max(1,Math.round(s.clock_behind_s/60))+'분 늦음</span>');
   if(s.stop==="flat")t.push('<span class="tag w">전부 정리</span>');else if(s.stop==="no_new")t.push('<span class="tag w">새 진입 꺼짐</span>');
   t.push(...w);if(!t.length)t.push('<span class="tag ok">켜짐</span>');
@@ -124,6 +126,9 @@ function issues(dv,c){const s=(dv&&dv.status)||{},m=M(c.id),o=[];if(!dv)return[[
  if(dv.confirmed&&!fresh(dv.seen_at))o.push(["끊김 "+(ago(dv.seen_at)||""),"고객 PC 가 꺼졌거나 인터넷·TST 중계가 멈췄습니다. PC 를 켜고 바탕화면 TST 아이콘을 다시 열게 하세요. 열린 포지션은 MT5 쪽 손절·익절이 그대로 지킵니다."]);
  if(s.account_mismatch)o.push(["계좌 다름","MT5 에 등록한 계좌와 다른 계좌로 로그인돼 주문을 안 냅니다. 고객 MT5 를 맞는 계좌로 다시 로그인하게 하세요."]);
  if(dv.status&&!s.mt5_ok)o.push(["MT5 안 붙음","MT5 가 꺼졌거나 로그인이 풀렸습니다. MT5 를 켜고 로그인한 뒤 TST 아이콘을 다시 열게 하세요."]);else if(dv.status&&!s.trade_ok)o.push(["자동매매 꺼짐","MT5 위쪽 [Algo Trading] 버튼을 초록으로 켜게 하세요."]);
+ if(s.kit&&s.kit.state==="rolled_back")o.push(["새 판 "+String(s.kit.failed||"")+" 적용 실패 → 옛 판으로 되돌림","이유: "+(s.kit.why||"기록 없음")+". 고객이 할 일은 없습니다. 키트 쪽에서 원인을 고친 새 판을 올려야 합니다."]);
+ if(s.kit&&s.kit.state&&s.kit.state!=="ok"&&s.kit.state!=="rolled_back"&&s.kit.latest>s.kit.v)o.push(["새 판 "+s.kit.latest+" 아직 적용 전 ("+s.kit.state+")","지금 판 "+s.kit.v+". "+(s.kit.why||"")]);
+ if(s.kit&&s.kit.log&&s.kit.log.length&&(s.kit.state==="rolled_back"||s.kit.state==="error"))o.push(["업데이트 기록",s.kit.log.slice(-4).join(" / ")]);
  if(s.clock_behind_s>0)o.push(["PC 시계가 "+Math.max(1,Math.round(s.clock_behind_s/60))+"분 늦음","시계가 늦으면 신호·주문 시각이 어긋납니다. 고객에게 바탕화면 증권거래 > 2 TST 다시 켜기 를 누르고 관리자 확인 창에서 '예'를 누르게 하세요."]);
  if(s.halted)o.push(["멈춤 · "+s.halted,s.halted==="day"||s.halted==="day_loss"?"하루 손실 한도로 멈췄습니다(옛 판 엔진). 새 판은 하루 한도를 안 씁니다. 바로 풀려면 고객에게 바탕화면 증권거래 > 3 하루정지 풀기 를 누르게 하세요(새 판 1731 부터).":s.halted==="settings"?"PC 설정이 엔진 범위를 벗어났습니다. 아래 PC 설정을 다시 저장하세요.":"엔진이 멈췄습니다. 고객 PC 의 TST 창 [상태 복사]를 받아 보세요."]);
  if(s.flat&&s.flat.state==="failed")o.push(["정리 실패","남은 포지션 "+(s.flat.left??"?")+"개. 1분마다 다시 시도합니다. 급하면 고객 MT5 에서 직접 닫게 하세요."]);
