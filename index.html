@@ -312,6 +312,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 /* 시장 대시보드 */
 .dash{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
 .wg{height:460px;position:relative}
+.wg iframe{width:100%;height:100%;border:0;display:block}
+.knl{height:100%;overflow:auto;list-style:none;margin:0;padding:0}.knl a{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 14px;border-bottom:1px solid var(--rule,#eceef2);color:inherit;text-decoration:none;font-size:14px;line-height:1.45}.knl a:hover{background:#f7f8fa}.knl b{font-size:11.5px;font-weight:600;color:var(--mute)}.knl time{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:560px){.knl a{grid-template-columns:minmax(0,1fr) auto}.knl b{display:none}}
 .wg .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;background:repeating-linear-gradient(180deg,#fff 0 52px,#f7f8fa 52px 53px)}
 .ext{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin-top:10px}
 /* 폰: 아래에 늘 보이는 신청 버튼 */
@@ -469,10 +472,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 <section class="sec" id="market">
   <div class="head"><div><h2>시장</h2><p>뉴스와 경제 일정을 한곳에서 봅니다.</p></div></div>
   <div class="dash">
-    <div class="box"><div class="bh"><i class="ti ti-news"></i>시장 뉴스<small>트레이딩뷰 제공</small></div>
-      <div class="wg" data-src="embed-widget-timeline.js"><div class="ld">뉴스를 불러오는 중입니다</div><template>{"feedMode":"all_symbols","isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"light","locale":"kr"}</template></div></div>
-    <div class="box"><div class="bh"><i class="ti ti-calendar-event"></i>경제 캘린더<small>트레이딩뷰 제공</small></div>
-      <div class="wg" data-src="embed-widget-events.js"><div class="ld">일정을 불러오는 중입니다</div><template>{"colorTheme":"light","isTransparent":true,"width":"100%","height":"100%","locale":"kr","importanceFilter":"0,1","countryFilter":"us,eu,gb,jp,cn,kr"}</template></div></div>
+    <div class="box"><div class="bh"><i class="ti ti-news"></i>시장 뉴스<small id="knsrc">트레이딩뷰 제공</small></div>
+      <div class="wg" id="knews" data-src="embed-widget-timeline.js"><div class="ld">뉴스를 불러오는 중입니다</div><template>{"feedMode":"all_symbols","isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"light","locale":"kr"}</template></div></div>
+    <div class="box"><div class="bh"><i class="ti ti-calendar-event"></i>경제 캘린더<small><a href="https://kr.investing.com/economic-calendar/" target="_blank" rel="noopener nofollow">Investing.com 제공</a> · 서울 시각</small></div>
+      <div class="wg" id="kcal"><div class="ld">일정을 불러오는 중입니다</div></div></div>
   </div>
   <p class="ext"><i class="ti ti-info-circle"></i>외부 데이터입니다. TST의 매수·매도 권유가 아닙니다.</p>
 </section>
@@ -573,11 +576,23 @@ fetch('columns.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>{const doc
   return `<a class="card" href="columns.html#${a.id}">${thumb(a.id)}<div class="cb"><small>${esc(a.querySelector('small').textContent)} · ${min}분</small><b>${esc(a.querySelector('h2').textContent)}</b><p>${esc(sum)}</p></div></a>`}).join('');
  const w=document.createElement('div');w.innerHTML='<div class="ccards">'+html+'</div><div class="cmore"><span>1~'+(as.length-4)+'편 · '+esc(as.slice(0,2).map(a=>a.querySelector('h2').textContent).join(' · '))+' 외</span><a href="columns.html">전체 '+as.length+'편<i class="ti ti-chevron-right"></i></a></div>';
  box.replaceWith(...w.childNodes)}).catch(()=>{});})();
-/* 시장 대시보드: 화면에 가까워질 때만 트레이딩뷰 위젯을 붙인다 */
-(function(){const ws=[...document.querySelectorAll('.wg[data-src]')];function load(el){if(el.dataset.done)return;el.dataset.done=1;
+/* 시장 대시보드: 화면에 가까워질 때만 붙인다. 뉴스는 한글 제목 목록(/api/news), 안 되면 트레이딩뷰 위젯. 경제 일정은 인베스팅닷컴 한국어 달력 */
+(function(){const ws=[...document.querySelectorAll('.wg[data-src],#kcal')];
+ const ago=d=>{const m=Math.max(0,Math.round((Date.now()-d)/6e4));return m<60?m+'분 전':m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전'};
+ function tv(el){
  const c=document.createElement('div');c.className='tradingview-widget-container';c.style.height='100%';c.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%"></div>';
  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/'+el.dataset.src;s.async=true;s.textContent=el.querySelector('template').innerHTML.trim();c.appendChild(s);el.appendChild(c);
  setTimeout(()=>{const l=el.querySelector('.ld');if(l)l.remove()},2500)}
+ function load(el){if(el.dataset.done)return;el.dataset.done=1;
+  if(el.id==='kcal'){const f=document.createElement('iframe');f.title='경제 캘린더';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
+   f.src='https://sslecal2.investing.com?columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous&importance=2,3&features=datepicker,timezone&countries=5,72,4,35,37,11&calType=week&timeZone=88&lang=18';
+   f.onload=()=>{const l=el.querySelector('.ld');if(l)l.remove()};el.appendChild(f);return}
+  if(el.id!=='knews')return tv(el);
+  fetch('/api/news').then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j.items||!j.items.length)throw 0;
+   const ul=document.createElement('ul');ul.className='knl';
+   for(const x of j.items){const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('span'),m=document.createElement('time');
+    a.href=x.l;a.target='_blank';a.rel='noopener nofollow';b.textContent=x.c;t.textContent=x.t;m.textContent=ago(x.d);a.append(b,t,m);li.appendChild(a);ul.appendChild(li)}
+   el.querySelector('.ld').remove();el.appendChild(ul);document.getElementById('knsrc').textContent='Investing.com 제공 · 누르면 원문'}).catch(()=>tv(el))}
  if(!('IntersectionObserver' in window))return ws.forEach(load);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:'400px 0px'});ws.forEach(w=>io.observe(w))})();
 /* 폰: 첫 화면을 지나면 아래에 신청 버튼 */
 (function(){const f=document.querySelector('.fcta'),h=document.querySelector('.hero .cta');if(!f||!h||!('IntersectionObserver' in window))return;
