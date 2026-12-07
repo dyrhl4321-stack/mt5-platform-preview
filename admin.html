@@ -247,7 +247,7 @@ async function mountCharts(){const slot=$("chs");if(!slot)return;const c=data.fi
   if(x.bk!==TF+B.at){x.bk=TF+B.at;const l=rows[rows.length-1][4],pr=l<10?5:l<1000?3:2;x.se.applyOptions({priceFormat:{type:"price",precision:pr,minMove:1/10**pr}});x.d=rows.map(r=>({time:r[0]+32400,open:r[1],high:r[2],low:r[3],close:r[4]}));x.se.setData(x.d);x.m60.setData(SMA(x.d,20));x.m120.setData(SMA(x.d,120))}
   const L=x.d[x.d.length-1];if(v.last!=null&&L){L.close=v.last;L.high=Math.max(L.high,v.last);L.low=Math.min(L.low,v.last);x.se.update(L)}
   // MT5 처럼: 들어간 봉에 화살표(매수 파랑↑ · 매도 빨강↓), 청산은 반대 화살표 + 진입가→청산가 점선
-  // shortcut: 청산 기록 하나가 그 종목의 앞선 진입 전부를 닫은 것으로 묶는다, 엔진이 세트 번호를 보내 주면 그걸로 묶기
+  // shortcut: 청산은 같은 종목·같은 랏의 앞선 진입과 짝짓는다(같은 랏이 둘이면 먼저 것), 엔진이 주문 번호를 보내 주면 그걸로 묶기
   const ev=(CH.ev||{})[k]||[],mk=x.bk+JSON.stringify(o.map(o=>[o.at,o.lot]))+ev.length+(ev.length?ev[ev.length-1].at:"");
   if(x.mk!==mk){x.mk=mk;(x.ls||[]).forEach(l=>x.ch.removeSeries(l));x.ls=[];
    const snap=t=>{t=Date.parse(t)/1000+32400;let r=null;for(const b of x.d){if(b.time>t)break;r=b.time}return r},M=[],isB=d=>d==="buy"||d==="B",
@@ -255,8 +255,9 @@ async function mountCharts(){const slot=$("chs");if(!slot)return;const c=data.fi
    o.forEach(o=>mark(snap(o.at),isB(o.dir),(isB(o.dir)?"매수 ":"매도 ")+o.lot));
    let ins=[];ev.forEach(e=>{const d=e.data||{};if(e.kind==="in"||e.kind==="add")return ins.push(e);
     const t2=snap(e.at),pb=ins.length?isB((ins[0].data||{}).dir):!isB(d.dir);  /* 청산 기록의 dir 은 닫는 주문 방향(포지션의 반대) */mark(t2,!pb,"청산"+(d.pnl!=null?" "+(d.pnl>0?"+":"")+d.pnl:""));
-    ins.forEach(i=>{const t1=snap(i.at),di=i.data||{};mark(t1,pb,(pb?"매수 ":"매도 ")+(di.lot??""));
-     if(t1!=null&&t2!=null&&t1<t2&&di.price!=null&&d.price!=null&&x.ls.length<40){const l=x.ch.addLineSeries({color:pb?"#3b82f6":"#f23645",lineWidth:1,lineStyle:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});l.setData([{time:t1,value:+di.price},{time:t2,value:+d.price}]);x.ls.push(l)}});ins=[]});
+    const j=ins.findIndex(i=>(i.data||{}).lot===d.lot),hit=j<0?ins.splice(0):ins.splice(j,1);  // 같은 랏의 진입과 짝짓고, 없으면 남은 진입 전부
+    hit.forEach(i=>{const t1=snap(i.at),di=i.data||{};mark(t1,pb,(pb?"매수 ":"매도 ")+(di.lot??""));
+     if(t1!=null&&t2!=null&&t1<t2&&di.price!=null&&d.price!=null&&x.ls.length<40){const l=x.ch.addLineSeries({color:pb?"#3b82f6":"#f23645",lineWidth:1,lineStyle:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});l.setData([{time:t1,value:+di.price},{time:t2,value:+d.price}]);x.ls.push(l)}})});
    x.se.setMarkers(M.sort((a,b)=>a.time-b.time))}
   const lk=JSON.stringify([o.map(o=>[o.dir,o.lot,o.entry,o.sl,o.tp]),po.map(q=>[q.dir,q.lot,q.price,q.sl,q.tp])]);if(x.lk!==lk){x.lk=lk;x.lines.forEach(l=>x.se.removePriceLine(l));x.lines=[];
    o.forEach(o=>{const buy=o.dir==="buy"||o.dir==="B",add=(price,color,title,st)=>price!=null&&x.lines.push(x.se.createPriceLine({price:+price,color,lineWidth:1,lineStyle:st,axisLabelVisible:true,title}));
