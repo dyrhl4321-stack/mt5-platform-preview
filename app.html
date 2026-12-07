@@ -338,7 +338,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 .watch .sec2 h5{margin:0 0 8px;font-size:13px;color:var(--hi)}
 .watch .sec2 li{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--tx)}
 .watch .sec2 li span{color:var(--mute)}
-@media(min-width:1360px){.app{grid-template-columns:240px minmax(0,1fr) 288px}.watch{display:block}.side .mkt{display:none}}
+/* 12-08 오른쪽 "만드는 종목" 칸 뺌 (홈과 같은 틀) */.side .mkt{display:none}
 @media(max-width:1180px){.cols,.hero{grid-template-columns:1fr}.hero .chart{border-left:0;border-top:1px solid var(--rule)}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
@@ -541,7 +541,7 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
 
   <!-- 제작 신청 -->
   <section class="pane" id="p-order">
-    <div class="box hero">
+    <div class="box hero" style="display:none"><!-- 12-08 홈 첫 화면과 겹쳐서 숨김 -->
       <div class="copy">
         <h2>본인 매매 규칙을<br>MT5 자동매매로 만들어 드립니다.</h2>
         <p>매매법이나 강의는 팔지 않습니다. 각자 공부한 규칙을 EA가 그대로 실행해, 뇌동매매가 터지지 않게 합니다.</p>
@@ -737,7 +737,7 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
 
   <!-- 내 EA -->
   <section class="pane" id="p-mine">
-    <p id="mine-go" hidden style="margin:0 0 12px"><a class="btn pt" href="my.html">내 자동매매 보기 · 포지션 · 끄기</a> <a class="btn g" id="mine-admin" href="admin.html" hidden>관리자 · 고객 포지션 보기</a></p>
+    <p id="mine-go" hidden style="margin:0 0 12px"><a class="btn pt" href="my.html">내 자동매매 보기 · 포지션 · 끄기</a> <a class="btn g" id="mine-admin" href="admin.html" hidden>관리자 · 고객 포지션 보기</a> <button class="btn g" type="button" id="mine-out">로그아웃</button></p>
     <div class="box">
       <div class="hd"><b><i class="ti ti-cpu"></i>내 EA</b><span data-mock></span></div>
       <div class="ov"><table class="tb n">
@@ -1084,7 +1084,7 @@ document.querySelectorAll("[data-oauth]").forEach(b=>b.addEventListener("click",
   const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname+"?to=mine"}});
   if(error){m.className="hint err";m.textContent=/not enabled|provider/i.test(error.message)?"이 로그인은 아직 준비 중입니다. 이메일 링크로 받아 주세요.":SEND_ERR.server}
 }));
-$("login-x").addEventListener("click",async()=>{if(sb)await sb.auth.signOut();location.reload()});
+[$("login-x"),$("mine-out")].forEach(b=>b.addEventListener("click",async()=>{if(sb)await sb.auth.signOut();location.reload()}));
 async function initAuth(){
   if(!SUPABASE_URL||!SUPABASE_ANON)return;
   try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js")}catch(e){return}
