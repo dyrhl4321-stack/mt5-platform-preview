@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TST 터틀 시스템 트레이딩</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
 /* 트레이딩뷰 + 밸리 AI 한 방울. 색 값 = 트레이딩뷰 실측(#131722 · #2a2e39 · #d1d4dc · #2962ff · #f23645).
    기본색 = 먹색 #131722 와 옅은 단계, 포인트 = 은은한 초록 #3e6e5c(터틀) — 신청 버튼·AI 표시에만. 차트 봉 색(빨강·파랑)은 그대로. 차트는 트뷰 다크.
@@ -354,6 +354,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
   .grp a.on:before{display:none}
   .top{position:static;height:auto;padding:16px}
   .top .crumb,.top .btn,.search{display:none}
+  .top{position:relative;z-index:6}.top .login .btn{display:inline-flex}.login-p{width:min(300px,calc(100vw - 32px))}  /* 12-07 폰에서 로그인 버튼이 숨어 로그인할 길이 없었다 */
   .body{padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
   .hero .copy{padding:24px 20px}
   .hero h2{font-size:24px}
@@ -379,6 +380,24 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
 .login-p .lm{margin-top:8px;font-size:12.5px;color:var(--dim)}
 .login-p .lm summary{cursor:pointer;margin-bottom:8px}
 p.emp{padding:22px 18px;color:var(--dim)}td.emp{color:var(--dim)}[data-ai][hidden]{display:none}.paybtns .btn[disabled]{opacity:.5;cursor:default}
+/* 12-07 홈(v2-home)과 같은 결: 흰 메뉴 · 먹색 버튼 · Wanted Sans. 초록 포인트 없앰(11-27 "초록 강조색 금지") */
+:root{--bg:#f5f6f8;--rule:#e3e5ea;--soft:#f5f6f8;--side:#fff;--side2:#f5f6f8;--sidetx:#4c505b;--pt:#131722;--pt-soft:#f0f1f4}
+body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Gothic",sans-serif}
+.side{border-right:1px solid var(--rule)}
+.logo{color:var(--hi);border-bottom:0}
+.logo .mark{width:36px;height:36px;border-radius:8px;background:var(--ink);padding:8px 5px}
+.grp h4{color:var(--mute)}
+.grp a i{color:var(--mute)}
+.grp a:hover{color:var(--hi)}
+.grp a.on{background:var(--ink);color:#fff}.grp a.on i{color:#fff}.grp a.on:before{display:none}
+.grp a small{background:#f0f1f4;color:var(--dim)}.grp a.on small{background:#2a2e39;color:#fff}
+.side .acct,.side .ask{border-color:var(--rule)}
+.side .acct:hover,.side .ask a:hover{color:var(--hi)}
+.side .acct .av{background:var(--ink)}
+.side .acct b{color:var(--hi)}.side .acct small,.side .ask h5{color:var(--mute)}
+.side .ask a{color:var(--tx)}.side .ask a.kt i{color:#b89b00}
+.side .mkt{border-color:var(--rule)}.side .mkt b{color:var(--hi)}.side .mkt .u{color:var(--up)}.side .mkt .d{color:var(--dn)}.side .mkt p{color:var(--mute)}
+.btn.pt:hover{background:#2a2e39}
 </style>
 <link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
 </head>
@@ -1031,6 +1050,7 @@ async function tstSaveAS(f){
 function authUI(){
   $("login-b").querySelector("span").textContent=me?"내 계정":"로그인";
   $("login-out").hidden=!!me;$("login-in").hidden=!me;
+  if(!me&&location.hash==="#mine")$("login-p").hidden=false;  // 홈의 [로그인]으로 들어오면 창을 바로 연다
   if(me)$("login-who").textContent=me.email;
   const md_=me?(me.user_metadata||{}):{},nm=md_.name||md_.full_name||md_.nickname||md_.preferred_username||"";
   $("acct-name").textContent=me?(nm||"내 계정"):"로그인";
