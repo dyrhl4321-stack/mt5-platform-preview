@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시장 · TST</title>
+<meta name="description" content="직접 갈고닦은 매매 규칙을 손절과 익절을 정한 자리에서 정확히 내는 MT5 자동매매(EA)로 만들어 드립니다. 매매법은 팔지 않습니다. 데모 1주일 확인 뒤 납품, 오류 AS 무료.">
+<link rel="canonical" href="https://tst-ea.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TST 터틀 시스템 트레이딩">
+<meta property="og:title" content="TST 터틀 시스템 트레이딩 — 본인 매매 규칙을 MT5 자동매매로">
+<meta property="og:description" content="직접 갈고닦은 매매 규칙을 손절과 익절을 정한 자리에서 정확히 내는 MT5 자동매매(EA)로 만들어 드립니다. 매매법은 팔지 않습니다. 데모 1주일 확인 뒤 납품, 오류 AS 무료.">
+<meta property="og:url" content="https://tst-ea.pages.dev/">
+<meta property="og:image" content="https://tst-ea.pages.dev/icon-512.png">
+<script>
+// 예전 첫 화면(지금 app.html) 주소로 들어온 링크를 앱으로 넘긴다: ?from=kmong, 로그인 복귀(?to=mine·code·토큰), #order 같은 앱 화면
+(function(){var q=location.search,h=location.hash;
+if(/[?&](from|to|code|error)=/.test(q)||/^#(order|as|mine|research|share|rank|intv|board|form)$/.test(h)||/access_token=|error=/.test(h))location.replace('app.html'+q+h)})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#fff; --line:#e3e5ea; --line2:#eef0f3;
+  --ink:#131722; --sub:#4c505b; --mute:#868a95;
+  --up:#f23645; --dn:#2962ff; --chart:#131722;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100dvh}
+.app > div{min-width:0}
+
+/* 왼쪽 메뉴 */
+.side{background:var(--panel);border-right:1px solid var(--line);position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:18px 12px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.logo .mark{width:36px;height:36px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.logo .mark svg{width:26px;height:20px}
+.logo b{font-size:17px;font-weight:800;letter-spacing:-.01em;display:block;line-height:1.1}
+.logo small{font-size:11.5px;color:var(--mute)}
+.grp{font-size:12px;color:var(--mute);padding:14px 10px 6px;font-weight:600}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;font-size:14.5px;color:var(--sub);font-weight:500}
+.nav a i{font-size:18px;color:var(--mute)}
+.nav a:hover{background:var(--bg);color:var(--ink)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a.on i{color:#fff}
+.nav a em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--mute);font-weight:600}
+.side .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.side .foot a{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub);padding:6px 10px}
+.side .foot a i{font-size:17px}
+
+/* 위 띠 */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;height:52px;padding:0 20px 0 0}
+.tape{flex:1;min-width:0;height:52px;overflow:hidden}
+.top .act{display:flex;gap:8px;padding-left:14px;border-left:1px solid var(--line);height:32px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:6px;font-size:14.5px;font-weight:650;white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.s{height:32px;padding:0 12px;font-size:13.5px}
+.btn.k{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.k:hover{background:#2a2e39}
+.btn:active{transform:translateY(1px)}
+
+main{padding:28px 32px 60px;max-width:1320px;width:100%}
+.sec{margin-top:44px}
+.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}
+.head h2{font-size:21px;font-weight:750;letter-spacing:-.015em}
+.head p{font-size:14px;color:var(--mute)}
+.head a{font-size:13.5px;color:var(--sub);display:flex;align-items:center;gap:3px}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:stretch}
+.hero .txt{padding:22px 4px 8px}
+.mk{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.mk span{font-size:12.5px;font-weight:600;color:var(--sub);border:1px solid var(--line);background:#fff;padding:3px 9px;border-radius:4px}
+.seg{display:inline-grid;grid-template-columns:repeat(3,auto);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px;margin-bottom:18px}
+.seg button{font:inherit;font-size:14px;font-weight:650;color:var(--mute);background:none;border:0;border-radius:6px;padding:6px 18px;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:not(.on):hover{color:var(--ink)}
+.who{font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.hero h1{font-size:40px;line-height:1.25;font-weight:800;letter-spacing:-.025em}
+.hero .lead{font-size:16.5px;color:var(--sub);margin-top:16px;max-width:30em}
+.hero .cta{display:flex;gap:8px;margin-top:26px}
+.hero .cta .btn{height:46px;padding:0 20px;font-size:15.5px}
+.facts{margin-top:30px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+.facts div{padding:14px 12px 0 0}
+.facts b{display:block;font-size:15px;font-weight:700}
+.facts span{font-size:13px;color:var(--mute)}
+
+.term{background:var(--chart);border-radius:8px;overflow:hidden;position:relative;min-height:470px;border:1px solid #2a2e39}
+.term .bar{height:36px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #2a2e39;color:#b2b5be;font-size:12.5px}
+.term .bar i{font-size:15px}
+.term .bar .dot{width:7px;height:7px;border-radius:50%;background:#089981;margin-left:auto}
+.term .chart{position:absolute;inset:36px 0 0 0}
+.term.demo{min-height:0;align-self:center}.term .bar .ex{margin-left:auto;font-size:11.5px;color:#8a93a6;border:1px solid #363a45;border-radius:4px;padding:1px 7px}.term .pd{position:relative;width:100%;aspect-ratio:1280/800;overflow:hidden;background:#fff}.term .pd iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.rule{position:absolute;right:14px;bottom:14px;width:286px;background:rgba(19,23,34,.94);border:1px solid #363a45;border-radius:8px;color:#d1d4dc;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.rule h4{font-size:13px;font-weight:700;padding:10px 12px;border-bottom:1px solid #2a2e39;display:flex;align-items:center;gap:6px;color:#fff}
+.rule h4 small{margin-left:auto;font-weight:500;color:#787b86;font-size:11.5px}
+.rule dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;padding:10px 12px;border-bottom:1px solid #2a2e39}
+.rule dt{color:#787b86}
+.rule dd{text-align:right;color:#fff;font-weight:600}
+.rule ul{list-style:none;padding:8px 12px 10px}
+.rule li{display:grid;grid-template-columns:42px 1fr auto;gap:6px;padding:3px 0;font-size:12.5px}
+.rule li span:first-child{color:#787b86}
+.rule li b{font-weight:600}
+.rule li.u b:last-child{color:var(--up)}
+.rule li.m b:last-child{color:#b2b5be}
+
+/* 과정 */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.flow > div{padding:18px 18px 20px;border-right:1px solid var(--line2);position:relative}
+.flow > div:last-child{border-right:0}
+.flow .n{font-size:12px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:8px}
+.flow .n::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px)}
+.flow i{font-size:22px;margin:12px 0 8px;display:block}
+.flow b{font-size:16px;font-weight:700;display:block}
+.flow p{font-size:13.5px;color:var(--sub);margin-top:4px}
+.flow .got{margin-top:12px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line2);padding-top:10px}
+
+/* 시장 */
+.mkt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.box .bh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2);font-size:14px;font-weight:700}
+.box .bh i{font-size:17px;color:var(--mute)}
+.box .bh small{margin-left:auto;font-size:12.5px;color:var(--mute);font-weight:500}
+.tabs{display:flex;gap:2px;padding:10px 16px 0}
+.tabs span{font-size:13px;font-weight:600;color:var(--mute);padding:6px 10px;border-bottom:2px solid transparent}
+.tabs span.on{color:var(--ink);border-color:var(--ink)}
+.tabs span em{font-style:normal;color:var(--mute);font-weight:500;margin-left:3px}
+.post{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;padding:16px}
+.post img{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
+.post .meta{font-size:12.5px;color:var(--mute)}
+.post h3{font-size:19px;font-weight:750;letter-spacing:-.015em;margin:4px 0 8px;line-height:1.35}
+.post p{font-size:14px;color:var(--sub)}
+.lv{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.lv td{padding:6px 0;border-top:1px solid var(--line2)}
+.lv td:last-child{text-align:right;font-weight:700}
+.lv tr.now td{color:var(--up)}
+.ov{height:440px}
+
+.nb{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+.nb i{font-size:16px;align-self:center}
+.nb b{font-weight:700}
+.nb span{color:var(--sub)}
+.view{display:flex;flex-direction:column}
+.shot{display:block;position:relative;margin:14px 16px 0;border-radius:6px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1834/640;background:#0f0f0f}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.shot .tf{position:absolute;left:10px;top:10px;background:rgba(19,23,34,.85);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}
+.vb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;padding:16px 16px 18px;align-items:start}
+.vb h3{font-size:19px;font-weight:750;letter-spacing:-.015em;line-height:1.35;margin-bottom:6px}
+.vb p{font-size:14px;color:var(--sub)}
+.tagrow{display:flex;gap:6px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.tagrow span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--sub);border:1px solid var(--line);padding:2px 8px;border-radius:4px}
+.tagrow a{margin-left:auto;font-size:13.5px;font-weight:650;display:inline-flex;align-items:center;gap:4px}
+.vb .lv{margin-top:0}
+.vb .lv tr:first-child td{border-top:0}
+/* 칼럼 */
+.cols{background:#fff;border:1px solid var(--line);border-radius:8px}
+.cols a{display:grid;grid-template-columns:56px 1fr auto 24px;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--line2)}
+.cols a:first-child{border-top:0}
+.cols a:hover{background:#fafbfc}
+.cols .no{font-size:13px;color:var(--mute);font-weight:600}
+.cols b{font-size:15.5px;font-weight:650}
+.cols .tg{font-size:12.5px;color:var(--sub);border:1px solid var(--line);padding:1px 8px;border-radius:4px}
+.cols a i{color:var(--mute)}
+
+/* 플랜 */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.plan{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+.plan.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),0 14px 30px -18px rgba(19,23,34,.35)}
+/* 플랜 카드: 기본은 셋 다 같게, 마우스·포커스·터치 때만 강조 (대표 12-03 "약간 확대되면서 강조") */
+.plan{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.plan:focus-within,.plan:active{border-color:var(--ink)}
+.plan:focus-within .btn,.plan:active .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (hover:hover){.plan:hover{border-color:var(--ink);transform:scale(1.015);box-shadow:0 14px 30px -18px rgba(19,23,34,.35);position:relative;z-index:1}.plan:hover .btn{background:var(--ink);border-color:var(--ink);color:#fff}}
+@media (prefers-reduced-motion:reduce){.plan,.plan:hover{transform:none;transition:none}}
+.plan .ph{display:flex;align-items:center;gap:8px}
+.plan h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.plan .pt{font-size:12px;font-weight:700;background:var(--ink);color:#fff;padding:2px 8px;border-radius:4px}
+.plan .who{font-size:13.5px;color:var(--mute);margin-top:2px}
+.plan .one{font-size:15px;color:var(--ink);font-weight:600;margin-top:12px;min-height:48px}
+.plan .price{border-top:1px solid var(--line2);margin-top:14px;padding-top:14px}
+.plan .price b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.plan .price span{font-size:12.5px;color:var(--mute)}
+.plan .btn{margin-top:16px;justify-content:center;height:42px}
+.plan ul{list-style:none;margin-top:18px;border-top:1px solid var(--line2);padding-top:6px}
+.plan li{display:flex;align-items:flex-start;gap:6px;font-size:13.5px;padding:7px 0}
+.plan li i{font-size:16px;color:var(--ink);margin-top:2px}
+.plan li b{font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 5px;height:20px;line-height:18px;align-self:center;white-space:nowrap;justify-self:start;order:0}
+.plan li.off{color:#b4b7bf}
+.plan li.off i.no{color:#c9ccd3}
+.pn{font-size:12.5px;color:var(--mute);margin-top:12px}
+/* 만든 이유 */
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px}
+.why h2{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.why .p{font-size:15px;color:var(--sub)}
+.why .p p+p{margin-top:12px}
+.why .rows{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
+.why .rows div{padding:12px 12px 0 0;font-size:13.5px;color:var(--sub)}
+.why .rows b{display:block;color:var(--ink);font-size:14.5px}
+
+footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+
+@media (max-width:1100px){.hero,.mkt,.why{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}}
+@media (max-width:760px){.vb{grid-template-columns:1fr}.nb span{display:block}.app{grid-template-columns:minmax(0,1fr)}.side{display:none}main{padding:20px 16px 48px}.hero h1{font-size:30px}.flow{grid-template-columns:1fr}.post{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.top .act .btn:first-child{display:none}}
+.mnav{display:none}
+@media (max-width:760px){
+.mnav{display:block;background:#fff;border-bottom:1px solid var(--line)}
+.mnav .row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.mnav .logo{padding:0}
+.mnav .ask{display:flex;gap:6px}
+.mnav .ask a{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--ink);font-size:19px}
+.mnav .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
+.mnav .tabs::-webkit-scrollbar{display:none}
+.mnav .tabs a{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:6px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}
+.mnav .tabs a i{font-size:16px}
+.mnav .tabs a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 폰 폭 */
+.top{padding:0 12px 0 0;height:46px}.tape{height:46px}.top .act{padding-left:10px}
+.head{gap:12px}.head h2{font-size:19px}.head p{font-size:13px}.head a{flex:none}
+.sec{margin-top:36px}
+.seg{display:grid;width:100%}.seg button{padding:7px 0}
+.hero{gap:20px}.hero .txt{padding:6px 0 0}.hero h1{font-size:28px}.hero .lead{font-size:15px;margin-top:12px}
+.hero .cta{flex-wrap:wrap;margin-top:20px}.hero .cta .btn{flex:1 1 auto;justify-content:center;height:44px;font-size:15px}
+.facts{margin-top:20px}.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2)}.facts b{font-size:14px}
+.term{min-height:0;display:flex;flex-direction:column}.term .chart{position:relative;inset:auto;height:300px}
+.rule{position:static;width:auto;border:0;border-top:1px solid #2a2e39;border-radius:0;box-shadow:none;background:var(--chart)}
+.flow > div{border-right:0;border-bottom:1px solid var(--line2);display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:14px 16px}
+.flow > div:last-child{border-bottom:0}
+.flow .n{grid-column:1/-1}.flow .n::after{display:none}
+.flow i{grid-row:2/5;margin:4px 0 0;font-size:22px}.flow b{font-size:15px}.flow p{margin-top:2px}.flow .got{margin-top:8px;padding-top:8px}
+.plans{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.plans::-webkit-scrollbar{display:none}
+.plan{scroll-snap-align:center;padding:18px}.plan .one{min-height:0}.plan h3{font-size:21px}
+.ov{height:400px}
+.shot{margin:12px 12px 0}.vb{padding:14px 12px 16px;gap:14px}.vb h3{font-size:17px}
+.box .bh{padding:11px 12px}.tabs{padding:8px 12px 0;overflow-x:auto;scrollbar-width:none}.tabs span{flex:none;padding:6px 8px}
+.cols a{grid-template-columns:40px minmax(0,1fr) auto;gap:10px;padding:12px 14px}.cols a i{display:none}.cols b{font-size:14.5px}
+.why{padding:20px;gap:16px}.why h2{font-size:21px}.why .p{font-size:14.5px}.why .rows{grid-template-columns:1fr}.why .rows div{padding:10px 0 0}
+}
+.cols a.more b{font-size:13.5px;font-weight:500;color:var(--sub)}
+
+/* 플랜 카드 효과 (12-03 대표 "구독화면 카드식으로 · 이쁘게 샤샤샥 마우스클릭하면 확대되고 더 좋은플랜일수록 멋있게 · 이팩트도") — 좋은 플랜일수록 진하게 */
+@keyframes pin{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(19,23,34,.45),0 30px 60px -24px rgba(19,23,34,.5)}100%{box-shadow:0 0 0 14px rgba(19,23,34,0),0 30px 60px -24px rgba(19,23,34,.5)}}
+@keyframes sheen{0%{opacity:1;transform:translateX(-120%) skewX(-18deg)}88%{opacity:1}100%{opacity:0;transform:translateX(320%) skewX(-18deg)}}
+.plans>.plan{position:relative;overflow:hidden;cursor:pointer;animation:pin .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s cubic-bezier(.22,1,.36,1),border-color .2s,opacity .3s,filter .3s}
+.plans>.plan:nth-child(2){animation-delay:.08s;border-color:#9aa0ab}
+.plans>.plan:nth-child(3){animation-delay:.16s;border:2px solid var(--ink);box-shadow:0 18px 40px -26px rgba(19,23,34,.55)}
+.plans>.plan:nth-child(2):before,.plans>.plan:nth-child(3):before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ink);z-index:2}
+.plans>.plan:nth-child(3):before{height:5px;background:linear-gradient(90deg,var(--ink),#5d6371,var(--ink));background-size:200% 100%;animation:bar 3s linear infinite}
+@keyframes bar{to{background-position:-200% 0}}
+.plans>.plan:after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%) skewX(-18deg);opacity:0;pointer-events:none;z-index:3}
+.plans>.plan:nth-child(3):after{animation:sheen 1.4s .9s ease-in-out both}
+.plans>.plan.sel:after{animation:sheen .9s ease-in-out both}
+@media (hover:hover) and (min-width:700px){
+ .plans>.plan:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 22px 44px -26px rgba(19,23,34,.45);z-index:1}
+ .plans>.plan:nth-child(2):hover{transform:translateY(-5px) scale(1.03)}
+ .plans>.plan:nth-child(3):hover{transform:translateY(-6px) scale(1.035);box-shadow:0 28px 56px -24px rgba(19,23,34,.55)}}
+@media (min-width:700px){
+ .plans>.plan.sel,.plans>.plan.sel:hover{transform:translateY(-6px) scale(1.04);z-index:2}}
+.plans>.plan.sel{border-color:var(--ink);box-shadow:0 30px 60px -24px rgba(19,23,34,.5)}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.plans>.plan.sel{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),var(--ink) 0deg,#c3c7cf 70deg,var(--ink) 140deg,var(--ink) 220deg,#c3c7cf 290deg,var(--ink) 360deg) border-box;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,ring 1.1s .2s ease-out both,spin 3.2s linear infinite}
+.plans>.plan:nth-child(3).sel{border-width:3px;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,ring 1.1s .2s ease-out both,spin 2.2s linear infinite}
+.plans>.plan.sel:before{content:"선택한 플랜";left:auto;right:14px;top:14px;height:auto;padding:3px 9px;border-radius:4px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;line-height:1.5;animation:tag .35s .15s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes tag{from{opacity:0;transform:translateY(-6px) scale(.8)}to{opacity:1;transform:none}}
+@media (max-width:699px){.plans>.plan.sel,.plans>.plan:nth-child(3).sel{animation:ring 1.1s .2s ease-out both,spin 3s linear infinite}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:translateY(-7px) scale(1.05)}100%{transform:translateY(-6px) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.plans>.plan,.plans>.plan:hover,.plans>.plan.sel{animation:none!important;transform:none!important;transition:none}.plans>.plan:after{display:none}}
+
+/* 플랜 등급 색 (대표 12-03 "백테는 은색 글로우 테두리 · 올인원은 황금 테두리") */
+@keyframes metal{to{background-position:0 0,200% 0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--glow),0 0 0 0 transparent,0 30px 60px -24px rgba(19,23,34,.4)}100%{box-shadow:0 0 0 16px transparent,0 0 48px -6px var(--glow),0 30px 60px -24px rgba(19,23,34,.4)}}
+.plans>.plan{--b1:var(--ink);--b2:#c3c7cf;--glow:rgba(19,23,34,.4);--in:linear-gradient(#fff,#fff)}
+.plans>.plan:nth-child(2){--b1:#7d8491;--b2:#f7f8fa;--glow:rgba(150,160,180,.75);border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#eef0f4,#8f96a3 22%,#ffffff 40%,#a3a9b5 60%,#e6e9ee 80%,#8f96a3) border-box;background-size:100% 100%,200% 100%;box-shadow:0 0 0 4px rgba(175,183,198,.16),0 0 28px -4px rgba(160,170,190,.55),0 16px 40px -20px rgba(110,120,140,.5);animation:pin .6s .08s cubic-bezier(.2,.8,.2,1) both,metal 5s linear infinite}
+.plans>.plan:nth-child(3){--b1:#a8761f;--b2:#ffe9a3;--glow:rgba(214,163,42,.7);--in:linear-gradient(180deg,#fffaeb,#fff 150px);border:2px solid transparent;background:var(--in) padding-box,linear-gradient(110deg,#fff3c2,#c48f22 20%,#ffe28a 38%,#9c6b14 58%,#f7d36b 78%,#c48f22) border-box;background-size:100% 100%,200% 100%;box-shadow:0 0 0 4px rgba(226,180,60,.14),0 0 34px -4px rgba(222,170,50,.5),0 20px 48px -20px rgba(160,110,20,.5);animation:pin .6s .16s cubic-bezier(.2,.8,.2,1) both,metal 3.5s linear infinite}
+.plans>.plan:nth-child(2):before{background:linear-gradient(90deg,#8f96a3,#ffffff,#8f96a3);background-size:200% 100%;animation:bar 3s linear infinite}
+.plans>.plan:nth-child(3):before{height:5px;background:linear-gradient(90deg,#9c6b14,#ffe28a,#c48f22,#fff3c2,#9c6b14);background-size:200% 100%}
+.plans>.plan:nth-child(3):after{background:linear-gradient(90deg,transparent,rgba(255,236,170,.85),transparent)}
+.plans>.plan.sel{border-color:transparent;background:var(--in) padding-box,conic-gradient(from var(--ang),var(--b1) 0deg,var(--b2) 70deg,var(--b1) 140deg,var(--b1) 220deg,var(--b2) 290deg,var(--b1) 360deg) border-box;background-size:100% 100%,100% 100%}
+.plans>.plan:nth-child(3).sel:before{background:linear-gradient(135deg,#ffe28a,#c48f22);color:#2b1d02}
+.plans>.plan:nth-child(2).sel:before{background:linear-gradient(135deg,#f4f6f9,#9aa1ad);color:#131722}
+.plans>.plan:nth-child(2).sel{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,ring 1.1s .2s ease-out both,spin 3.2s linear infinite}
+@media (max-width:699px){.plans>.plan:nth-child(2).sel{animation:ring 1.1s .2s ease-out both,spin 3s linear infinite}}
+@media (prefers-reduced-motion:reduce){.plans>.plan:nth-child(2),.plans>.plan:nth-child(3){animation:none!important}}
+
+/* 12-04 다듬기: 테두리·그림자·마우스 반응 · 칼럼 썸네일 카드 · 시장 대시보드 · 폰 아래 신청 버튼 */
+:root{--y:#f5c518;--sh:0 1px 2px rgba(19,23,34,.04),0 1px 1px rgba(19,23,34,.02)}
+.box,.flow,.why,.cols,.plan,.nb{box-shadow:var(--sh)}
+.btn{transition:background .15s,border-color .15s,color .15s}.btn:not(.k):hover{border-color:#b9bdc6;background:#fafbfc}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.nav a{transition:background .15s,color .15s}
+.head h2{display:flex;align-items:center;gap:8px}.head h2:before{content:"";width:4px;height:18px;background:var(--ink);border-radius:1px}
+.head p{margin-top:2px}.head a{border:1px solid var(--line);background:#fff;border-radius:6px;height:32px;padding:0 10px 0 12px;font-weight:600;transition:border-color .15s}.head a:hover{border-color:#b9bdc6;color:var(--ink)}
+.head .ha{display:flex;gap:6px}
+.hero h1{text-wrap:balance}.facts b{font-variant-numeric:tabular-nums}
+.flow > div{transition:background .2s}.flow > div:hover{background:#fafbfc}
+.flow i{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:20px}
+.shot img{transition:transform .5s cubic-bezier(.22,1,.36,1)}.shot:hover img{transform:scale(1.02)}
+.lv td:last-child{font-variant-numeric:tabular-nums}
+/* 칼럼 카드 (columns.html 과 같은 썸네일) */
+.ccards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:#b9bdc6;box-shadow:0 10px 24px -16px rgba(19,23,34,.35);transform:translateY(-2px)}
+.th{position:relative;aspect-ratio:16/9;background:linear-gradient(#e9ebef 1px,transparent 1px) 0 0/100% 20px,linear-gradient(90deg,#e9ebef 1px,transparent 1px) 0 0/20px 100%;background-color:#f7f8fa;border-bottom:1px solid var(--line);overflow:hidden}
+.th svg{position:absolute;right:0;top:0;width:66%;height:100%}
+.th .no{position:absolute;left:14px;top:10px;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.th .no small{display:block;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:0}
+.th .kw{position:absolute;left:12px;bottom:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}.th .kw:before{content:"";display:inline-block;width:6px;height:6px;background:var(--y);border-radius:1px;margin-right:6px;vertical-align:1px}
+.card .cb{padding:12px 14px 14px;display:grid;gap:4px}.card small{font-size:12.5px;color:var(--mute)}.card b{font-size:15.5px;line-height:1.4;font-weight:700;letter-spacing:-.01em}.card p{font-size:13.5px;line-height:1.55;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmore{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px}.cmore a{font-weight:650;color:var(--ink);display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+/* 시장 대시보드 */
+.dash{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+.wg{height:460px;position:relative}
+.wg iframe{width:100%;height:100%;border:0;display:block}
+.knl{height:100%;overflow:auto;list-style:none;margin:0;padding:0}.knl a{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 14px;border-bottom:1px solid var(--rule,#eceef2);color:inherit;text-decoration:none;font-size:14px;line-height:1.45}.knl a:hover{background:#f7f8fa}.knl b{font-size:11.5px;font-weight:600;color:var(--mute)}.knl time{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:560px){.knl a{grid-template-columns:minmax(0,1fr) auto}.knl b{display:none}}
+.wg .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;background:repeating-linear-gradient(180deg,#fff 0 52px,#f7f8fa 52px 53px)}
+.ext{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin-top:10px}
+/* 폰: 아래에 늘 보이는 신청 버튼 */
+.fcta{display:none}
+@media (max-width:1100px){.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}.dash{grid-template-columns:1fr}}
+@media (max-width:760px){
+ .ccards{gap:10px}.card .cb{padding:10px 11px 12px}.card b{font-size:14.5px}.card p{display:none}.th .no{font-size:24px;left:10px;top:8px}
+ .head{align-items:flex-start;flex-direction:column}.head .ha{align-self:stretch}.head a{flex:1;justify-content:center}
+ .wg{height:420px}
+ .fcta{display:flex;position:fixed;left:12px;right:100px;bottom:12px;z-index:20;gap:8px;transform:translateY(140%);transition:transform .3s cubic-bezier(.22,1,.36,1)}.fcta.on{transform:none}
+ .fcta .btn{flex:1;justify-content:center;height:48px;font-size:15px;box-shadow:0 10px 24px -10px rgba(19,23,34,.5)}.fcta .btn:not(.k){flex:0 0 auto}
+ footer{padding-bottom:72px}
+}
+</style>
+<link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <a class="logo" href="./"><span class="mark"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg></span><span><b>TST</b><small>터틀 시스템 트레이딩</small></span></a>
+  <nav class="nav">
+    <a href="./"><i class="ti ti-layout-dashboard"></i>홈</a>
+    <div class="grp">자동매매</div>
+    <a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a>
+    <a href="plans.html"><i class="ti ti-chart-candle"></i>백테</a>
+    <a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a>
+    <a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="files.html"><i class="ti ti-download"></i>자료실</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a>
+    <a href="app.html#as"><i class="ti ti-tool"></i>AS 신청</a>
+    <div class="grp">연구</div>
+    <a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점 공유<em>1</em></a>
+    <a href="columns.html"><i class="ti ti-notebook"></i>칼럼<em>11</em></a>
+    <a class="on" href="market.html"><i class="ti ti-world"></i>시장</a>
+    <a href="about.html"><i class="ti ti-flag"></i>만든 이유</a>
+    <div class="grp">커뮤니티</div>
+    <a href="app.html#board"><i class="ti ti-messages"></i>규칙 이야기<em>준비 중</em></a>
+  </nav>
+  <div class="foot">
+    <a href="https://pf.kakao.com/_qnbeX/chat" target="_blank" rel="noopener"><i class="ti ti-message-circle"></i>카카오톡 문의</a>
+    <a href="https://t.me/turtle_system_ea_bot" target="_blank" rel="noopener"><i class="ti ti-brand-telegram"></i>텔레그램 문의</a>
+  </div>
+</aside>
+
+<div>
+<nav class="mnav" aria-label="메뉴">
+  <div class="row"><a class="logo" href="./"><span class="mark"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg></span><span><b>TST</b><small>터틀 시스템 트레이딩</small></span></a><div class="ask"><a href="https://pf.kakao.com/_qnbeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 문의"><i class="ti ti-message-circle"></i></a><a href="https://t.me/turtle_system_ea_bot" target="_blank" rel="noopener" aria-label="텔레그램 문의"><i class="ti ti-brand-telegram"></i></a></div></div>
+  <div class="tabs"><a href="./"><i class="ti ti-layout-dashboard"></i>홈</a><a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a><a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a><a href="columns.html"><i class="ti ti-notebook"></i>칼럼</a><a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점</a><a class="on" href="market.html"><i class="ti ti-world"></i>시장</a><a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="files.html"><i class="ti ti-download"></i>자료실</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a><a href="app.html#as"><i class="ti ti-tool"></i>AS</a></div>
+</nav>
+<div class="top">
+  <div class="tape">
+    <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+    <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[{"proName":"FOREXCOM:NSXUSD","title":"나스닥 100"},{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"FX:USDJPY","title":"USD/JPY"},{"proName":"FX:GBPUSD","title":"GBP/USD"},{"proName":"OANDA:XAUUSD","title":"금"},{"proName":"TVC:USOIL","title":"WTI"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"compact","colorTheme":"light","locale":"kr"}
+    </script></div>
+  </div>
+  <div class="act"><a class="btn s k" href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a><a class="btn s" href="app.html#as"><i class="ti ti-tool"></i>AS 신청</a><a class="btn s" id="hd-me" href="app.html#mine"><i class="ti ti-user"></i>로그인</a></div>
+</div>
+
+<main>
+<section class="sec">
+  <div class="head"><div><h2>TST 관점 공유</h2><p>TST가 차트를 어떻게 보고 있는지 나눕니다.</p></div><a href="columns.html#m1">전체 보기<i class="ti ti-chevron-right"></i></a></div>
+  <div class="nb"><i class="ti ti-alert-circle"></i><b>매수·매도 신호가 아닙니다. 투자 권유가 아닙니다.</b><span>어느 쪽이 확률이 조금 더 높은지에 대한 관점일 뿐이고, 들어갈지와 어디서 나올지는 각자의 규칙으로 정하셔야 합니다.</span></div>
+  <div class="mkt">
+    <article class="box view">
+      <div class="bh"><i class="ti ti-eye"></i>TST 관점<small>12월 2일</small></div>
+      <div class="tabs"><span class="on">FX<em>1</em></span><span>지수<em>0</em></span><span>원자재<em>0</em></span><span>미국 우량주<em>0</em></span></div>
+      <a class="shot" href="columns.html#m1"><img src="img/eurusd-20261202-w.jpg" alt="EURUSD 주봉 차트"><span class="tf">EURUSD · 주봉</span></a>
+      <div class="vb">
+        <div>
+          <h3>매물대 상단과 0.66이 겹치는 자리</h3>
+          <p>주봉 돌파봉 매물대 상단과 피보 0.66이 겹칩니다. 쉽게 뚫리기보다 이 자리와 위 꼬리 매물대 사이에서 오갈 가능성을 조금 더 높게 봅니다.</p>
+          <div class="tagrow"><span><i class="ti ti-info-circle"></i>신호 아님</span><span><i class="ti ti-info-circle"></i>투자 권유 아님</span><a href="columns.html#m1">읽기<i class="ti ti-arrow-right"></i></a></div>
+        </div>
+        <table class="lv">
+          <tr><td>위 꼬리 매물대</td><td>1.18~1.21</td></tr>
+          <tr class="now"><td>지금</td><td>1.0866</td></tr>
+          <tr><td>피보 0.66</td><td>1.08253</td></tr>
+          <tr><td>박스 하단</td><td>1.04 부근</td></tr>
+        </table>
+      </div>
+    </article>
+    <div class="box">
+      <div class="bh"><i class="ti ti-world"></i>오늘 시장<small>트레이딩뷰 제공</small></div>
+      <div class="ov">
+        <div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+        {"colorTheme":"light","dateRange":"1D","showChart":true,"locale":"kr","isTransparent":true,"showSymbolLogo":true,"showFloatingTooltip":false,"width":"100%","height":"100%","plotLineColorGrowing":"#f23645","plotLineColorFalling":"#2962ff","gridLineColor":"rgba(0,0,0,0)","scaleFontColor":"#868a95","belowLineFillColorGrowing":"rgba(242,54,69,0.08)","belowLineFillColorFalling":"rgba(41,98,255,0.08)","belowLineFillColorGrowingBottom":"rgba(242,54,69,0)","belowLineFillColorFallingBottom":"rgba(41,98,255,0)","symbolActiveColor":"rgba(19,23,34,0.05)",
+        "tabs":[{"title":"지수","symbols":[{"s":"FOREXCOM:NSXUSD","d":"나스닥 100"},{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"FOREXCOM:DJI","d":"다우"}]},{"title":"FX","symbols":[{"s":"FX:EURUSD","d":"EUR/USD"},{"s":"FX:USDJPY","d":"USD/JPY"},{"s":"FX:GBPUSD","d":"GBP/USD"}]},{"title":"원자재","symbols":[{"s":"OANDA:XAUUSD","d":"금"},{"s":"TVC:USOIL","d":"WTI"}]},{"title":"미국 우량주","symbols":[{"s":"NASDAQ:AAPL","d":"애플"},{"s":"NASDAQ:MSFT","d":"마이크로소프트"},{"s":"NASDAQ:NVDA","d":"엔비디아"},{"s":"NASDAQ:AMZN","d":"아마존"}]}]}
+        </script></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="market">
+  <div class="head"><div><h2>시장</h2><p>뉴스와 경제 일정을 한곳에서 봅니다.</p></div></div>
+  <div class="dash">
+    <div class="box"><div class="bh"><i class="ti ti-news"></i>시장 뉴스<small id="knsrc">트레이딩뷰 제공</small></div>
+      <div class="wg" id="knews" data-src="embed-widget-timeline.js"><div class="ld">뉴스를 불러오는 중입니다</div><template>{"feedMode":"all_symbols","isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"light","locale":"kr"}</template></div></div>
+    <div class="box"><div class="bh"><i class="ti ti-calendar-event"></i>경제 캘린더<small><a href="https://kr.investing.com/economic-calendar/" target="_blank" rel="noopener nofollow">Investing.com 제공</a> · 서울 시각</small></div>
+      <div class="wg" id="kcal"><div class="ld">일정을 불러오는 중입니다</div></div></div>
+  </div>
+  <p class="ext"><i class="ti ti-info-circle"></i>외부 데이터입니다. TST의 매수·매도 권유가 아닙니다.</p>
+</section>
+
+<footer>TST 터틀 시스템 트레이딩 · 매매 방식이나 종목을 추천하지 않으며, 수익을 보장하지 않습니다. 해외선물·CFD·FX는 원금보다 더 잃을 수 있습니다. TST 관점은 매수·매도 신호가 아니며 투자 권유가 아닙니다. 시세와 차트는 트레이딩뷰 제공입니다.</footer>
+</main>
+</div>
+</div>
+<div class="fcta"><a class="btn k" href="app.html#order">내 규칙으로 만들기<i class="ti ti-arrow-right"></i></a></div>
+<script>
+const P={
+make:{w:'규칙이 이미 확실한 분',t:'본인 매매 규칙을<br>MT5 자동매매로<br>만들어 드립니다',l:'매매법은 팔지 않습니다. 직접 갈고닦은 규칙을 손절과 익절을 정한 자리에서 정확히 내는 기계로 만들어 드립니다.',c:'내 규칙으로 만들기',f:[['데모 1주일','돌려 보고 납품'],['오류 AS','기간·횟수 제한 없음'],['설치 프로그램','파일 하나로 MT5까지 자동']]},
+bt:{w:'돈을 걸기 전에 먼저 보고 싶은 분',t:'만들기 전에<br>내 규칙부터<br>지난 차트로 돌려 봅니다',l:'가장 길게 연속으로 진 횟수, 잔고가 가장 많이 줄었던 때, 비용까지 보고서로 드립니다. 백테 결과를 보고 제작을 취소하시면 백테 비용만 받고, 제작비는 받지 않습니다.',c:'백테 상담 신청',f:[['백테 보고서','연패·낙폭·비용'],['만드는 사람의 첨언','위험한 점만 짚음'],['3가지 비교','값만 바꿔 나란히']]},
+all:{w:'처음이라 혼자 하기 어려운 분',t:'처음이라도<br>TST가 옆에서<br>같이 관리합니다',l:'규칙 정리부터 백테, 제작, 폰 알림까지 맡기시면 됩니다. TST가 포지션과 연결 상태를 같이 지켜보고, 설정 변경은 준비해 드리면 폰에서 적용만 누르시면 됩니다.',c:'올인원 상담 신청',f:[['데모 4주','매주 점검표'],['TST가 같이 지켜봄','포지션·연결 상태'],['설정은 TST가 준비','적용은 본인이 폰에서']]}};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));
+  const d=P[b.dataset.k];
+  document.getElementById('h-who').textContent=d.w;
+  document.getElementById('h-t').innerHTML=d.t;
+  document.getElementById('h-l').textContent=d.l;
+  document.getElementById('h-c').firstChild.textContent=d.c;
+  document.getElementById('h-f').innerHTML=d.f.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('');
+});
+</script>
+<script>
+// 로그인돼 있으면 '로그인' 대신 '내 자동매매' (12-03 대표 "로그인해놨는데 본 홈페이지에서 로그인 표시 또 뜸"). supabase-js 없이 저장된 세션만 본다.
+(function(){try{var t=JSON.parse(localStorage.getItem("sb-tvmkfqmdpudtijxpejmc-auth-token")||"null");
+if(!t||!(t.refresh_token||t.expires_at*1000>Date.now()))return;var a=document.getElementById("hd-me");if(!a)return;
+var e=(t.user&&t.user.email)||"";a.href="my.html";a.innerHTML='<i class="ti ti-cpu"></i>내 자동매매';if(e)a.title=e;
+// 관리자면 '관리자' 버튼 (12-03 대표 "관리자로 이미 로그인됐으니까 관리자화면으로 바로 가기 위한 버튼"). 권한은 서버 is_admin 이 정함
+// 만료된 세션도 라이브러리가 새로 받아 확인한다 (12-03 대표 "관리자화면안뜨잖아")
+function addAdm(){if(document.getElementById("hd-adm"))return;var b=document.createElement("a");b.id="hd-adm";b.className="btn s";b.href="admin.html";b.innerHTML='<i class="ti ti-shield-lock"></i>관리자';a.parentNode.insertBefore(b,a);
+ var m=document.querySelector('.side a[href="install.html"]')||document.querySelector('a[href="install.html"]');if(m){var l=document.createElement("a");l.id="sd-adm";l.href="admin.html";l.innerHTML='<i class="ti ti-shield-lock"></i>관리자';m.parentNode.insertBefore(l,m.nextSibling)}}
+function noAdm(){["hd-adm","sd-adm"].forEach(function(i){var x=document.getElementById(i);if(x)x.remove()})}
+// 한 번 관리자로 확인되면 기억해 두고 바로 띄운다 (12-03 대표 "아직도"). 실제 권한은 관리자 화면에서 서버가 다시 확인
+try{if(localStorage.getItem("tst-adm")==="1")addAdm()}catch(_){}
+var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+sc.onload=function(){var c;try{c=supabase.createClient("https://tvmkfqmdpudtijxpejmc.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR2bWtmcW1kcHVkdGlqeHBlam1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjIxMjksImV4cCI6MjExMTQ5ODEyOX0.0h7z_wK_XwEo2mtexqQ3-RKpPyNQtQQ38YW1Lgj2wqk")}catch(_){return}
+ var n=0;(function go(){c.rpc("is_admin").then(function(r){if(r.data===true){try{localStorage.setItem("tst-adm","1")}catch(_){}addAdm()}else if(!r.error){try{localStorage.removeItem("tst-adm")}catch(_){}noAdm()}else if(++n<4)setTimeout(go,1500*n)},function(){if(++n<4)setTimeout(go,1500*n)})})()};
+document.head.appendChild(sc)}catch(_){}})();
+</script>
+<script>
+/* 플랜 카드: 누르면 크게, 다시 누르거나 바깥을 누르면 원래대로. 안의 링크·버튼은 그대로 동작 */
+(function(){var w=document.querySelector(".plans");if(!w)return;var cs=[].slice.call(w.querySelectorAll(":scope>.plan"));
+function pick(c){cs.forEach(function(x){x.classList.toggle("sel",x===c)});w.classList.toggle("has-sel",!!c)}
+cs.forEach(function(c){c.tabIndex=c.tabIndex<0?0:c.tabIndex;c.addEventListener("click",function(e){if(e.target.closest("a,button,input,select,label"))return pick(c);pick(c.classList.contains("sel")?null:c)});c.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target===c)pick(c.classList.contains("sel")?null:c)})});
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){cs.forEach(function(c){c.addEventListener("mouseenter",function(){pick(c)})});w.addEventListener("mouseleave",function(){pick(null)})}
+document.addEventListener("click",function(e){if(!e.target.closest(".plans"))pick(null)});})();
+</script>
+<script>/* PC 에서 '내 자동매매'는 따로 뜨는 프로그램 창으로 (대표 12-03 "따로프로그램처럼 떠야") */
+document.addEventListener("click",function(e){var a=e.target.closest('a[href="my.html"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!matchMedia("(min-width:1000px) and (hover:hover)").matches)return;
+var w=window.open("my.html","tst-my","popup=yes,width=1360,height=880");if(w){e.preventDefault();try{w.focus()}catch(_){}}});</script>
+<script>
+/* 칼럼: columns.html 의 글에서 최신 4편을 읽어 썸네일 카드로 (실패하면 위 목록 그대로) */
+(function(){const KW={c1:'승률 100%',c2:'손절',c3:'알파',c4:'경험',c5:'방주',c6:'승률 90%',c7:'연패',c8:'비용',c9:'다섯 가지',c10:'손익비',c11:'물타기'},MOT={c1:'d',c6:'d',c7:'d',c8:'b',c10:'b',c11:'s'},LOSS={c1:[13],c6:[4,15],c7:[8,9,10,11,12]};
+// 같은 그림 함수가 columns.html 에도 있다 (고치면 둘 다)
+function thumb(id){let s=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;const r=()=>(s=(s*1103515245+12345)>>>0)/4294967296;
+ const Y='#f5c518',K='#4c505b',m=MOT[id]||'c';let g='';
+ if(m==='d'){for(let i=0;i<20;i++){const l=(LOSS[id]||[]).includes(i);g+=`<rect x="${20+(i%10)*18}" y="${64+Math.floor(i/10)*22}" width="12" height="12" rx="2" fill="${l?Y:K}"/>`}}
+ else if(m==='b'){for(let i=0;i<6;i++){const h=40+r()*60,x=30+i*28;g+=`<rect x="${x}" y="${150-h}" width="16" height="${h}" fill="${K}"/><rect x="${x}" y="${150-h}" width="16" height="${6+r()*8}" fill="${Y}"/>`}}
+ else if(m==='s'){let d='M20 36',y=36,rr=[2.5,3.5,5,7,9.5];for(let i=0;i<5;i++){const x=20+i*36;d+=`H${x+36}V${y+=22}`;g+=`<circle cx="${x+18}" cy="${y-22}" r="${rr[i]}" fill="${Y}"/>`}g=`<path d="${d}" fill="none" stroke="${K}" stroke-width="2"/>`+g}
+ else{let p=.55,lo=1;for(let i=0;i<12;i++){const o=p,c=Math.min(.95,Math.max(.05,p+(r()-.5)*.3)),h=Math.max(o,c)+r()*.07,l=Math.min(o,c)-r()*.07,Yv=v=>150-v*112,x=22+i*15;lo=Math.min(lo,l);
+  g+=`<path d="M${x+4.5} ${Yv(h)}V${Yv(l)}" stroke="${K}"/><rect x="${x}" y="${Yv(Math.max(o,c))}" width="9" height="${Math.max(1.5,Math.abs(o-c)*112)}" fill="${c>=o?'#fff':K}" stroke="${K}"/>`;p=c}
+  const ly=150-lo*112+6;g+=`<path d="M10 ${ly}H206" stroke="${Y}" stroke-width="2" stroke-dasharray="5 4"/>`}
+ return `<div class="th"><svg viewBox="0 0 211 180" aria-hidden="true">${g}</svg><span class="no">${id.slice(1).padStart(2,'0')}<small>편</small></span><span class="kw">${KW[id]||''}</span></div>`}
+const box=document.querySelector('.cols');if(!box||!window.fetch)return;
+fetch('columns.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>{const doc=new DOMParser().parseFromString(t,'text/html'),as=[...doc.querySelectorAll('.list>article[id^="c"]')];if(!as.length)return;
+ const last=as.slice(-4).reverse(),esc=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const html=last.map(a=>{const p=a.querySelector(':scope>p'),sum=p?p.textContent.trim().split(/(?<=[.?!])\s+/)[0]:'',min=Math.max(1,Math.round(a.textContent.length/500));
+  return `<a class="card" href="columns.html#${a.id}">${thumb(a.id)}<div class="cb"><small>${esc(a.querySelector('small').textContent)} · ${min}분</small><b>${esc(a.querySelector('h2').textContent)}</b><p>${esc(sum)}</p></div></a>`}).join('');
+ const w=document.createElement('div');w.innerHTML='<div class="ccards">'+html+'</div><div class="cmore"><span>1~'+(as.length-4)+'편 · '+esc(as.slice(0,2).map(a=>a.querySelector('h2').textContent).join(' · '))+' 외</span><a href="columns.html">전체 '+as.length+'편<i class="ti ti-chevron-right"></i></a></div>';
+ box.replaceWith(...w.childNodes)}).catch(()=>{});})();
+/* 시장 대시보드: 화면에 가까워질 때만 붙인다. 뉴스는 한글 제목 목록(/api/news), 안 되면 트레이딩뷰 위젯. 경제 일정은 인베스팅닷컴 한국어 달력 */
+(function(){const ws=[...document.querySelectorAll('.wg[data-src],#kcal')];
+ const ago=d=>{const m=Math.max(0,Math.round((Date.now()-d)/6e4));return m<60?m+'분 전':m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전'};
+ function tv(el){
+ const c=document.createElement('div');c.className='tradingview-widget-container';c.style.height='100%';c.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%"></div>';
+ const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/'+el.dataset.src;s.async=true;s.textContent=el.querySelector('template').innerHTML.trim();c.appendChild(s);el.appendChild(c);
+ setTimeout(()=>{const l=el.querySelector('.ld');if(l)l.remove()},2500)}
+ function load(el){if(el.dataset.done)return;el.dataset.done=1;
+  if(el.id==='kcal'){const f=document.createElement('iframe');f.title='경제 캘린더';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
+   f.src='https://sslecal2.investing.com?columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous&importance=2,3&features=datepicker,timezone&countries=5,72,4,35,37,11&calType=week&timeZone=88&lang=18';
+   f.onload=()=>{const l=el.querySelector('.ld');if(l)l.remove()};el.appendChild(f);return}
+  if(el.id!=='knews')return tv(el);
+  fetch('/api/news').then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j.items||!j.items.length)throw 0;
+   const ul=document.createElement('ul');ul.className='knl';
+   for(const x of j.items){const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('span'),m=document.createElement('time');
+    a.href=x.l;a.target='_blank';a.rel='noopener nofollow';b.textContent=x.c;t.textContent=x.t;m.textContent=ago(x.d);a.append(b,t,m);li.appendChild(a);ul.appendChild(li)}
+   el.querySelector('.ld').remove();el.appendChild(ul);document.getElementById('knsrc').textContent='Investing.com 제공 · 누르면 원문'}).catch(()=>tv(el))}
+ if(!('IntersectionObserver' in window))return ws.forEach(load);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:'400px 0px'});ws.forEach(w=>io.observe(w))})();
+/* 폰: 첫 화면을 지나면 아래에 신청 버튼 */
+(function(){const f=document.querySelector('.fcta'),h=document.querySelector('.hero .cta');if(!f||!h||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(es=>f.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)).observe(h)})();
+</script>
+<script src="tst-help.js" defer></script>
+</body>
+</html>

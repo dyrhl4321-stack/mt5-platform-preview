@@ -405,27 +405,32 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
 <div class="app">
 
 <aside class="side">
-  <div class="logo"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg><span>TST<small>터틀 시스템 트레이딩</small></span></div>
+  <a class="logo" href="./" title="홈으로" style="text-decoration:none"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg><span>TST<small>터틀 시스템 트레이딩</small></span></a>
   <div class="grp">
     <a href="admin.html" id="nav-admin" hidden><span><i class="ti ti-shield-check"></i>관리자</span></a>
-    <a href="#home" class="on" data-p="home"><span><i class="ti ti-home"></i>홈</span></a>
-    <a href="columns.html"><span><i class="ti ti-article"></i>칼럼</span></a>
+    <a href="./"><span><i class="ti ti-layout-dashboard"></i>홈</span></a>
   </div>
   <div class="grp">
     <h4>자동매매</h4>
-    <a href="plans.html"><span><i class="ti ti-list-details"></i>플랜</span></a>
     <a href="#order" data-p="order"><span><i class="ti ti-file-pencil"></i>제작 신청</span></a>
-    <a href="#as" data-p="as"><span><i class="ti ti-tool"></i>AS 신청</span><small>오류 무제한</small></a>
-    <a href="#mine" data-p="mine"><span><i class="ti ti-cpu"></i>내 EA</span></a>
-    <a href="files.html"><span><i class="ti ti-download"></i>자료실</span><small>결제 고객</small></a>
+    <a href="plans.html"><span><i class="ti ti-chart-candle"></i>백테</span></a>
+    <a href="plans.html"><span><i class="ti ti-stack-2"></i>플랜</span></a>
+    <a href="my.html"><span><i class="ti ti-cpu"></i>내 자동매매</span></a>
+    <a href="files.html"><span><i class="ti ti-download"></i>자료실</span></a>
+    <a href="install.html"><span><i class="ti ti-device-mobile-down"></i>앱 설치</span></a>
+    <a href="#as" data-p="as"><span><i class="ti ti-tool"></i>AS 신청</span></a>
+    <a href="#mine" data-p="mine"><span><i class="ti ti-user"></i>내 계정 · EA</span></a>
+  </div>
+  <div class="grp">
+    <h4>연구</h4>
+    <a href="columns.html#m1"><span><i class="ti ti-eye"></i>TST 관점 공유</span></a>
+    <a href="columns.html"><span><i class="ti ti-notebook"></i>칼럼</span></a>
+    <a href="market.html"><span><i class="ti ti-world"></i>시장</span></a>
+    <a href="about.html"><span><i class="ti ti-flag"></i>만든 이유</span></a>
   </div>
   <div class="grp">
     <h4>커뮤니티</h4>
-    <a href="#research" data-p="research"><span><i class="ti ti-flask"></i>전략 연구</span><small>준비 중</small></a>
-    <a href="#share" data-p="share"><span><i class="ti ti-share"></i>전략 공유</span><small>준비 중</small></a>
-    <a href="#rank" data-p="rank"><span><i class="ti ti-trophy"></i>순위</span><small>준비 중</small></a>
-    <a href="#intv" data-p="intv"><span><i class="ti ti-microphone"></i>인터뷰</span><small>준비 중</small></a>
-    <a href="#board" data-p="board"><span><i class="ti ti-messages"></i>게시판</span><small>준비 중</small></a>
+    <a href="#board" data-p="board"><span><i class="ti ti-messages"></i>규칙 이야기</span><small>준비 중</small></a>
   </div>
   <div class="fill"></div>
   <div class="ask" id="ask">
@@ -914,7 +919,7 @@ document.querySelectorAll("[data-send]").forEach(b=>b.addEventListener("click",a
   back.onclick=()=>{if(q>1){q--;show()}};
   riskText();
 })();
-function go(p){if(!T[p])p="home";
+function go(p){if(!T[p]||p==="home")p="order";
   document.querySelectorAll(".pane").forEach(e=>e.classList.toggle("on",e.id==="p-"+p));
   document.querySelectorAll(".grp a").forEach(e=>e.classList.toggle("on",e.dataset.p===p));
   document.getElementById("ttl").textContent=T[p][0];document.getElementById("crumb").textContent=T[p][1];window.scrollTo(0,0);if(p==="order")chart();}

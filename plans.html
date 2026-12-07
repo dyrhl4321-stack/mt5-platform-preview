@@ -32,59 +32,22 @@ main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px}
 .box{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}th,td{padding:11px 14px;border-bottom:1px solid #f0f1f3;text-align:center}th{background:#f6f7fa;color:var(--hi)}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}td .i{vertical-align:middle;color:var(--pt)}td .i.n{color:#b2b5be}td b{color:var(--hi)}
 .ft{font-size:13px;color:var(--dim)}
 
-/* 플랜 카드: 기본은 셋 다 같게, 마우스·포커스·터치 때만 강조 (대표 12-03 "약간 확대되면서 강조") */
-.c{transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1),border-color .2s ease}
-.c:focus-within,.c:active{border-color:var(--hi)}
-.c:focus-within .b,.c:active .b{background:var(--hi);border-color:var(--hi);color:#fff}
-@media (hover:hover){.c:hover{border-color:var(--hi);transform:scale(1.015);box-shadow:0 14px 30px -18px rgba(19,23,34,.35);position:relative;z-index:1}.c:hover .b{background:var(--hi);border-color:var(--hi);color:#fff}}
-@media (prefers-reduced-motion:reduce){.c,.c:hover{transform:none;transition:none}}
-@media(max-width:860px){.pl{grid-template-columns:minmax(0,1fr)}header h1{font-size:22px}}
-
-/* 플랜 카드 효과 (12-03 대표 "구독화면 카드식으로 · 이쁘게 샤샤샥 마우스클릭하면 확대되고 더 좋은플랜일수록 멋있게 · 이팩트도") — 좋은 플랜일수록 진하게 */
-@keyframes pin{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(19,23,34,.45),0 30px 60px -24px rgba(19,23,34,.5)}100%{box-shadow:0 0 0 14px rgba(19,23,34,0),0 30px 60px -24px rgba(19,23,34,.5)}}
-@keyframes sheen{0%{opacity:1;transform:translateX(-120%) skewX(-18deg)}88%{opacity:1}100%{opacity:0;transform:translateX(320%) skewX(-18deg)}}
-.pl>.c{position:relative;overflow:hidden;cursor:pointer;animation:pin .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s cubic-bezier(.22,1,.36,1),border-color .2s,opacity .3s,filter .3s}
-.pl>.c:nth-child(2){animation-delay:.08s;border-color:#9aa0ab}
-.pl>.c:nth-child(3){animation-delay:.16s;border:2px solid var(--hi);box-shadow:0 18px 40px -26px rgba(19,23,34,.55)}
-.pl>.c:nth-child(2):before,.pl>.c:nth-child(3):before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--hi);z-index:2}
-.pl>.c:nth-child(3):before{height:5px;background:linear-gradient(90deg,var(--hi),#5d6371,var(--hi));background-size:200% 100%;animation:bar 3s linear infinite}
-@keyframes bar{to{background-position:-200% 0}}
-.pl>.c:after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%) skewX(-18deg);opacity:0;pointer-events:none;z-index:3}
-.pl>.c:nth-child(3):after{animation:sheen 1.4s .9s ease-in-out both}
-.pl>.c.sel:after{animation:sheen .9s ease-in-out both}
-@media (hover:hover) and (min-width:700px){
- .pl>.c:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 22px 44px -26px rgba(19,23,34,.45);z-index:1}
- .pl>.c:nth-child(2):hover{transform:translateY(-5px) scale(1.03)}
- .pl>.c:nth-child(3):hover{transform:translateY(-6px) scale(1.035);box-shadow:0 28px 56px -24px rgba(19,23,34,.55)}}
-@media (min-width:700px){
- .pl>.c.sel,.pl>.c.sel:hover{transform:translateY(-6px) scale(1.04);z-index:2}}
-.pl>.c.sel{border-color:var(--hi);box-shadow:0 30px 60px -24px rgba(19,23,34,.5)}
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes spin{to{--ang:360deg}}
-.pl>.c.sel{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),var(--hi) 0deg,#c3c7cf 70deg,var(--hi) 140deg,var(--hi) 220deg,#c3c7cf 290deg,var(--hi) 360deg) border-box;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,ring 1.1s .2s ease-out both,spin 3.2s linear infinite}
-.pl>.c:nth-child(3).sel{border-width:3px;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,ring 1.1s .2s ease-out both,spin 2.2s linear infinite}
-.pl>.c.sel:before{content:"선택한 플랜";left:auto;right:14px;top:14px;height:auto;padding:3px 9px;border-radius:4px;background:var(--hi);color:#fff;font-size:12px;font-weight:700;line-height:1.5;animation:tag .35s .15s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes tag{from{opacity:0;transform:translateY(-6px) scale(.8)}to{opacity:1;transform:none}}
-@media (max-width:699px){.pl>.c.sel,.pl>.c:nth-child(3).sel{animation:ring 1.1s .2s ease-out both,spin 3s linear infinite}}
-@keyframes pop{0%{transform:scale(1)}45%{transform:translateY(-7px) scale(1.05)}100%{transform:translateY(-6px) scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.pl>.c,.pl>.c:hover,.pl>.c.sel{animation:none!important;transform:none!important;transition:none}.pl>.c:after{display:none}}
-
-/* 플랜 등급 색 (대표 12-03 "백테는 은색 글로우 테두리 · 올인원은 황금 테두리") */
-@keyframes metal{to{background-position:0 0,200% 0}}
-@keyframes ring{0%{box-shadow:0 0 0 0 var(--glow),0 0 0 0 transparent,0 30px 60px -24px rgba(19,23,34,.4)}100%{box-shadow:0 0 0 16px transparent,0 0 48px -6px var(--glow),0 30px 60px -24px rgba(19,23,34,.4)}}
-.pl>.c{--b1:var(--hi);--b2:#c3c7cf;--glow:rgba(19,23,34,.4);--in:linear-gradient(#fff,#fff)}
-.pl>.c:nth-child(2){--b1:#7d8491;--b2:#f7f8fa;--glow:rgba(150,160,180,.75);border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#eef0f4,#8f96a3 22%,#ffffff 40%,#a3a9b5 60%,#e6e9ee 80%,#8f96a3) border-box;background-size:100% 100%,200% 100%;box-shadow:0 0 0 4px rgba(175,183,198,.16),0 0 28px -4px rgba(160,170,190,.55),0 16px 40px -20px rgba(110,120,140,.5);animation:pin .6s .08s cubic-bezier(.2,.8,.2,1) both,metal 5s linear infinite}
-.pl>.c:nth-child(3){--b1:#a8761f;--b2:#ffe9a3;--glow:rgba(214,163,42,.7);--in:linear-gradient(180deg,#fffaeb,#fff 150px);border:2px solid transparent;background:var(--in) padding-box,linear-gradient(110deg,#fff3c2,#c48f22 20%,#ffe28a 38%,#9c6b14 58%,#f7d36b 78%,#c48f22) border-box;background-size:100% 100%,200% 100%;box-shadow:0 0 0 4px rgba(226,180,60,.14),0 0 34px -4px rgba(222,170,50,.5),0 20px 48px -20px rgba(160,110,20,.5);animation:pin .6s .16s cubic-bezier(.2,.8,.2,1) both,metal 3.5s linear infinite}
-.pl>.c:nth-child(2):before{background:linear-gradient(90deg,#8f96a3,#ffffff,#8f96a3);background-size:200% 100%;animation:bar 3s linear infinite}
-.pl>.c:nth-child(3):before{height:5px;background:linear-gradient(90deg,#9c6b14,#ffe28a,#c48f22,#fff3c2,#9c6b14);background-size:200% 100%}
-.pl>.c:nth-child(3):after{background:linear-gradient(90deg,transparent,rgba(255,236,170,.85),transparent)}
-.pl>.c.sel{border-color:transparent;background:var(--in) padding-box,conic-gradient(from var(--ang),var(--b1) 0deg,var(--b2) 70deg,var(--b1) 140deg,var(--b1) 220deg,var(--b2) 290deg,var(--b1) 360deg) border-box;background-size:100% 100%,100% 100%}
-.pl>.c:nth-child(3).sel:before{background:linear-gradient(135deg,#ffe28a,#c48f22);color:#2b1d02}
-.pl>.c:nth-child(2).sel:before{background:linear-gradient(135deg,#f4f6f9,#9aa1ad);color:#131722}
-.pl>.c:nth-child(2).sel{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both,ring 1.1s .2s ease-out both,spin 3.2s linear infinite}
-@media (max-width:699px){.pl>.c:nth-child(2).sel{animation:ring 1.1s .2s ease-out both,spin 3s linear infinite}}
-@media (prefers-reduced-motion:reduce){.pl>.c:nth-child(2),.pl>.c:nth-child(3){animation:none!important}}
+/* 12-08 플랜 카드: 트레이딩뷰·밸리 AI 가격표에서 읽은 값(흰 카드 · 1px 테두리 · 모서리 12px · 안쪽 28px · 버튼 52px · 이름→한 줄→버튼→목록).
+   등급 테두리·회전·빛 효과는 뺌 (대표 "존나 투박해 보임"). 예시 화면은 목록 아래로 */
+body{background:#fff}
+header{background:#fff;color:var(--hi);padding:56px 20px 24px;text-align:center}header .bk{color:var(--dim)}header h1{font-size:44px;line-height:1.2;letter-spacing:-.02em;font-weight:700;margin-top:8px}
+main{padding:16px 16px 56px;gap:28px}
+.pl{align-items:start}
+.c{border:1px solid #e4e4e7;border-radius:12px;padding:28px;overflow:visible;cursor:pointer;transition:border-color .15s}
+.c:hover,.c:focus-within,.c.sel{border-color:var(--hi)}
+.c .h{order:0;padding:0}.c .h span{display:none}.c h2{font-size:20px}.c .h p{font-size:14px;margin-top:2px}
+.gain{order:1;margin:20px 0 0;padding:0;background:none;font-size:24px;line-height:1.35;letter-spacing:-.01em;min-height:2.7em}
+.b{order:2;margin:24px 0 0;height:52px;border-radius:12px;background:var(--hi);border-color:var(--hi);color:#fff;font-size:16px}
+.ok{order:3;margin-top:24px;padding:24px 0 0;border-top:1px solid #f0f0f2;gap:12px}.ok li{font-size:15px}.ok .i{color:var(--hi)}
+.pv{order:4;margin:16px 0 0;border-radius:10px;border-color:#ececf0}.ok+.b{margin-top:24px}
+.box{border-radius:12px;border-color:#e4e4e7}th{background:#fff;font-size:15px;padding:16px 14px;border-bottom:1px solid #e4e4e7}td{padding:14px}
+.ft{max-width:880px}
+@media(max-width:860px){.pl{grid-template-columns:minmax(0,1fr)}header{padding:36px 16px 12px}header h1{font-size:28px}.gain{min-height:0;font-size:21px}.c{padding:22px}}
 </style>
 <link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
 </head>
@@ -96,16 +59,16 @@ main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px}
  <article class="c"><div class="h"><span><svg class="i "><use href="#i-tool"/></svg></span><div><h2>제작</h2><p>규칙이 이미 확실한 분</p></div></div>
   <p class="gain">내 규칙을 24시간 그대로 지키는 기계</p>
   <div class="pv"><b>EA 기록<em>예시</em></b><ul class="lg"><li><time>14:45</time>규칙 조건 맞음<b>매수</b></li><li><time>14:45</time>손절·익절 같이 걸음<b>완료</b></li><li><time>16:52</time>규칙에 없는 자리<b>주문 안 냄</b></li><li><time>22:31</time>하루 손실 한도 도달<b>멈춤</b></li></ul></div>
-  <ul class="ok"><li><svg class="i "><use href="#i-check"/></svg>내 규칙 그대로 자동매매 제작</li><li><svg class="i "><use href="#i-check"/></svg>설치 프로그램(한 번 누르면 설치), 데모 1주일</li><li><svg class="i "><use href="#i-check"/></svg>오류 AS 무료</li><li><svg class="i "><use href="#i-check"/></svg>납품 뒤 규칙 수정 2회</li></ul><a class="b" href="./#order">상담 신청</a></article>
+  <ul class="ok"><li><svg class="i "><use href="#i-check"/></svg>내 규칙 그대로 자동매매 제작</li><li><svg class="i "><use href="#i-check"/></svg>설치 프로그램(한 번 누르면 설치), 데모 1주일</li><li><svg class="i "><use href="#i-check"/></svg>오류 AS 무료</li><li><svg class="i "><use href="#i-check"/></svg>납품 뒤 규칙 수정 2회</li></ul><a class="b" href="app.html#order">상담 신청</a></article>
  <article class="c"><div class="h"><span><svg class="i "><use href="#i-chart-candle"/></svg></span><div><h2>백테</h2><p>돈을 걸기 전에 먼저 보고 싶은 분</p></div></div>
   <p class="gain">만들기 전에 보고, 아니면 제작비를 안 냅니다</p>
   <div class="pv"><b>백테 보고서<em>예시</em></b><div class="kv"><div><small>가장 길게 연속으로 진 횟수</small><b>7번</b></div><div><small>잔고가 가장 많이 줄었을 때</small><b>−12.8%</b></div><div><small>들어간 횟수</small><b>412번</b></div><div><small>비용(스프레드·수수료)</small><b>$618</b></div></div>
    <div class="say"><h3><svg class="i "><use href="#i-pencil"/></svg>만드는 사람의 첨언</h3><ul style="display:grid;gap:8px"><li><svg class="i "><use href="#i-alert-triangle"/></svg><span>옆으로 기는 장에서 7번 연속 손절. 1%씩이면 이 구간에서 약 7% 줄어듭니다.</span></li><li><svg class="i "><use href="#i-alert-triangle"/></svg><span>장 마감 때 들고 있으면 어떻게 할지 규칙에 없습니다.</span></li><li><svg class="i "><use href="#i-alert-triangle"/></svg><span>손절폭을 조금만 바꿔도 결과가 크게 달라집니다.</span></li></ul></div></div>
-  <ul class="ok"><li class="p"><svg class="i "><use href="#i-check"/></svg>제작 전부</li><li><svg class="i "><use href="#i-check"/></svg>본인 규칙 백테 보고서</li><li><svg class="i "><use href="#i-check"/></svg>만드는 사람이 직접 쓰는 첨언</li><li><svg class="i "><use href="#i-check"/></svg>값만 바꿔 3가지 나란히 비교</li><li><svg class="i "><use href="#i-check"/></svg>백테 결과 보고 제작 취소하면 백테 비용만</li></ul><a class="b" href="./#order">상담 신청</a></article>
+  <ul class="ok"><li class="p"><svg class="i "><use href="#i-check"/></svg>제작 전부</li><li><svg class="i "><use href="#i-check"/></svg>본인 규칙 백테 보고서</li><li><svg class="i "><use href="#i-check"/></svg>만드는 사람이 직접 쓰는 첨언</li><li><svg class="i "><use href="#i-check"/></svg>값만 바꿔 3가지 나란히 비교</li><li><svg class="i "><use href="#i-check"/></svg>백테 결과 보고 제작 취소하면 백테 비용만</li></ul><a class="b" href="app.html#order">상담 신청</a></article>
  <article class="c"><div class="h"><span><svg class="i "><use href="#i-device-mobile"/></svg></span><div><h2>올인원</h2><p>처음이라 혼자 하기 어려운 분</p></div></div>
   <p class="gain">빈손으로 오셔도 되고, 매달 같이 봅니다</p>
   <div class="pv"><b>내 자동매매 (폰)<em>예시</em></b><div class="ph"><small>평가금</small><strong>$9,987.60</strong><svg viewBox="0 0 300 44" preserveAspectRatio="none"><path d="M0 14L24 20L48 12L72 18L96 28L120 22L144 30L168 18L192 24L216 16L240 30L264 36L300 30" fill="none" stroke="#6f97ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div><div class="bt"><span><svg class="i "><use href="#i-player-pause"/></svg>새 진입 끄기</span><span><svg class="i "><use href="#i-power"/></svg>전부 정리</span></div><ul class="lg"><li><svg class="i "><use href="#i-bell"/></svg>금 매수 들어갔습니다<b>15:32</b></li><li><svg class="i "><use href="#i-bell"/></svg>나스닥 100 손절<b>11:08</b></li></ul></div><div class="pv"><b>이번 달 점검<em>예시</em></b><ul class="lg"><li><svg class="i "><use href="#i-clipboard-check"/></svg>규칙대로 움직였나<b>38번 중 38번</b></li><li><svg class="i "><use href="#i-alert-triangle"/></svg>손절이 몰린 시간<b>밤 10~11시</b></li><li><svg class="i "><use href="#i-pencil"/></svg>고객님이 정한 수정<b>그 시간 쉬기</b></li></ul></div>
-  <ul class="ok"><li class="p"><svg class="i "><use href="#i-check"/></svg>백테 전부</li><li><svg class="i "><use href="#i-check"/></svg>PC 패널, 폰에서 끄고 켜기</li><li><svg class="i "><use href="#i-check"/></svg>진입·손절·PC 끊김 알림</li><li><svg class="i "><use href="#i-check"/></svg>계좌 여는 법부터 규칙 정리까지 같이</li><li><svg class="i "><use href="#i-check"/></svg>데모 4주, 매주 점검표</li><li class="p"><svg class="i "><use href="#i-check"/></svg>한 달에 한 번 같이 분석하고 규칙 수정</li></ul><a class="b" href="./#order">상담 신청</a></article>
+  <ul class="ok"><li class="p"><svg class="i "><use href="#i-check"/></svg>백테 전부</li><li><svg class="i "><use href="#i-check"/></svg>PC 패널, 폰에서 끄고 켜기</li><li><svg class="i "><use href="#i-check"/></svg>진입·손절·PC 끊김 알림</li><li><svg class="i "><use href="#i-check"/></svg>계좌 여는 법부터 규칙 정리까지 같이</li><li><svg class="i "><use href="#i-check"/></svg>데모 4주, 매주 점검표</li><li class="p"><svg class="i "><use href="#i-check"/></svg>한 달에 한 번 같이 분석하고 규칙 수정</li></ul><a class="b" href="app.html#order">상담 신청</a></article>
 </section>
 <section class="box"><table><thead><tr><th>받으시는 것</th><th>제작</th><th>백테</th><th>올인원</th></tr></thead><tbody>
 <tr><td>자동매매 파일, 설치 프로그램</td><td><svg class="i "><use href="#i-check"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td></tr><tr><td>규칙 상담</td><td><svg class="i "><use href="#i-check"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td></tr><tr><td>백테 보고서</td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td></tr><tr><td>만드는 사람의 첨언</td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td></tr><tr><td>값 바꿔 다시 돌려 보기</td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><b>2회</b></td><td><b>5회</b></td></tr><tr><td>백테 결과 보고 제작 취소하면 백테 비용만</td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td></tr><tr><td>PC 패널, 폰, 알림</td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td></tr><tr><td>계좌·설치 처음부터 같이</td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td></tr><tr><td>데모</td><td><b>1주</b></td><td><b>1주</b></td><td><b>4주</b> + 점검표</td></tr><tr><td>오류 AS</td><td><b>무료</b></td><td><b>무료</b></td><td><b>무료</b></td></tr><tr><td>납품 뒤 규칙 수정</td><td><b>2회</b></td><td><b>2회</b></td><td><b>한 달에 1회</b></td></tr><tr><td>매달 기록 보고 같이 분석</td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i n"><use href="#i-minus"/></svg></td><td><svg class="i "><use href="#i-check"/></svg></td></tr></tbody></table></section>
@@ -116,7 +79,6 @@ main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px}
 (function(){var w=document.querySelector(".pl");if(!w)return;var cs=[].slice.call(w.querySelectorAll(":scope>.c"));
 function pick(c){cs.forEach(function(x){x.classList.toggle("sel",x===c)});w.classList.toggle("has-sel",!!c)}
 cs.forEach(function(c){c.tabIndex=c.tabIndex<0?0:c.tabIndex;c.addEventListener("click",function(e){if(e.target.closest("a,button,input,select,label"))return pick(c);pick(c.classList.contains("sel")?null:c)});c.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target===c)pick(c.classList.contains("sel")?null:c)})});
-if(matchMedia("(hover:hover) and (pointer:fine)").matches){cs.forEach(function(c){c.addEventListener("mouseenter",function(){pick(c)})});w.addEventListener("mouseleave",function(){pick(null)})}
 document.addEventListener("click",function(e){if(!e.target.closest(".pl"))pick(null)});})();
 </script>
 <script src="tst-help.js" defer></script>
