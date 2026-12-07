@@ -229,7 +229,9 @@ async function mountCharts(){const slot=$("chs");if(!slot)return;const c=data.fi
  if(!LW){if(!window._lw){window._lw=1;const t=document.createElement("script");t.src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js";t.onload=()=>{LW=window.LightweightCharts;mountCharts()};document.head.appendChild(t)}}
  if(Date.now()-CH.at>55000){CH.at=Date.now();const id=dv.id,tf0=TF;
   if(MOCK)Object.entries(s.symbols||{}).forEach(([k,v])=>CH.bars[k]={bars:mockBars(k,v.last||1),at:"m"});
-  else{const b=await sb.from("device_bars").select("symbol,bars,at").eq("device_id",id).eq("tf",TF);if(CH.dev!==id||tf0!==TF)return;if(!b.error){CH.bars={};b.data.forEach(r=>CH.bars[r.symbol]=r)}}}
+  else{const b=await sb.from("device_bars").select("symbol,bars,at").eq("device_id",id).eq("tf",TF);if(CH.dev!==id||tf0!==TF)return;if(!b.error){CH.bars={};b.data.forEach(r=>CH.bars[r.symbol]=r)}
+   const ev=await sb.from("device_events").select("kind,data,at").eq("device_id",id).in("kind",["in","add","tp","sl","out"]).order("id",{ascending:false}).limit(300);if(CH.dev!==id)return;  // 체결·청산 기록(30일) → 차트 화살표
+   if(!ev.error){CH.ev={};ev.data.reverse().forEach(e=>{const k=(e.data||{}).symbol;if(k)(CH.ev[k]=CH.ev[k]||[]).push(e)})}}}
  const op=s.open||[],syms=Object.keys(s.symbols||{}),w=k=>op.filter(o=>o.symbol===k).length*100+(s.orders||[]).filter(q=>q.symbol===k).length,ord=[...syms].sort((a,b)=>w(b)-w(a));
  const g=CH.el.querySelector(".chg");if(g.dataset.k!==ord.join()+!!LW){g.dataset.k=ord.join()+!!LW;Object.values(CH.c).forEach(x=>x.ch&&x.ch.remove());CH.c={};g.innerHTML="";
   g.style.gridTemplateColumns=`repeat(${Math.min(ord.length,3)||1},minmax(0,1fr))`;
@@ -244,6 +246,18 @@ async function mountCharts(){const slot=$("chs");if(!slot)return;const c=data.fi
   const B=CH.bars[k],rows=B&&Array.isArray(B.bars)?B.bars:[];x.p.querySelector(".wt").hidden=!!rows.length&&!!LW;if(s.bars&&!rows.length)x.p.querySelector(".wt").textContent=`봉을 받는 중입니다. 고객 PC 봉 올리기: 마지막 성공 ${s.bars.ok?ago(s.bars.ok):"없음"}${s.bars.err?" · 막힌 이유 "+s.bars.err+" ("+(s.bars.tf||"")+")":""}${s.bars.loop?" · 중계 오류 "+s.bars.loop:""}${!s.bars.ok&&!s.bars.err&&!s.bars.tf?" · 아직 시도 기록 없음":""}`;x.p.querySelector(".cv").hidden=!rows.length||!LW;if(!x.se||!rows.length){x.bk="";return}
   if(x.bk!==TF+B.at){x.bk=TF+B.at;const l=rows[rows.length-1][4],pr=l<10?5:l<1000?3:2;x.se.applyOptions({priceFormat:{type:"price",precision:pr,minMove:1/10**pr}});x.d=rows.map(r=>({time:r[0]+32400,open:r[1],high:r[2],low:r[3],close:r[4]}));x.se.setData(x.d);x.m60.setData(SMA(x.d,20));x.m120.setData(SMA(x.d,120))}
   const L=x.d[x.d.length-1];if(v.last!=null&&L){L.close=v.last;L.high=Math.max(L.high,v.last);L.low=Math.min(L.low,v.last);x.se.update(L)}
+  // MT5 처럼: 들어간 봉에 화살표(매수 파랑↑ · 매도 빨강↓), 청산은 반대 화살표 + 진입가→청산가 점선
+  // shortcut: 청산 기록 하나가 그 종목의 앞선 진입 전부를 닫은 것으로 묶는다, 엔진이 세트 번호를 보내 주면 그걸로 묶기
+  const ev=(CH.ev||{})[k]||[],mk=x.bk+JSON.stringify(o.map(o=>[o.at,o.lot]))+ev.length+(ev.length?ev[ev.length-1].at:"");
+  if(x.mk!==mk){x.mk=mk;(x.ls||[]).forEach(l=>x.ch.removeSeries(l));x.ls=[];
+   const snap=t=>{t=Date.parse(t)/1000+32400;let r=null;for(const b of x.d){if(b.time>t)break;r=b.time}return r},M=[],isB=d=>d==="buy"||d==="B",
+    mark=(t,buy,text)=>t!=null&&M.push({time:t,position:buy?"belowBar":"aboveBar",color:buy?"#3b82f6":"#f23645",shape:buy?"arrowUp":"arrowDown",text});
+   o.forEach(o=>mark(snap(o.at),isB(o.dir),(isB(o.dir)?"매수 ":"매도 ")+o.lot));
+   let ins=[];ev.forEach(e=>{const d=e.data||{};if(e.kind==="in"||e.kind==="add")return ins.push(e);
+    const t2=snap(e.at),pb=ins.length?isB((ins[0].data||{}).dir):!isB(d.dir);  /* 청산 기록의 dir 은 닫는 주문 방향(포지션의 반대) */mark(t2,!pb,"청산"+(d.pnl!=null?" "+(d.pnl>0?"+":"")+d.pnl:""));
+    ins.forEach(i=>{const t1=snap(i.at),di=i.data||{};mark(t1,pb,(pb?"매수 ":"매도 ")+(di.lot??""));
+     if(t1!=null&&t2!=null&&t1<t2&&di.price!=null&&d.price!=null&&x.ls.length<40){const l=x.ch.addLineSeries({color:pb?"#3b82f6":"#f23645",lineWidth:1,lineStyle:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});l.setData([{time:t1,value:+di.price},{time:t2,value:+d.price}]);x.ls.push(l)}});ins=[]});
+   x.se.setMarkers(M.sort((a,b)=>a.time-b.time))}
   const lk=JSON.stringify([o.map(o=>[o.dir,o.lot,o.entry,o.sl,o.tp]),po.map(q=>[q.dir,q.lot,q.price,q.sl,q.tp])]);if(x.lk!==lk){x.lk=lk;x.lines.forEach(l=>x.se.removePriceLine(l));x.lines=[];
    o.forEach(o=>{const buy=o.dir==="buy"||o.dir==="B",add=(price,color,title,st)=>price!=null&&x.lines.push(x.se.createPriceLine({price:+price,color,lineWidth:1,lineStyle:st,axisLabelVisible:true,title}));
     add(o.entry,"#e6e9f0",(buy?"매수 ":"매도 ")+o.lot,2);add(o.sl,"#ff2d55","S/L",0);add(o.tp,"#22c55e","T/P",0)});
