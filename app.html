@@ -407,6 +407,7 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
 <aside class="side">
   <div class="logo"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg><span>TST<small>터틀 시스템 트레이딩</small></span></div>
   <div class="grp">
+    <a href="admin.html" id="nav-admin" hidden><span><i class="ti ti-shield-check"></i>관리자</span></a>
     <a href="#home" class="on" data-p="home"><span><i class="ti ti-home"></i>홈</span></a>
     <a href="columns.html"><span><i class="ti ti-article"></i>칼럼</span></a>
   </div>
@@ -731,6 +732,7 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
 
   <!-- 내 EA -->
   <section class="pane" id="p-mine">
+    <p id="mine-go" hidden style="margin:0 0 12px"><a class="btn pt" href="my.html">내 자동매매 보기 · 포지션 · 끄기</a> <a class="btn g" id="mine-admin" href="admin.html" hidden>관리자 · 고객 포지션 보기</a></p>
     <div class="box">
       <div class="hd"><b><i class="ti ti-cpu"></i>내 EA</b><span data-mock></span></div>
       <div class="ov"><table class="tb n">
@@ -1052,6 +1054,7 @@ function authUI(){
   $("login-out").hidden=!!me;$("login-in").hidden=!me;
   if(!me&&location.hash==="#mine")$("login-p").hidden=false;  // 홈의 [로그인]으로 들어오면 창을 바로 연다
   if(me)$("login-who").textContent=me.email;
+  $("mine-go").hidden=!me;if(!me)$("mine-admin").hidden=$("nav-admin").hidden=true;else if(sb)sb.rpc("is_admin").then(r=>{$("mine-admin").hidden=$("nav-admin").hidden=!r.data});  // 12-07 로그인해도 갈 곳이 없었다 → 내 자동매매 · 관리자 버튼
   const md_=me?(me.user_metadata||{}):{},nm=md_.name||md_.full_name||md_.nickname||md_.preferred_username||"";
   $("acct-name").textContent=me?(nm||"내 계정"):"로그인";
   $("acct-mail").textContent=me?(me.email||""):"카카오 · 구글로 시작";
