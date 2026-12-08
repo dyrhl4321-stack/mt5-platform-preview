@@ -398,6 +398,8 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
 .side .ask a{color:var(--tx)}.side .ask a.kt i{color:#b89b00}
 .side .mkt{border-color:var(--rule)}.side .mkt b{color:var(--hi)}.side .mkt .u{color:var(--up)}.side .mkt .d{color:var(--dn)}.side .mkt p{color:var(--mute)}
 .btn.pt:hover{background:#2a2e39}
+
+@media(max-width:760px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 </style>
 <link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
 </head>
@@ -666,7 +668,7 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
     </div>
 
     <div class="box mt16">
-      <div class="hd"><b><i class="ti ti-receipt"></i>견적 · 결제</b><span>상담 뒤 이 칸이 열립니다</span></div>
+      <div class="hd"><b><i class="ti ti-receipt"></i>견적 · 결제</b><span id="pay-hint">상담 뒤 이 칸이 열립니다</span></div>
       <div class="pay">
         <div class="quote">
           <table class="ai-tb"><tbody>
@@ -1010,12 +1012,12 @@ $("as-ea").addEventListener("change",ruleLeft);
 // 바로 결제(페이앱): 관리자가 넣은 견적이 있으면 금액이 보이고 버튼이 켜진다. 결제창은 서버 함수 'pay' 가 만들어 준다.
 let quote=null;
 async function loadPay(){
-  if(!sb||!me)return;
+  if(!sb||!me){$("pay-hint").innerHTML='<a href="#" id="pay-login">로그인하시면 받은 견적이 보입니다</a>';$("pay-login").onclick=e=>{e.preventDefault();$("login-p").hidden=false;$("login-p").scrollIntoView({block:"center"})};return}
   const {data,error}=await sb.from("orders").select("id,title,amount,status,paid_at").in("status",["quote","paid"]).order("created_at",{ascending:false}).limit(5);
   if(error||!data)return; // 결제 표가 아직 없으면 지금 화면 그대로
   quote=data.find(o=>o.status==="quote")||null;const paid=data.find(o=>o.status==="paid"),kmong=FROM_KMONG||prof.source==="kmong",m=$("pay-msg");
   const o=quote||paid;if(o)$("pay-amt").innerHTML=`<b>${Number(o.amount).toLocaleString("ko-KR")}원</b> · ${esc(o.title)}${o.status==="paid"?" · 결제 완료":""}`;
-  $("pay-direct").disabled=!quote;$("pay-phw").hidden=!quote||kmong;
+  $("pay-direct").disabled=!quote;$("pay-hint").textContent=quote?"아래 금액을 확인하고 결제하시면 됩니다":paid?"결제가 끝났습니다":"아직 받은 견적이 없습니다 · 상담 뒤 열립니다";$("pay-phw").hidden=!quote||kmong;
   if(/[?&]paid=1/.test(location.search)){m.hidden=false;m.textContent=quote?"결제 확인을 기다리는 중입니다. 결제를 마치셨다면 잠시 뒤 새로고침해 주세요.":"결제가 확인됐습니다. 감사합니다."}
 }
 $("pay-direct").onclick=async()=>{
@@ -1055,7 +1057,7 @@ async function tstSaveAS(f){
   loadMine();
 }
 function authUI(){
-  $("login-b").querySelector("span").textContent=me?"내 계정":"로그인";
+  $("login-b").querySelector("span").textContent=me?"내 계정":"로그인";if(!me)loadPay();
   $("login-out").hidden=!!me;$("login-in").hidden=!me;
   if(!me&&location.hash==="#mine")$("login-p").hidden=false;  // 홈의 [로그인]으로 들어오면 창을 바로 연다
   if(me)$("login-who").textContent=me.email;

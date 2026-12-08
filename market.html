@@ -215,7 +215,7 @@ footer{margin-top:44px;font-size:12.5px;color:var(--mute);border-top:1px solid v
 .mnav .tabs a i{font-size:16px}
 .mnav .tabs a.on{background:var(--ink);border-color:var(--ink);color:#fff}
 /* 폰 폭 */
-.top{padding:0 12px 0 0;height:46px}.tape{height:46px}.top .act{padding-left:10px}
+.top{padding:0;height:46px}.tape{height:46px}.top .act{display:none}
 .head{gap:12px}.head h2{font-size:19px}.head p{font-size:13px}.head a{flex:none}
 .sec{margin-top:36px}
 .seg{display:grid;width:100%}.seg button{padding:7px 0}
@@ -447,8 +447,9 @@ var e=(t.user&&t.user.email)||"";a.href="my.html";a.innerHTML='<i class="ti ti-c
 // 관리자면 '관리자' 버튼 (12-03 대표 "관리자로 이미 로그인됐으니까 관리자화면으로 바로 가기 위한 버튼"). 권한은 서버 is_admin 이 정함
 // 만료된 세션도 라이브러리가 새로 받아 확인한다 (12-03 대표 "관리자화면안뜨잖아")
 function addAdm(){if(document.getElementById("hd-adm"))return;var b=document.createElement("a");b.id="hd-adm";b.className="btn s";b.href="admin.html";b.innerHTML='<i class="ti ti-shield-lock"></i>관리자';a.parentNode.insertBefore(b,a);
- var m=document.querySelector('.side a[href="install.html"]')||document.querySelector('a[href="install.html"]');if(m){var l=document.createElement("a");l.id="sd-adm";l.href="admin.html";l.innerHTML='<i class="ti ti-shield-lock"></i>관리자';m.parentNode.insertBefore(l,m.nextSibling)}}
-function noAdm(){["hd-adm","sd-adm"].forEach(function(i){var x=document.getElementById(i);if(x)x.remove()})}
+ var m=document.querySelector('.side a[href="install.html"]')||document.querySelector('a[href="install.html"]');if(m){var l=document.createElement("a");l.id="sd-adm";l.href="admin.html";l.innerHTML='<i class="ti ti-shield-lock"></i>관리자';m.parentNode.insertBefore(l,m.nextSibling)}
+ var tb=document.querySelector('.mnav .tabs');if(tb&&!document.getElementById('mn-adm')){var n=document.createElement('a');n.id='mn-adm';n.href='admin.html';n.innerHTML='<i class="ti ti-shield-lock"></i>관리자';tb.insertBefore(n,tb.children[1])}}
+function noAdm(){["hd-adm","sd-adm","mn-adm"].forEach(function(i){var x=document.getElementById(i);if(x)x.remove()})}
 // 한 번 관리자로 확인되면 기억해 두고 바로 띄운다 (12-03 대표 "아직도"). 실제 권한은 관리자 화면에서 서버가 다시 확인
 try{if(localStorage.getItem("tst-adm")==="1")addAdm()}catch(_){}
 var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
