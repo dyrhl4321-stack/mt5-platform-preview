@@ -66,7 +66,8 @@ main{padding:8px 20px 64px;gap:32px}
 @media(prefers-reduced-motion:reduce){.c,.c:hover{transition:none;transform:none!important}.pl>.c:nth-child(3){animation:none!important}}
 .box{border-radius:14px;border-color:#e8e8e8}th{background:#fff;font-size:15px;padding:16px 14px;border-bottom:1px solid #e8e8e8}td{padding:14px}
 .ft{max-width:880px}
-@media(max-width:860px){.pl{grid-template-columns:minmax(0,1fr)}header{padding:36px 16px 12px}header h1{font-size:30px}.gain{min-height:0;font-size:23px}.c{padding:20px}}
+/* 폰: 세로로 길게 쌓지 않고 옆으로 넘겨 본다(다음 카드가 살짝 보임) */
+@media(max-width:860px){.pl{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 16px;scrollbar-width:none}.pl::-webkit-scrollbar{display:none}.pl>.c{flex:0 0 86%;scroll-snap-align:center}header{padding:36px 16px 12px}header h1{font-size:30px;text-wrap:balance}.gain{text-wrap:balance}.gain{min-height:0;font-size:23px}.c{padding:20px}}
 </style>
 <link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
 </head>
