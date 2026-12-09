@@ -355,7 +355,7 @@ textarea{height:auto;min-height:92px;padding:10px 12px;flex:1;resize:vertical}
   .top{position:static;height:auto;padding:16px}
   .top .crumb,.top .btn,.search{display:none}
   .top{position:relative;z-index:6}.top .login .btn{display:inline-flex}.login-p{width:min(300px,calc(100vw - 32px))}  /* 12-07 폰에서 로그인 버튼이 숨어 로그인할 길이 없었다 */
-  .body{padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
+  .body{padding:12px 12px calc(132px + env(safe-area-inset-bottom))}
   .hero .copy{padding:24px 20px}
   .hero h2{font-size:24px}
   #chart{height:240px}
@@ -400,6 +400,16 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
 .btn.pt:hover{background:#2a2e39}
 
 @media(max-width:760px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
+/* 12-09 폰 정리 */
+@media(max-width:760px){
+.side .acct{display:none}
+.tb th,.tb td{padding:0 10px}.tb td[colspan]{white-space:normal;height:auto;padding:14px 12px}
+.paybtns .btn{flex-wrap:wrap;white-space:normal;height:auto;padding-top:10px;padding-bottom:10px}.paybtns .btn span{margin-left:0;flex-basis:100%}
+.box>.hd{flex-wrap:wrap;gap:2px 12px;padding:10px 16px;height:auto}.box>.hd b{white-space:nowrap}
+#mine-go{display:flex;flex-wrap:wrap;gap:8px}#mine-go .btn{flex:1 1 100%;justify-content:center}
+.side .ask a{font-size:12.5px;gap:4px}
+.login-p .lm summary{padding:8px 0}
+}
 </style>
 <link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
 </head>
@@ -924,6 +934,7 @@ document.querySelectorAll("[data-send]").forEach(b=>b.addEventListener("click",a
 function go(p){if(!T[p]||p==="home")p="order";
   document.querySelectorAll(".pane").forEach(e=>e.classList.toggle("on",e.id==="p-"+p));
   document.querySelectorAll(".grp a").forEach(e=>e.classList.toggle("on",e.dataset.p===p));
+  {const on=document.querySelector(".grp a.on");if(on&&innerWidth<=760)on.scrollIntoView({inline:"center",block:"nearest"})}
   document.getElementById("ttl").textContent=T[p][0];document.getElementById("crumb").textContent=T[p][1];window.scrollTo(0,0);if(p==="order")chart();}
 document.querySelectorAll("[data-p],[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const p=a.dataset.p||a.dataset.go;go(p);history.replaceState(null,"","#"+p);}));
 document.getElementById("goform").addEventListener("click",e=>{e.preventDefault();document.getElementById("form").scrollIntoView({behavior:"smooth"});});

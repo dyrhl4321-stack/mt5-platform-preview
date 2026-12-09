@@ -8,25 +8,26 @@ var KAKAO="https://pf.kakao.com/_qnbeX/chat",TG="https://t.me/turtle_system_ea_b
 var page=(location.pathname.split("/").pop()||"index").replace(".html","");
 
 var css=document.createElement("style");css.textContent=
-".th-b{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:7px;height:44px;padding:0 16px;border:0;border-radius:22px;background:#131722;color:#fff;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 6px 20px rgba(19,23,34,.25);cursor:pointer}"+
+"@media(max-width:760px){.th-b{height:38px!important;padding:0 12px!important;right:12px!important;font-size:13px!important}.th-f input{font-size:16px!important}.th-q button{padding:9px 12px}}"+
+".th-b{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:7px;height:44px;padding:0 16px;border:0;border-radius:22px;background:#131722;color:#fff;font-weight:600;font-size:14px;line-height:1;font-family:inherit;box-shadow:0 6px 20px rgba(19,23,34,.25);cursor:pointer}"+
 ".th-b i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f5c518;color:#131722;font-weight:800}"+
 ".th-p{position:fixed;right:18px;bottom:72px;z-index:61;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:#fff;border:1px solid #e0e3eb;border-radius:12px;box-shadow:0 16px 40px rgba(19,23,34,.22);font-family:inherit;overflow:hidden}"+
 ".th-p header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#131722;color:#fff;font-weight:700;font-size:14.5px}.th-p header button{background:none;border:0;color:#b2b5be;font-size:20px;cursor:pointer}"+
 ".th-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55;color:#131722}"+
 ".th-m{max-width:88%;padding:9px 12px;border-radius:10px;background:#f0f3fa;white-space:pre-line}.th-m.me{align-self:flex-end;background:#131722;color:#fff}.th-m a{color:#2962ff;font-weight:600}"+
-".th-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}.th-q button{border:1px solid #d1d4dc;background:#fff;border-radius:16px;padding:6px 10px;font:500 12.5px inherit;font-family:inherit;color:#131722;cursor:pointer}.th-q button:hover{border-color:#131722}"+
-".th-f{display:flex;border-top:1px solid #e0e3eb}.th-f input{flex:1;border:0;padding:12px;font:14px inherit;font-family:inherit;outline:0}.th-f button{border:0;background:#f5c518;padding:0 16px;font-weight:700;font-family:inherit;cursor:pointer}"+
+".th-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}.th-q button{border:1px solid #d1d4dc;background:#fff;border-radius:16px;padding:6px 10px;font-weight:500;font-size:12.5px;font-family:inherit;color:#131722;cursor:pointer}.th-q button:hover{border-color:#131722}"+
+".th-f{display:flex;border-top:1px solid #e0e3eb}.th-f input{flex:1;border:0;padding:12px;font-size:14px;font-family:inherit;outline:0}.th-f button{border:0;background:#f5c518;padding:0 16px;font-weight:700;font-family:inherit;cursor:pointer}"+
 ".th-w{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(19,23,34,.55);padding:16px}"+
 ".th-c{width:min(460px,100%);background:#fff;border-radius:14px;overflow:hidden;font-family:inherit;color:#131722;box-shadow:0 24px 60px rgba(0,0,0,.3)}"+
-".th-c .top{background:#131722;color:#fff;padding:20px 22px}.th-c .top small{display:block;color:#f5c518;font-weight:700;font-size:12px;letter-spacing:.04em}.th-c .top h3{margin:6px 0 0;font-size:21px}"+
+".th-c .top{display:block;height:auto;position:static;border:0;background:#131722;color:#fff;padding:20px 22px}.th-c .top small{display:block;color:#f5c518;font-weight:700;font-size:12px;letter-spacing:.04em}.th-c .top h3{margin:6px 0 0;font-size:21px}"+
 ".th-c ol{margin:0;padding:18px 22px 6px 42px;font-size:14.5px;line-height:1.7}.th-c ol li{margin-bottom:6px}.th-c ol b{font-weight:700}"+
 ".th-c p{margin:0;padding:4px 22px 0;font-size:13px;color:#6a6d78}.th-c .act{display:flex;gap:8px;padding:16px 22px 20px}"+
-".th-c .act a,.th-c .act button{flex:1;height:46px;display:grid;place-items:center;border-radius:8px;font:700 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}"+
+".th-c .act a,.th-c .act button{flex:1;height:46px;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:15px;font-family:inherit;text-decoration:none;cursor:pointer}"+
 ".th-c .go{background:#f5c518;color:#131722;border:0}.th-c .later{background:#fff;color:#131722;border:1px solid #d1d4dc}";
 document.head.appendChild(css);
 
 function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
-function lift(){var s=document.getElementById("sbar");return s?s.offsetHeight+8:0} // my.html 아래 상태 줄 피하기
+function lift(){var s=document.getElementById("sbar")||(innerWidth<=760&&document.getElementById("ask"));return s?s.offsetHeight+8:0} // my.html 아래 상태 줄 피하기
 
 // ── 자주 묻는 질문 (사실만. 매매 추천·수익 이야기 없음) ──
 var FAQ=[
@@ -110,7 +111,7 @@ function welcome(){
 // 앱(홈 화면에 설치)으로 열면 브라우저 뒤로가기가 없다 (12-04 대표 "칼럼 들어가면 뒤로가기 없고 X 누르면 다 닫힘") → 홈 말고 모든 페이지에 [← 뒤로] [홈]
 function backbar(){
  if(page==="index"||page==="v2-home"||page==="admin")return;
- var s=document.createElement("style");s.textContent=".th-n{position:fixed;left:18px;z-index:60;display:flex;height:44px;border-radius:22px;background:#fff;border:1px solid #d1d4dc;box-shadow:0 6px 20px rgba(19,23,34,.14);overflow:hidden;font-family:inherit}.th-n a,.th-n button{display:flex;align-items:center;gap:6px;padding:0 15px;border:0;background:none;color:#131722;font:600 14px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.th-n button{border-right:1px solid #e0e3eb}.th-n a:hover,.th-n button:hover{background:#f0f3fa}@media print{.th-n,.th-b{display:none}}@media(max-width:760px){.th-b{height:38px;padding:0 12px;right:12px;font-size:13px}.th-n{height:38px;left:12px}.th-n a,.th-n button{padding:0 12px;font-size:13px}}";document.head.appendChild(s);
+ var s=document.createElement("style");s.textContent=".th-n{position:fixed;left:18px;z-index:60;display:flex;height:44px;border-radius:22px;background:#fff;border:1px solid #d1d4dc;box-shadow:0 6px 20px rgba(19,23,34,.14);overflow:hidden;font-family:inherit}.th-n a,.th-n button{display:flex;align-items:center;gap:6px;padding:0 15px;border:0;background:none;color:#131722;font-weight:600;font-size:14px;line-height:1;font-family:inherit;text-decoration:none;cursor:pointer}.th-n button{border-right:1px solid #e0e3eb}.th-n a:hover,.th-n button:hover{background:#f0f3fa}@media print{.th-n,.th-b{display:none}}@media(max-width:760px){.th-b{height:38px;padding:0 12px;right:12px;font-size:13px}.th-n{height:38px;left:12px}.th-n a,.th-n button{padding:0 12px;font-size:13px}}";document.head.appendChild(s);
  var n=el('<nav class="th-n" aria-label="이동"><button type="button">← 뒤로</button><a href="./">홈</a></nav>');
  var inSite=document.referrer&&document.referrer.indexOf(location.origin)===0;
  n.querySelector("button").onclick=function(){if(inSite&&history.length>1)history.back();else location.href="./"};

@@ -327,6 +327,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
  .fcta{display:flex;position:fixed;left:12px;right:100px;bottom:12px;z-index:20;gap:8px;transform:translateY(140%);transition:transform .3s cubic-bezier(.22,1,.36,1)}.fcta.on{transform:none}
  .fcta .btn{flex:1;justify-content:center;height:48px;font-size:15px;box-shadow:0 10px 24px -10px rgba(19,23,34,.5)}.fcta .btn:not(.k){flex:0 0 auto}
  footer{padding-bottom:72px}
+ /* 12-09 폰 정리: 고객이 폰으로 들어왔을 때 */
+ .mnav{position:sticky;top:-56px;z-index:6}.top{position:static}
+ .mnav .tabs a{height:36px}
+ main>.sec:first-child{margin-top:0}
+ .head>a{flex:none;height:36px;align-self:flex-start}.head .ha a{height:36px}
+ .seg{grid-template-columns:repeat(3,1fr)}
+ .flow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:66%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.flow::-webkit-scrollbar{display:none}
+ .flow>div{display:block;scroll-snap-align:start;border-bottom:0;border-right:1px solid var(--line2)}.flow i{margin:10px 0 6px}
+ .shot{aspect-ratio:1834/758}
+ .nb{display:block}.nb i{margin-right:6px;vertical-align:-2px}.nb span{margin-top:2px}
+ .cmore span{display:none}.cmore{justify-content:center}
+ #knews:has(.knl){height:auto}.knl{height:auto;overflow:visible}.knl li:nth-child(n+7){display:none}
 }
 </style>
 <link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
@@ -360,7 +372,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 <div>
 <nav class="mnav" aria-label="메뉴">
   <div class="row"><a class="logo" href="./"><span class="mark"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg></span><span><b>TST</b><small>터틀 시스템 트레이딩</small></span></a><div class="ask"><a href="https://pf.kakao.com/_qnbeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 문의"><i class="ti ti-message-circle"></i></a><a href="https://t.me/turtle_system_ea_bot" target="_blank" rel="noopener" aria-label="텔레그램 문의"><i class="ti ti-brand-telegram"></i></a></div></div>
-  <div class="tabs"><a class="on" href="./"><i class="ti ti-layout-dashboard"></i>홈</a><a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a><a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a><a href="columns.html"><i class="ti ti-notebook"></i>칼럼</a><a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점</a><a href="market.html"><i class="ti ti-world"></i>시장</a><a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="files.html"><i class="ti ti-download"></i>자료실</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a><a href="app.html#as"><i class="ti ti-tool"></i>AS</a></div>
+  <div class="tabs"><a class="on" href="./"><i class="ti ti-layout-dashboard"></i>홈</a><a href="app.html#order"><i class="ti ti-file-pencil"></i>제작 신청</a><a href="plans.html"><i class="ti ti-stack-2"></i>플랜</a><a href="columns.html"><i class="ti ti-notebook"></i>칼럼</a><a href="columns.html#m1"><i class="ti ti-eye"></i>TST 관점</a><a href="market.html"><i class="ti ti-world"></i>시장</a><a href="about.html"><i class="ti ti-flag"></i>만든 이유</a><a href="my.html"><i class="ti ti-cpu"></i>내 자동매매</a><a href="files.html"><i class="ti ti-download"></i>자료실</a><a href="install.html"><i class="ti ti-device-mobile-down"></i>앱 설치</a><a href="app.html#as"><i class="ti ti-tool"></i>AS</a></div>
 </nav>
 <div class="top">
   <div class="tape">
@@ -527,7 +539,7 @@ document.addEventListener("click",function(e){var a=e.target.closest('a[href="my
 var w=window.open("my.html","tst-my","popup=yes,width=1360,height=880");if(w){e.preventDefault();try{w.focus()}catch(_){}}});</script>
 <script>
 /* 칼럼: columns.html 의 글에서 최신 4편을 읽어 썸네일 카드로 (실패하면 위 목록 그대로) */
-(function(){const KW={c1:'승률 100%',c2:'손절',c3:'알파',c4:'경험',c5:'방주',c6:'승률 90%',c7:'연패',c8:'비용',c9:'다섯 가지',c10:'손익비',c11:'물타기'},MOT={c1:'d',c6:'d',c7:'d',c8:'b',c10:'b',c11:'s'},LOSS={c1:[13],c6:[4,15],c7:[8,9,10,11,12]};
+(function(){const KW={c1:'승률 100%',c2:'손절',c3:'알파',c4:'경험',c5:'방주',c6:'승률 90%',c7:'연패',c8:'비용',c9:'알파',c15:'다섯 가지',c10:'승률',c11:'물타기',c12:'매매 횟수',c13:'과최적화',c14:'장이 바뀔 때'},MOT={c1:'d',c6:'d',c7:'d',c8:'b',c10:'b',c11:'s',c12:'b',c13:'d'},LOSS={c1:[13],c6:[4,15],c7:[8,9,10,11,12]};
 // 같은 그림 함수가 columns.html 에도 있다 (고치면 둘 다)
 function thumb(id){let s=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;const r=()=>(s=(s*1103515245+12345)>>>0)/4294967296;
  const Y='#f5c518',K='#4c505b',m=MOT[id]||'c';let g='';
