@@ -48,6 +48,28 @@ td.n,th.n{text-align:right}tr.c{cursor:pointer}tr.c:hover td{background:#f8f9fc}
 .chg{display:grid;gap:8px}.chp{border:1px solid #1c2030;border-radius:6px;overflow:hidden;background:#0b0e14;min-width:0}.chp .hd{display:flex;align-items:center;gap:8px;padding:5px 9px;font:12px "Cascadia Mono",Consolas,monospace;color:#c9ccd3;border-bottom:1px solid #1c2030}.chp .hd b{color:#fff}.chp .hd em{font-style:normal;margin-left:auto;color:#fff}.chp .hd .ma{color:#8a93a6}.chp .hd .ma i{font-style:normal}.chp .cv{height:300px}.chp .wt{color:#8a93a6;font-size:12px;padding:14px}tr.why td{white-space:normal!important;cursor:pointer;background:#f7f8fb;font-size:12.5px;color:#3b4252}tr.why ul{margin:6px 0 2px 18px;padding:0;line-height:1.6}.tfb{display:inline-flex;gap:2px;margin:0 6px;vertical-align:middle}.tfb button{border:1px solid var(--rule2);background:#fff;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;cursor:pointer}.tfb button.on{background:#131722;color:#fff;border-color:#131722}
 
 @media(max-width:760px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
+/* 폰: 고객 표 7칸이 한 글자씩 꺾여 못 읽음 → 고객마다 카드 한 장(칸 이름은 작은 글씨로) */
+@media (max-width:760px){
+#t-cus>.box>table,#t-cus>.box>table>tbody{display:block;width:100%}
+#t-cus>.box>table>thead{display:none}
+#t-cus>.box>table>tbody>tr.c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:14px;border-bottom:1px solid var(--rule)}
+#t-cus>.box>table>tbody>tr.c>td{display:block;padding:0;border:0;width:auto;text-align:left;min-width:0}
+#t-cus>.box>table>tbody>tr.c>td:nth-child(1),#t-cus>.box>table>tbody>tr.c>td:nth-child(6),#t-cus>.box>table>tbody>tr.c>td:nth-child(7){grid-column:1/-1}
+#t-cus>.box>table>tbody>tr.c>td:nth-child(n+2):before{display:block;font-size:11.5px;font-weight:600;color:var(--dim,#787b86);margin-bottom:3px}
+#t-cus>.box>table>tbody>tr.c>td:nth-child(2):before{content:"연결 · 상태"}
+#t-cus>.box>table>tbody>tr.c>td:nth-child(3):before{content:"계좌"}
+#t-cus>.box>table>tbody>tr.c>td:nth-child(4):before{content:"잔고 · 평가"}
+#t-cus>.box>table>tbody>tr.c>td:nth-child(5):before{content:"오늘"}
+#t-cus>.box>table>tbody>tr.c>td:nth-child(6):before{content:"포지션 · 켜진 종목"}
+#t-cus>.box>table>tbody>tr.c>td:nth-child(7):before{content:"관리 · 자료실"}
+#t-cus>.box>table>tbody>tr.det,#t-cus>.box>table>tbody>tr.det>td{display:block}
+#t-cus>.box>table>tbody>tr.det>td{padding:8px}
+.det .cols>div{overflow-x:auto}
+#t-req .box,#t-fil .box,#t-dl .box{overflow-x:auto}
+.find{width:100%}
+#at{white-space:nowrap;font-size:11.5px}
+}
+.bq{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.bq span{font-size:11.5px;color:var(--dim);font-weight:600}
 </style>
 </head>
 <body>
@@ -117,7 +139,7 @@ function row(c){
   <td class="who"><b>${E(c.email)}</b>${M(c.id).agreed?'<span class="tag ag">✓ 대표 전략</span>':""}<small>${c.source==="kmong"?'<span class="tag k">크몽</span>':'<span class="tag n">직접</span>'}가입 ${E(new Date(c.joined).toLocaleDateString("ko-KR"))}${ea?` · EA ${E(ea.name)} v${E(ea.version)}`:""}${Number(c.as_open)?` <span class="tag w">AS ${Number(c.as_open)}</span>`:""}</small></td>
   <td>${dv?(fresh(dv.seen_at)?'<span class="tag ok">연결</span>':'<span class="tag no">끊김</span>')+`<span class="dim">${E(ago(dv.seen_at)||"신호 없음")}</span>`:'<span class="dim">PC 없음</span>'}<div>${st}</div></td>
   <td>${dv&&dv.status?`<span class="tag ${s.is_demo?"n":"w"}">${s.is_demo?"데모":"실계좌"}</span><span class="dim">…${E(s.account_tail)}</span>${s.upd?`<div class="dim" title="${E(s.upd.why||"")}">판 ${E(String(s.upd.current||"—").slice(-4))}${s.upd.latest>s.upd.current?" → "+E(String(s.upd.latest).slice(-4)):""}${s.upd.failed_version?" · 실패 "+E(String(s.upd.failed_version).slice(-4)):""} · ${E(s.upd.state||"")}</div>`:""}`:"—"}</td>
-  <td class="n">${money(s.balance,s.currency)}<div class="dim">${money(s.equity,s.currency)}</div></td>
+  <td class="n"><div class="bq"><span>잔고</span><b>${money(s.balance,s.currency)}</b></div><div class="bq"><span>평가금</span>${money(s.equity,s.currency)}</div>${s.balance!=null&&s.equity!=null?`<div class="bq dim"><span>열린 손익</span>${s.equity-s.balance>=0?"+":""}${(s.equity-s.balance).toFixed(2)}</div>`:""}</td>
   <td class="n">${sg(s.day_pnl)}${used!=null?`<div class="dim">한도 ${used.toFixed(0)}%</div>`:""}</td>
   <td><b>${(s.open||[]).length?(s.open||[]).length+"개":'<span class="dim">없음</span>'}</b>${(s.open||[]).length?" "+E((s.open||[]).map(o=>o.symbol+(o.dir==="buy"||o.dir==="B"?"↑":"↓")).join(" ")):""}${(s.orders||[]).length?` <span class="tag w">대기 ${(s.orders||[]).length}</span>`:""}<div class="dim">${on.length?E(on.join(" · ")):"켜진 종목 없음"}</div></td>
   <td>${man(c)}<div style="margin-top:4px">${acc(c.id,c.activated)}${Number(c.req_open)?'<span class="tag w">신청</span>':""}${c.got?` <span class="dim">받음 ${E(ago(c.got))}</span>`:""}</div></td></tr>`+(openId===c.id?det(c):"");
