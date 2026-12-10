@@ -89,7 +89,7 @@ AR.forEach(a=>{const sm=a.querySelector('small'),t=[...sm.childNodes].filter(n=>
  sm.insertAdjacentHTML('beforeend','<span class="rt">'+min+'분</span>')});
 const ORD=['m3','m2','m1',...AR.map(a=>a.id).filter(i=>i[0]!=='m').reverse()];
 document.getElementById('cards').innerHTML=ORD.map(i=>{const d=D[i];return `<a class="card" href="#${i}">${thumb(i)}<div class="cb"><small>${d.meta} · ${d.min}분</small><b>${d.title}</b><p>${d.sum}</p></div></a>`}).join('');
-document.getElementById('cnt').textContent='관점 1 · 칼럼 '+(ORD.length-1)+'편';
+document.getElementById('cnt').textContent='관점 '+ORD.filter(i=>i[0]==='m').length+' · 칼럼 '+ORD.filter(i=>i[0]!=='m').length+'편';
 // 읽은 만큼 막대 · 지금 읽는 글을 목록에 표시
 const pg=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 const NV=[...document.querySelectorAll('main>nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)NV.forEach(n=>n.classList.toggle('on',n.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});AR.forEach(a=>io.observe(a));
