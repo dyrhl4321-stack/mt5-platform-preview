@@ -410,6 +410,7 @@ body{font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Malgun Goth
 .side .ask a{font-size:12.5px;gap:4px}
 .login-p .lm summary{padding:8px 0}
 }
+.planb{margin:2px 4px 2px 0;min-height:44px}.planb[aria-pressed="true"]{background:#111827;color:#fff;border-color:#111827}.planb[aria-pressed="true"] b{color:#fff}
 </style>
 <link rel="manifest" href="my.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#131722">
 </head>
@@ -1021,20 +1022,24 @@ function ruleLeft(){
 }
 $("as-ea").addEventListener("change",ruleLeft);
 // 바로 결제(페이앱): 관리자가 넣은 견적이 있으면 금액이 보이고 버튼이 켜진다. 결제창은 서버 함수 'pay' 가 만들어 준다.
-let quote=null;
+let quote=null,plan=null;const PLAN={"제작":350000,"백테":620000,"올인원":1250000};
 async function loadPay(){
   if(!sb||!me){$("pay-hint").innerHTML='<a href="#" id="pay-login">로그인하시면 받은 견적이 보입니다</a>';$("pay-login").onclick=e=>{e.preventDefault();$("login-p").hidden=false;$("login-p").scrollIntoView({block:"center"})};return}
   const {data,error}=await sb.from("orders").select("id,title,amount,status,paid_at").in("status",["quote","paid"]).order("created_at",{ascending:false}).limit(5);
   if(error||!data)return; // 결제 표가 아직 없으면 지금 화면 그대로
   quote=data.find(o=>o.status==="quote")||null;const paid=data.find(o=>o.status==="paid"),kmong=FROM_KMONG||prof.source==="kmong",m=$("pay-msg");
-  const o=quote||paid;if(o)$("pay-amt").innerHTML=`<b>${Number(o.amount).toLocaleString("ko-KR")}원</b> · ${esc(o.title)}${o.status==="paid"?" · 결제 완료":""}`;
-  $("pay-direct").disabled=!quote;$("pay-hint").textContent=quote?"아래 금액을 확인하고 결제하시면 됩니다":paid?"결제가 끝났습니다":"아직 받은 견적이 없습니다 · 상담 뒤 열립니다";$("pay-phw").hidden=!quote||kmong;
+  const pick=!quote&&!kmong; // 받은 견적이 없으면 플랜 가격으로 고객이 직접 고른다(가격은 서버 my_plan_order 가 다시 정함)
+  if(quote)$("pay-amt").innerHTML=`<b>${Number(quote.amount).toLocaleString("ko-KR")}원</b> · ${esc(quote.title)}`;
+  else if(pick){$("pay-amt").innerHTML=Object.keys(PLAN).map(k=>`<button type="button" class="btn planb" data-plan="${k}" aria-pressed="${plan===k}">${k} <b>${PLAN[k].toLocaleString("ko-KR")}원</b></button>`).join(" ");$("pay-amt").onclick=e=>{const b=e.target.closest("[data-plan]");if(!b)return;plan=b.dataset.plan;loadPay()}}
+  else if(paid)$("pay-amt").innerHTML=`<b>${Number(paid.amount).toLocaleString("ko-KR")}원</b> · ${esc(paid.title)} · 결제 완료`;
+  $("pay-direct").disabled=!(quote||(pick&&plan));$("pay-hint").textContent=quote?"아래 금액을 확인하고 결제하시면 됩니다":pick?(plan?"아래 금액을 확인하고 결제하시면 됩니다":paid?"결제하신 내역이 있습니다 · 더 결제하시려면 플랜을 고르세요":"플랜을 고르시면 결제할 수 있습니다"):paid?"결제가 끝났습니다":"아직 받은 견적이 없습니다 · 상담 뒤 열립니다";$("pay-phw").hidden=!(quote||(pick&&plan))||kmong;
   if(/[?&]paid=1/.test(location.search)){m.hidden=false;m.textContent=quote?"결제 확인을 기다리는 중입니다. 결제를 마치셨다면 잠시 뒤 새로고침해 주세요.":"결제가 확인됐습니다. 감사합니다."}
 }
 $("pay-direct").onclick=async()=>{
-  const m=$("pay-msg"),b=$("pay-direct"),say=t=>{m.hidden=false;m.textContent=t};if(!quote||!sb)return;
+  const m=$("pay-msg"),b=$("pay-direct"),say=t=>{m.hidden=false;m.textContent=t};if(!(quote||plan)||!sb)return;
   const phone=$("pay-ph").value.replace(/\D/g,"");if(!/^01[016789]\d{7,8}$/.test(phone)){say("휴대폰 번호를 숫자로 적어 주세요.");$("pay-ph").focus();return}
   b.disabled=true;say("결제창을 여는 중입니다…");
+  if(!quote){const r=await sb.rpc("my_plan_order",{p_plan:plan});if(r.error||!r.data){b.disabled=false;say("결제를 준비하지 못했습니다. 잠시 뒤 다시 눌러 주시거나 카카오톡으로 알려 주세요.");return}quote={id:r.data}}
   const {data,error}=await sb.functions.invoke("pay",{body:{order:quote.id,phone}});
   if(error||!data||!data.url){b.disabled=false;say("결제창을 열지 못했습니다. 잠시 뒤 다시 눌러 주시거나 카카오톡으로 알려 주세요.");return}
   location.href=data.url;
