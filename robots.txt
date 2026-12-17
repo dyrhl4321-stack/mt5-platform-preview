@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /my
-Disallow: /files
-Disallow: /app
-Disallow: /panel-demo
-Sitemap: https://tst-ea.pages.dev/sitemap.xml
