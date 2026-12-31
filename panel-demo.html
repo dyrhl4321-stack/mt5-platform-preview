@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TST</title>
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131722'/%3E%3Cpath d='M5.5 23.5A10.5 10.5 0 0 1 26.5 23.5Z' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Crect x='10' y='17' width='2.4' height='4' fill='%237fb39a'/%3E%3Crect x='15' y='14' width='2.4' height='6' fill='%237fb39a'/%3E%3Crect x='20' y='16' width='2.4' height='4.5' fill='%237fb39a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 껍데기 = 플랫폼(h-app.html)에서 그대로. 아이콘·글꼴은 인터넷이 없으면 기본 글꼴로 보임 */
+
+/* 트레이딩뷰 + 밸리 AI 한 방울. 색 값 = 트레이딩뷰 실측(#131722 · #2a2e39 · #d1d4dc · #2962ff · #f23645).
+   기본색 = 먹색 #131722 와 옅은 단계, 포인트 = 은은한 초록 #3e6e5c(터틀) — 신청 버튼·AI 표시에만. 차트 봉 색(빨강·파랑)은 그대로. 차트는 트뷰 다크.
+   모서리: 상자 6px · 버튼/입력 6px · 작은 표시 4px. 초록·주황·금색 없음 */
+:root{
+  --bg:#f0f3fa; --pane:#fff; --rule:#e0e3eb; --rule2:#d1d4dc;
+  --tx:#2a2e39; --hi:#131722; --dim:#6a6d78; --mute:#9598a1;
+  --ink:#131722; --ink2:#000; --soft:#f0f3fa;
+  --side:#131722; --side2:#2a2e39; --sidetx:#b2b5be;
+  --up:#f23645; --dn:#2962ff; --pt:#3e6e5c; --pt-soft:#e8f0ec;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.n{font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100dvh}
+
+/* 왼쪽 메뉴 */
+.side{position:sticky;top:0;height:100dvh;background:var(--side);color:var(--sidetx);display:flex;flex-direction:column;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;height:64px;padding:0 22px;font-weight:700;font-size:16px;color:#fff;flex:none;border-bottom:1px solid #22252c}
+.logo span{display:flex;flex-direction:column;line-height:1.2;font-size:17px;font-weight:800;letter-spacing:.06em}
+.logo .mark{width:34px;height:26px;flex:none}
+.logo small{font-size:11px;font-weight:500;color:var(--sidetx);letter-spacing:0}
+.logo i{width:10px;height:20px;background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(var(--pt),var(--pt)) center 4px/10px 10px no-repeat}
+.grp{padding:18px 12px 4px}
+.grp h4{margin:0 10px 8px;font-size:12px;font-weight:600;color:#5d636e;letter-spacing:.02em}
+.grp a{position:relative;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border-radius:6px;font-size:15px;font-weight:500;transition:background .15s,color .15s}
+.grp a:hover{background:var(--side2);color:#fff}
+.grp a.on{background:var(--side2);color:#fff;font-weight:600}
+.grp a.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:#fff;border-radius:0 2px 2px 0}
+.grp a small{font-size:11px;font-weight:600;color:#fff;background:#2c2f37;padding:1px 6px;border-radius:4px}
+.side .fill{flex:1 0 0}
+.side .acct{display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:10px;border-radius:6px;border:1px solid #22252c;color:var(--sidetx);font:inherit;text-align:left;background:none;cursor:pointer;flex:none}
+.side .acct:hover{background:var(--side2);color:#fff}
+.side .acct .av{width:30px;height:30px;flex:none;border-radius:50%;background:#2c2f37;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.side .acct span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.side .acct b{color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .acct small{font-size:11.5px;color:#8a8f99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .ask{margin:0 12px 10px;padding:12px;border:1px solid #22252c;border-radius:6px;flex:none}
+.side .ask h5{margin:0 0 8px;font-size:12px;font-weight:600;color:#8a8f99}
+.side .ask a{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:5px;font-size:13.5px;color:#d6d9de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .ask a:hover{background:var(--side2);color:#fff}
+.side .ask a i{font-size:17px;flex:none}
+.side .ask a.kt i{color:#fee500}.side .ask a.tg i{color:#4aa3e8}
+.side .ask a[hidden]{display:none}.side .ask .mo{display:none}
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:64px;padding:0 32px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top h1{font-size:19px;font-weight:700;color:var(--hi);letter-spacing:-.01em}
+.top .crumb{font-size:13px;color:var(--mute)}
+.top .sp{flex:1}
+.body{padding:28px 32px 48px;max-width:1280px}
+.pane{display:none}
+.pane.on{display:block;animation:in .25s ease-out}
+.lead{font-size:17px;color:var(--hi);margin-bottom:16px}
+.chip{display:inline-block;height:20px;line-height:20px;padding:0 7px;border-radius:4px;background:var(--soft);color:var(--hi);font-size:11px;font-weight:800}
+.watch{display:none;position:sticky;top:0;height:100dvh;background:var(--pane);border-left:1px solid var(--rule);overflow:auto}
+.watch .hd{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 18px;border-bottom:1px solid var(--rule);font-weight:700;color:var(--hi)}
+.watch .hd span{font-size:12px;font-weight:500;color:var(--mute)}
+.watch table{border-collapse:collapse;width:100%;font-size:13.5px}
+.watch th{height:32px;padding:0 18px;text-align:right;font-size:12px;font-weight:500;color:var(--dim);border-bottom:1px solid var(--rule)}
+.watch td{height:44px;padding:0 18px;text-align:right;border-bottom:1px solid #f0f1f3}
+.watch th:first-child,.watch td:first-child{text-align:left}
+.watch td b{display:block;color:var(--hi);font-weight:700;line-height:1.2}
+.watch td small{color:var(--mute);font-size:11.5px}
+.watch tr:hover td{background:#f9fafb}
+.watch .u{color:var(--up)}.watch .d{color:var(--dn)}
+.watch .sec2{padding:16px 18px;border-top:1px solid var(--rule)}
+.watch .sec2 h5{margin:0 0 8px;font-size:13px;color:var(--hi)}
+.watch .sec2 li{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--tx)}
+.watch .sec2 li span{color:var(--mute)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--dn);outline-offset:2px}
+.acc{color:#b2b5be;font-size:13.5px}.acc b{color:#fff}.sp{flex:1}
+.run{display:flex;align-items:center;gap:8px;font-weight:700}.run i{width:9px;height:9px;border-radius:50%;background:#7fb39a}
+.run.wait i{background:#f0b429}.run.off i{background:#f23645}
+.box{background:var(--pane);border:1px solid var(--rule);border-radius:6px;min-width:0}
+.box>.t{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 20px;border-bottom:1px solid var(--rule)}
+.box>.t b{font-size:16px;color:var(--hi)}.box>.t span{font-size:13px;color:var(--dim)}
+.alert{padding:12px 20px;border-radius:6px;border:1px solid #f3b5ba;background:#fdecee;color:#8c1521;font-weight:600}
+.stop{padding:18px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stop .say{flex:1 1 260px}.stop .say b{display:block;font-size:17px;color:var(--hi)}.stop .say span{font-size:13.5px;color:var(--dim)}
+.btn{height:44px;padding:0 18px;border:1px solid var(--rule2);border-radius:6px;background:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.lk{padding:28px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.lk .qr{width:220px;height:220px;padding:10px;border:1px solid var(--rule);border-radius:8px;background:#fff;margin-bottom:10px}.lk .qr svg{width:100%;height:100%;display:block}
+.lk .say{font-size:17px;font-weight:700;color:var(--hi)}
+.lk ol{list-style:none;display:flex;gap:18px;padding:0;margin:10px 0 0;font-size:13px;color:var(--dim)}.lk ol li b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--hi);font-size:11px;margin-right:5px}
+.lk.on{padding:10px 16px;flex-direction:row;justify-content:flex-start;gap:8px;font-size:13.5px;color:var(--dim)}.lk.on .ti{color:var(--hi);font-size:18px}.lk.on b{color:var(--hi)}
+.lkm{position:fixed;inset:0;z-index:50;background:rgba(19,23,34,.55);display:grid;place-items:center;padding:16px}
+.lkd{width:min(420px,100%);background:#fff;border-radius:10px;padding:28px 24px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+.lkd>.ti{font-size:34px;color:var(--hi)}.lkd b{font-size:19px;color:var(--hi)}.lkd .who{font-size:16px;color:var(--hi);font-weight:600;background:var(--soft);border-radius:6px;padding:6px 12px;margin:2px 0 4px}
+.lkd .btn{width:100%;margin-top:6px}.lkd .btn.ink{height:52px;font-size:16px;margin-top:12px}.btn.ghost{border-color:transparent;background:none;color:var(--dim);height:38px}
+.btn:hover{background:#f6f7fa}.btn.ink{background:var(--hi);border-color:var(--hi);color:#fff}.btn.red{background:#d7263a;border-color:#d7263a;color:#fff}.btn.pt{background:var(--pt);border-color:var(--pt);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.cf{border-top:1px solid var(--rule);padding:14px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f6f7fa}.cf p{flex:1 1 260px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,1fr)}.facts div{padding:14px 20px;border-right:1px solid var(--rule)}.facts div:last-child{border:0}
+.facts dt{font-size:13px;color:var(--dim)}.facts dd{font-size:20px;font-weight:700;color:var(--hi)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:150px 92px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.row:last-child{border:0}.row.h{padding:9px 20px;font-size:12.5px;color:var(--dim);background:#f8f9fc}
+.row .nm b{display:block;font-size:15.5px;color:var(--hi);line-height:1.3}.row .nm small{color:var(--dim)}
+.row.off .set,.row.off .out{opacity:.45}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;background:none;border:0;padding:6px 0}
+.sw i{width:42px;height:24px;border-radius:12px;background:#c3c7d1;position:relative;flex:none;transition:background .15s}.sw i:after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true] i{background:var(--pt)}.sw[aria-checked=true] i:after{left:21px}
+.set{display:flex;align-items:center;gap:12px}.set input[type=range]{flex:1;min-width:60px;accent-color:var(--hi)}
+.num{display:flex;align-items:center;border:1px solid var(--rule2);border-radius:6px;height:40px;padding:0 10px;background:#fff}.num input{width:58px;border:0;outline:0;text-align:right;background:none;font-weight:600}.num span{color:var(--dim);margin-left:4px}
+.num:focus-within{border-color:var(--hi)}.num.bad{border-color:var(--up);background:#fdecee}
+.out b{display:block;color:var(--hi)}.out small{color:var(--dim)}.out small.no{color:#b3202f;font-weight:600}
+.lim{padding:4px 20px 12px}.lim label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}.lim label:last-child{border:0}.lim label span em{display:block;font-style:normal;font-size:12.5px;color:var(--dim);line-height:1.35}
+.sum{padding:12px 20px;font-size:13.5px;color:var(--dim);border-top:1px solid var(--rule)}.sum b{color:var(--hi)}
+.log li{display:flex;gap:14px;padding:10px 20px;border-bottom:1px solid var(--rule);font-size:14px}.log li:last-child{border:0}.log time{color:var(--dim);flex:none}
+.save{position:sticky;bottom:0;background:#fff;border:1px solid var(--rule2);border-radius:6px;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.save p{flex:1 1 200px;font-weight:600}.save p small{display:block;font-weight:400;color:var(--dim)}
+.pre{display:flex;gap:6px;grid-column:1/-1;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim)}.chipb{height:34px;padding:0 12px;border:1px solid var(--rule2);border-radius:6px;background:#fff;cursor:pointer;font-size:13.5px}.chipb:hover{background:#f6f7fa}.chipb.on{background:var(--hi);border-color:var(--hi);color:#fff;font-weight:600}.chipb.fix{border-color:#b3202f;color:#b3202f;font-weight:600}.pre .sp{flex:1}
+.now{padding:14px 20px;border-top:1px solid var(--rule);font-size:15px;color:var(--hi);display:flex;flex-direction:column;gap:6px}.now div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.use{padding:0 20px 14px}.use .g{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}.use .g i{display:block;height:100%;background:var(--hi)}.use .g i.hot{background:#d7263a}.use p{font-size:13px;color:var(--dim);margin-bottom:6px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule)}.chk li{background:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;font-size:14px}.chk i{font-size:20px;color:var(--pt)}.chk li.x i{color:#d7263a}.chk li.x{color:#b3202f;font-weight:600}
+.ops li{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.ops li:last-child{border:0}.ops b{color:var(--hi)}.ops small{display:block;color:var(--dim)}.ops .r{text-align:right}
+.two3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:1000px){.two3{grid-template-columns:minmax(0,1fr)}}
+.guide{padding:16px 20px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:16px;align-items:center}.guide b{display:block;color:var(--hi)}.guide span{font-size:13.5px;color:var(--dim)}@media(max-width:820px){.guide{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--rule)}.faq details:last-child{border:0}.faq summary{padding:15px 20px;font-weight:600;color:var(--hi);cursor:pointer}.faq p{padding:0 20px 16px;line-height:1.7}
+.dif{flex-basis:100%;font-size:13.5px;color:var(--tx)}.dif li{padding:2px 0}.dif .up{color:#b3202f;font-weight:600}
+.tst{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--hi);color:#fff;padding:12px 20px;border-radius:6px;z-index:20;font-weight:600}
+body.big{zoom:1.15}
+.top .fz{height:34px;padding:0 10px;border:1px solid var(--rule2);border-radius:6px;background:#fff;cursor:pointer;font-size:13px}
+.foot{font-size:12.5px;color:var(--dim)}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .now,.use,.ops li,.guide{padding-left:16px;padding-right:16px}.chk{grid-template-columns:1fr 1fr}.save{bottom:8px}
+ 
+ .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.facts dd{font-size:17px}
+ .row.h{display:none}.row{grid-template-columns:1fr auto;gap:10px;padding:14px 16px}.row .set,.row .out{grid-column:1/-1}.row .out{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+ .box>.t{padding:8px 16px}.stop{padding:16px}.stop .btn{flex:1 1 100%;height:52px}.cf .btn{flex:1}
+ .lim,.sum,.log li{padding-left:16px;padding-right:16px}
+}
+
+body{font-variant-numeric:tabular-nums}
+.top .acc{white-space:nowrap;color:var(--dim);font-size:13.5px}.top .acc b{color:var(--hi)}
+.run{color:var(--hi)}
+.ch{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden;min-width:0}
+.ch:fullscreen{border-radius:0;display:flex;flex-direction:column}.ch:fullscreen .cbox{flex:1;min-height:0}.ch:fullscreen .cw{display:flex;flex-direction:column}.ch:fullscreen .cv{flex:1;height:auto!important}
+.tb1{display:flex;align-items:center;gap:1px;padding:6px 8px;border-bottom:1px solid var(--rule);font-size:14px;overflow-x:auto}
+.tb1 b{display:flex;align-items:center;height:34px;padding:0 14px;border-radius:17px;background:var(--bg);color:var(--hi);font-size:15px;margin-right:6px}
+.tb1 u{width:1px;height:22px;background:var(--rule);margin:0 6px;flex:none}
+.tb1 button,.tools button,.rg button{height:34px;min-width:34px;padding:0 8px;border:0;border-radius:4px;background:none;color:var(--tx);cursor:pointer;white-space:nowrap;flex:none}.tb1 button:hover,.tools button:hover,.rg button:hover{background:var(--bg)}.tb1 button.on{background:#e6e9f1;font-weight:700}
+.cbox{display:grid;grid-template-columns:48px minmax(0,1fr)}.tools{display:flex;flex-direction:column;gap:4px;padding:8px 7px;border-right:1px solid var(--rule)}.tools button{font-size:20px;padding:0;display:grid;place-items:center}.tools button.on{background:var(--hi);color:#fff}
+.rg{display:flex;align-items:center;gap:2px;padding:4px 8px;border-top:1px solid var(--rule);font-size:13.5px}.rg .sp{flex:1}.rg time{color:var(--tx);padding-right:8px;white-space:nowrap}
+.ba{display:flex;gap:6px;align-items:center;margin-bottom:2px}.ba span{border:1px solid;border-radius:4px;padding:1px 10px;text-align:center;line-height:1.3;font-weight:600;background:#131722}.ba small{display:block;font-size:10.5px;font-weight:400}.ba .s{color:#f23645}.ba .b{color:#5b8cff}
+.lg h6{margin:0 0 3px;font-size:14.5px;font-weight:600;color:#d1d4dc}
+.cw{position:relative;background:#131722;min-width:0}.lg{position:absolute;z-index:3;left:12px;top:8px;font-size:12.5px;pointer-events:none;color:#b2b5be;line-height:1.6}.lg .u{color:var(--up)}.lg .d{color:#5b8cff}
+.cv{height:max(400px,calc(100dvh - 430px))}.cr{height:110px;border-top:1px solid #2a2e39}.cm{padding:40px 20px;color:#9598a1}
+.dr{padding:7px 12px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--rule)}
+.watch tr{cursor:pointer}.watch tr.on td{background:#f0f3fa}.watch td,.watch th{padding:0 8px}.watch td:first-child,.watch th:first-child{padding-left:16px}.watch td:last-child,.watch th:last-child{padding-right:16px}.watch td{height:52px;white-space:nowrap}.dt{padding:18px 16px;border-top:6px solid var(--bg)}.dt b{font-size:17px;color:var(--hi)}.dt p{color:var(--dim);font-size:13px}.dt .p{font-size:30px;font-weight:700;color:var(--hi);line-height:1.3}.dt .p small{font-size:14px;margin-left:8px;font-weight:600}.dt .u{color:var(--up)}.dt .d{color:var(--dn)}.dt dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:10px;font-size:13.5px}.dt dt{color:var(--dim);font-size:12px}.dt dd{color:var(--hi);font-weight:600}.watch td em{font-style:normal;display:block;font-size:11.5px;color:var(--dim);line-height:1.2}.watch td em.no{color:#b3202f}
+.watch .hd span.off{color:#b3202f}.q1{display:none}.q1 table{border-collapse:collapse;width:100%}.q1 td,.q1 th{padding:10px 16px;text-align:right;border-bottom:1px solid #f0f1f3;font-size:14px}.q1 th{font-size:12px;color:var(--dim);font-weight:500}.q1 td:first-child,.q1 th:first-child{text-align:left}.q1 td b{display:block;color:var(--hi)}.q1 td small,.q1 td em{font-style:normal;color:var(--dim);font-size:11.5px;display:block}.q1 tr.on td{background:#f0f3fa}.q1 .u{color:var(--up)}.q1 .d{color:var(--dn)}
+@media(max-width:1359px){.q1{display:block}}@media(max-width:820px){.cv{height:320px}.lg div:not(.ba){display:none}.ba span{padding:0 6px;font-size:11.5px}.ba small{display:none}.cr{height:90px}.tb1{flex-wrap:nowrap;overflow-x:auto}}.run{font-size:14px;white-space:nowrap}
+.pane{display:none}.pane.on{display:grid;gap:16px;animation:none;opacity:1}
+.grp a{cursor:pointer}.grp a span{display:flex;align-items:center;gap:10px}.grp a i{font-size:18px}.watch td:first-child,.q1 td:first-child{white-space:normal}.watch td small,.q1 td small{display:block;line-height:1.25}.watch td:first-child{min-width:104px}.watch small.no,.q1 small.no{color:#b3202f}.body{padding:16px;max-width:none}.stop{padding:12px 20px}.facts div{padding:9px 20px}.facts dd{font-size:17px}@media(min-width:821px){.app{grid-template-columns:200px minmax(0,1fr)}}
+.wl{padding:4px 18px}.wl li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f1f3;font-size:13.5px}.wl b{display:block;color:var(--hi)}.wl small{color:var(--dim)}.wl em{font-style:normal;font-weight:600}.wl em.off{color:var(--dim);font-weight:500}
+.side .ask a[target]{color:#d6d9de}
+@media(min-width:1360px){.app{grid-template-columns:200px minmax(0,1fr) 356px}.watch{display:block}}
+@media(min-width:1360px) and (max-width:1620px){.row{grid-template-columns:120px 84px minmax(0,1fr) 140px;gap:12px}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;z-index:8;height:auto;flex-direction:row;align-items:center;overflow-x:auto}
+ .logo{border:0;height:56px;padding:0 14px}.logo small,.grp h4,.side .fill,.side .ask{display:none}
+ .q1 td,.q1 th{padding:10px 8px;font-size:13px}.rg{flex-wrap:wrap}.rg #ck,body.big #ck{white-space:normal}body.big .q1 td,body.big .q1 th{padding:10px 5px}
+ .logo svg{display:none}.logo{padding:0 8px 0 14px}body.big .logo{display:none}
+ .grp{display:flex;padding:0 4px}.grp a{white-space:nowrap;height:40px;padding:0 10px;font-size:14px}.grp a small,.grp a i{display:none}
+ .top{flex-wrap:wrap;height:auto;min-height:52px;padding:8px 16px;position:static}.body{padding:12px 12px 96px}}
+
+/* ── MT5 결 어두운 터미널 (12-03 대표: "mt5처럼 · 실제 프로그램을 내가 열어서 작동하고 있나 같은 느낌") ──
+   위 밝은 규칙을 덮어쓴다. 배치 = 위 메뉴줄 · 도구줄 / 왼쪽 종목 / 가운데 작업 / 아래 도구 상자 / 맨 아래 상태 줄. 모서리 2px, 숫자 고정폭 */
+:root{--bg:#0b0d12;--pane:#12151c;--head:#171b24;--rule:#232733;--rule2:#30364a;--tx:#c3c7d0;--hi:#eceef2;--dim:#868b97;--mute:#5d6371;--ink:#eceef2;--soft:#1b1f2a;--side:#07080b;--side2:#1b1f2a;--sidetx:#a3a8b3;--dn:#4c7dff;--pt:#5f9c84;--mono:"Cascadia Mono","JetBrains Mono",Consolas,ui-monospace,monospace}
+body{background:var(--bg);color:var(--tx);font-size:13px;line-height:1.45}
+td,dd,time,.num input,.out b,.log time,.sb,.dock li span,.facts dd,.lkd .who{font-family:var(--mono),"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+:focus-visible{outline:1px solid var(--dn);outline-offset:1px}
+@media(min-width:900px){
+ html,body{height:100%;overflow:hidden}
+ .app{grid-template-columns:330px minmax(0,1fr);grid-template-rows:30px minmax(0,1fr) 24px;grid-template-areas:"side side" "watch main" "sb sb";height:100dvh;min-height:0}
+ .watch{grid-area:watch;display:flex;flex-direction:column;position:static;height:auto;min-height:0;overflow:auto}
+ .main{grid-area:main;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ .body{flex:1;min-height:0;overflow:auto}
+ .q1{display:none!important}
+}
+/* 위 메뉴줄 */
+.side{grid-area:side;position:static;height:30px;flex-direction:row;align-items:stretch;overflow:visible;background:var(--side);border-bottom:1px solid var(--rule)}
+.logo{height:30px;padding:0 12px;gap:7px;border:0;border-right:1px solid var(--rule)}
+.logo .mark{width:22px;height:17px}.logo span{flex-direction:row;align-items:baseline;gap:8px;font-size:13px;letter-spacing:.1em}.logo small{font-size:11px;color:var(--mute);letter-spacing:0}
+.grp{display:flex;padding:0;align-items:stretch}.grp h4{display:none}
+.grp a{height:30px;padding:0 14px;border-radius:0;font-size:12.5px;font-weight:500;color:var(--sidetx);transition:none}
+.grp a span{gap:6px}.grp a i{font-size:14px}
+.grp a:hover{background:var(--soft);color:#fff}
+.grp a.on{background:var(--soft);color:#fff;font-weight:600}.grp a.on:before{left:0;right:0;top:auto;bottom:0;width:auto;height:2px;border-radius:0;background:var(--dn)}
+.side .fill{flex:1}
+.side .ask{display:flex;align-items:stretch;margin:0;padding:0;border:0;border-left:1px solid var(--rule);border-radius:0}
+.side .ask h5{display:none}
+.side .ask a{height:30px;padding:0 12px;border-radius:0;font-size:12px;color:var(--sidetx)}.side .ask a i{font-size:14px}
+/* 도구줄 */
+.top{position:static;flex:none;height:32px;min-height:0;padding:0 10px;gap:10px;background:var(--head);backdrop-filter:none;border-bottom:1px solid var(--rule)}
+.top h1{font-size:12.5px;font-weight:700;color:var(--hi)}.top .crumb{font-size:11px;color:var(--mute)}
+.top .fz{height:22px;padding:0 8px;border:1px solid var(--rule2);border-radius:2px;background:var(--soft);color:var(--tx);font-size:11.5px}
+.top .acc{font-size:12px;color:var(--dim)}.top .acc b{color:var(--hi)}
+.run{height:22px;padding:0 8px;gap:6px;font-size:12px;border:1px solid var(--rule2);border-radius:2px;color:var(--hi);background:var(--bg)}.run i{width:7px;height:7px;background:#5fbf8f}
+.body{padding:6px!important;gap:6px!important}.pane.on{gap:6px}.two,.two3{gap:6px}
+/* 상자 */
+.box,.ch{background:var(--pane);border:1px solid var(--rule);border-radius:2px}
+.box>.t{min-height:26px;padding:0 10px;background:var(--head);border-bottom:1px solid var(--rule)}
+.box>.t b{font-size:12px;font-weight:600;color:var(--hi)}.box>.t span{font-size:11px;color:var(--dim)}
+.alert{padding:6px 10px;border-radius:2px;border:1px solid #5a1d24;background:#261014;color:#ff8f99;font-size:12.5px}
+.stop{padding:8px 10px!important;gap:8px}.stop .say b{font-size:14px;color:var(--hi)}.stop .say span{font-size:12px}
+.btn{height:28px;padding:0 12px;border:1px solid var(--rule2);border-radius:2px;background:var(--soft);color:var(--tx);font-size:12.5px;font-weight:600}
+.btn:hover{background:#252a38}
+.btn.ink{background:#e6e8ec;border-color:#e6e8ec;color:#0b0d12}.btn.ink:hover{background:#fff}
+.btn.red{background:#a81d2c;border-color:#c22636;color:#fff}.btn.red:hover{background:#c22636}
+.btn.pt{background:#2d6852;border-color:#3b8068;color:#fff}.btn.pt:hover{background:#3b8068}
+.btn.ghost{background:none;border-color:transparent;color:var(--dim)}
+.cf{padding:6px 10px;gap:8px;background:var(--head);border-top:1px solid var(--rule)}.cf p{font-size:12.5px}
+.now{padding:6px 10px;font-size:12.5px;border-top:1px solid var(--rule)}
+.facts{border-top:1px solid var(--rule)!important}.facts div{padding:5px 10px!important;border-right:1px solid var(--rule)}.facts dt{font-size:11px;color:var(--mute)}.facts dd{font-size:15px!important;font-weight:600;color:var(--hi)}
+.use{padding:6px 10px 8px!important;border-top:1px solid var(--rule)!important}.use p{font-size:11.5px;margin-bottom:4px}.use .g{height:4px;border-radius:0;background:#1f2430}.use .g i{background:var(--dn)}.use .g i.hot{background:#f23645}
+.ops li{padding:5px 10px;font-size:12.5px;border-bottom:1px solid var(--rule)}
+.chk{background:var(--rule)}.chk li{background:var(--pane);padding:5px 10px;font-size:12px;gap:6px}.chk i{font-size:14px;color:#5fbf8f}.chk li.x{color:#ff8f99}.chk li.x i{color:#f23645}
+#cp{height:26px!important}
+.guide{padding:6px 10px;gap:10px}.guide b{font-size:12.5px}.guide span{font-size:11.5px}
+.foot{font-size:11px;color:var(--mute)}
+.tst{background:#e6e8ec;color:#0b0d12;border-radius:2px;padding:8px 14px;font-size:12.5px}
+/* 차트 */
+.tb1{padding:3px 6px;gap:0;font-size:12px;border-bottom:1px solid var(--rule);background:var(--head)}
+.tb1 b{height:24px;padding:0 10px;border-radius:2px;background:var(--bg);font-size:12.5px;color:var(--hi);border:1px solid var(--rule2)}
+.tb1 u{background:var(--rule2);height:16px}
+.tb1 button,.tools button,.rg button{height:24px;min-width:26px;padding:0 6px;border-radius:2px;color:var(--tx);font-size:12px}
+.tb1 button:hover,.tools button:hover,.rg button:hover{background:var(--soft)}.tb1 button.on{background:#262c3b;color:#fff}
+.cbox{grid-template-columns:36px minmax(0,1fr)}.tools{padding:4px;gap:2px;border-right:1px solid var(--rule);background:var(--pane)}.tools button{font-size:16px}.tools button.on{background:var(--dn);color:#fff}
+.rg{padding:2px 6px;font-size:12px;border-top:1px solid var(--rule);background:var(--head)}.rg time{color:var(--dim)}
+.dr{padding:4px 10px;font-size:11.5px;border-top:1px solid var(--rule)}
+.cw{background:#0e1117}.cv{height:max(260px,calc(100dvh - 520px))}
+/* 종목·리스크 */
+.row{padding:6px 10px;gap:12px;border-bottom:1px solid var(--rule)}.row.h{padding:4px 10px;font-size:11px;background:var(--head);color:var(--mute)}
+.row .nm b{font-size:13px}.row .nm small{font-size:11px}
+.sw i{width:32px;height:16px;border-radius:2px;background:#353b4b}.sw i:after{width:12px;height:12px;left:2px;top:2px;border-radius:1px}.sw[aria-checked=true] i{background:#2d6852}.sw[aria-checked=true] i:after{left:18px}.sw{font-size:12.5px}
+.num{height:26px;padding:0 6px;border:1px solid var(--rule2);border-radius:2px;background:var(--bg)}.num input{color:var(--hi);width:52px}.num:focus-within{border-color:var(--dn)}.num.bad{border-color:#f23645;background:#261014}
+.set input[type=range]{accent-color:var(--dn)}
+.out b{font-size:12.5px}.out small{font-size:11px}.out small.no{color:#ff8f99}
+.pre{font-size:12px}.chipb{height:24px;padding:0 10px;border:1px solid var(--rule2);border-radius:2px;background:var(--soft);color:var(--tx);font-size:12px}.chipb:hover{background:#252a38}.chipb.on{background:#e6e8ec;border-color:#e6e8ec;color:#0b0d12}
+.pre[style]{padding:6px 10px!important;border-bottom:1px solid var(--rule)!important}
+.lim{padding:2px 10px 6px}.lim label{padding:6px 0;font-size:12.5px;border-bottom:1px solid var(--rule)}.lim label span em{font-size:11px}
+.sum{padding:6px 10px;font-size:12px;border-top:1px solid var(--rule)}
+.save{background:var(--head);border:1px solid var(--rule2);border-radius:2px;padding:6px 10px;gap:8px}.save p{font-size:12.5px}.dif{font-size:12px}.dif .up{color:#ff8f99}
+.log li{padding:5px 10px;font-size:12.5px;gap:12px;border-bottom:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}.faq summary{padding:7px 10px;font-size:12.5px}.faq p{padding:0 10px 10px;font-size:12.5px;line-height:1.6}
+/* 왼쪽 종목 (마켓 워치) */
+.watch{background:var(--pane);border-left:0;border-right:1px solid var(--rule)}
+.watch .hd{flex:none;height:26px;padding:0 10px;font-size:12px;background:var(--head);border-bottom:1px solid var(--rule);color:var(--hi)}
+.watch .hd span{font-size:11px;color:#5fbf8f}.watch .hd span.off{color:#ff8f99}
+.watch table{font-size:12.5px}
+.watch th{height:22px;font-size:10.5px;font-weight:500;color:var(--mute);border-bottom:1px solid var(--rule)}
+.watch td{height:32px!important;border-bottom:1px solid #1a1d26}
+.watch td,.watch th{padding:0 6px}.watch td:first-child,.watch th:first-child{padding-left:10px}.watch td:last-child,.watch th:last-child{padding-right:10px}
+.watch td:first-child{min-width:0;max-width:118px}.watch td:first-child small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.watch td:not(:first-child){font-size:12px}.watch td b{font-size:12.5px;color:var(--hi);font-weight:600}.watch td small{font-size:10.5px;color:var(--mute)}
+.watch tr:hover td{background:#171b24}.watch tr.on td{background:#1d2333}.watch tr.on td:first-child{box-shadow:inset 2px 0 0 var(--dn)}
+.watch .d,.lg .d{color:var(--dn)}
+.dt{padding:8px 10px!important;border-top:1px solid var(--rule)!important}.dt b{font-size:13.5px!important}.dt p{font-size:11.5px!important}
+.q1{background:var(--pane)}.q1 td,.q1 th{border-bottom:1px solid var(--rule)}
+/* 아래 도구 상자 */
+.dock{flex:none;height:150px;display:flex;flex-direction:column;background:var(--pane);border-top:1px solid var(--rule2)}
+.dock nav{flex:none;display:flex;height:24px;background:var(--head);border-bottom:1px solid var(--rule)}
+.dock nav button{border:0;border-right:1px solid var(--rule);background:none;color:var(--dim);padding:0 14px;font-size:12px;cursor:pointer}
+.dock nav button:hover{color:var(--hi)}.dock nav button.on{background:var(--pane);color:var(--hi);box-shadow:inset 0 2px 0 var(--dn)}
+.dock nav b{display:inline-block;min-width:16px;margin-left:4px;padding:0 4px;border-radius:2px;background:#a81d2c;color:#fff;font-size:10.5px;line-height:15px}.dock nav b:empty{display:none}
+.dock .dp{flex:1;min-height:0;overflow:auto}
+.dock li{display:flex;justify-content:space-between;gap:12px;padding:3px 10px;border-bottom:1px solid #1a1d26;font-size:12.5px}
+.dock li span{color:var(--dim)}.dock li.x{color:#ff8f99}.dock li i{margin-right:6px}
+/* 맨 아래 상태 줄 */
+.sb{grid-area:sb;display:flex;align-items:stretch;height:24px;background:var(--side);border-top:1px solid var(--rule);font-size:11.5px;color:var(--dim)}
+.sb span{display:flex;align-items:center;gap:6px;padding:0 12px;border-right:1px solid var(--rule);white-space:nowrap}
+.sb span.sp{flex:1;border:0}.sb em{font-style:normal}
+.sb span i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.sb .ok{color:var(--tx)}.sb .ok i{background:#5fbf8f}.sb .no{color:#ff8f99}.sb .no i{background:#f23645}
+/* 폰 연결 QR · 허용 팝업 */
+.lk{padding:12px 10px;gap:4px}.lk .qr{width:168px;height:168px;padding:8px;border-radius:2px;background:#fff;margin-bottom:6px}
+.lk .say{font-size:13.5px}.lk ol{font-size:12px;gap:14px;margin-top:6px}.lk ol li b{background:var(--soft);color:var(--hi);border-radius:2px}
+.lk.on{padding:5px 10px;font-size:12.5px}.lk.on .ti{font-size:15px;color:#5fbf8f}
+.lkm{background:rgba(0,0,0,.62)}
+.lkd{width:min(380px,100%);background:var(--pane);border:1px solid var(--rule2);border-radius:3px;padding:18px 18px 12px;gap:6px;box-shadow:0 24px 60px -12px #000}
+.lkd>.ti{font-size:26px;color:var(--hi)}.lkd b{font-size:15.5px}.lkd .who{background:var(--bg);border:1px solid var(--rule2);border-radius:2px;font-size:13.5px;padding:5px 10px}
+.lkd .foot{font-size:11.5px;color:var(--dim)}.lkd .btn.ink{height:38px;font-size:13.5px;margin-top:8px}.lkd .btn.ghost{height:30px}
+
+/* ── 밝은 틀 + 검은 차트 (12-03 대표: "너무 다크한데" · "mt5같은 시스템 느낌" · MT5 캡처 "ui이런느낌") — 위 어두운 블록을 덮음 ── */
+:root{--bg:#dfe2e7;--pane:#fff;--head:#eef0f3;--rule:#c8ccd3;--rule2:#b3b8c1;--tx:#1d2128;--hi:#0b0d12;--dim:#565c67;--mute:#7f8590;--ink:#0b0d12;--soft:#f4f5f7;--side:#f4f5f7;--side2:#e4e7ec;--sidetx:#1d2128;--dn:#1f5cff;--okc:#13804f;--bad:#c4142b}
+body{background:var(--bg);color:var(--tx)}
+.side{background:var(--side);border-bottom:1px solid var(--rule)}
+.logo span{color:var(--hi)}.logo .mark [stroke="#fff"]{stroke:#131722}.logo .mark [fill="#fff"]{fill:#131722}
+.grp a,.side .ask a{color:var(--sidetx)}.grp a:hover,.side .ask a:hover{background:#e4e7ec;color:var(--hi)}
+.grp a.on{background:#fff;color:var(--hi)}.side .ask a.kt i{color:#c9a800}
+.top{background:var(--head)}
+.run{background:#fff}.run i{background:var(--okc)}.run.wait i{background:#d99a00}.run.off i{background:var(--bad)}
+.box>.t,.watch .hd,.dock nav,.tb1,.rg,.row.h,.save,.cf{background:var(--head)}
+.watch .hd:before,.box>.t b:before{content:"";display:inline-block;width:3px;height:11px;margin-right:6px;background:var(--dn);vertical-align:-1px}
+.btn{background:linear-gradient(#fdfdfe,#eceef2);border-color:var(--rule2);color:var(--tx)}.btn:hover{background:#e6e9ee}
+.btn.ink{background:#1d2128;border-color:#1d2128;color:#fff}.btn.ink:hover{background:#000}
+.btn.red{background:#c4142b;border-color:#a60f22}.btn.pt{background:#13804f;border-color:#0f6b42}
+.chipb{background:linear-gradient(#fdfdfe,#eceef2)}.chipb.on{background:#1d2128;border-color:#1d2128;color:#fff}
+.tb1 b{background:#fff}.tb1 button.on{background:#dde3ee;color:var(--hi)}.tb1 button:hover,.tools button:hover,.rg button:hover{background:#e4e7ec}
+.tools{background:var(--head)}
+.alert{background:#fdecee;border-color:#f1b3ba;color:var(--bad)}
+.chk i{color:var(--okc)}.chk li.x,.out small.no,.dif .up{color:var(--bad)}.chk li.x i{color:var(--bad)}
+.use .g{background:#e3e6eb}
+.sw i{background:#b9bec8}.sw[aria-checked=true] i{background:var(--okc)}
+.num{background:#fff}.num.bad{background:#fdecee;border-color:var(--bad)}
+.watch .hd span{color:var(--okc)}.watch .hd span.off{color:var(--bad)}
+.watch td{border-bottom:1px solid #eceef1}.watch tr:hover td{background:#f2f5fb}.watch tr.on td{background:#dde6fb}
+.lk .qr{border:1px solid var(--rule)}.lk.on .ti{color:var(--okc)}
+.lkm{background:rgba(20,24,32,.35)}.lkd{background:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.35)}.lkd .who{background:var(--soft)}
+.tst{background:#1d2128;color:#fff}
+/* 아래 표 (MT5 거래 표 결) */
+.dock{height:170px;border-top:1px solid var(--rule2)}
+.dock nav .ttl{flex:1}
+.tt{width:100%;border-collapse:collapse;font-size:12.5px}
+.tt th{position:sticky;top:0;height:22px;padding:0 10px;background:#f7f8fa;border-bottom:1px solid var(--rule);border-right:1px solid #e3e6ea;font-size:11.5px;font-weight:500;color:var(--dim);text-align:right;white-space:nowrap}
+.tt td{height:22px;padding:0 10px;border-bottom:1px solid #eceef1;border-right:1px solid #f0f1f3;text-align:right;white-space:nowrap;font-family:var(--mono)}
+.tt th:first-child,.tt td:first-child{text-align:left}
+#log2 td:last-child,.dk-lg th:last-child{text-align:left;font-family:inherit;width:100%}
+.tt tr:nth-child(even) td{background:#fafbfc}.tt tr:hover td{background:#eef3fd}
+.tt td.sl{background:#f8b4b4!important}.tt td.tp{background:#9ee89e!important}
+.tt td.b{color:var(--dn)}.tt td.s{color:var(--bad)}
+.tt .pl,.sb .pl{color:var(--okc)}.tt .mi,.sb .mi{color:var(--bad)}
+.tt tr.tot td{background:var(--head)!important;font-weight:700;font-family:inherit}.tt tr.tot td:last-child{font-family:var(--mono)}
+.tt td.em{text-align:left;color:var(--mute);font-family:inherit}
+#dk-lg th:last-child,#dk-lg td:last-child{text-align:left;font-family:inherit;width:100%}
+.dock nav button.on{background:#fff}
+/* 상태 줄 */
+.sb{background:var(--side);border-top:1px solid var(--rule);color:var(--dim)}
+.sb .ok{color:var(--tx)}.sb .ok i{background:var(--okc)}.sb .no{color:var(--bad)}.sb .no i{background:var(--bad)}
+.sb b{color:var(--hi);font-weight:600}
+.side .ask a[target]{color:var(--sidetx)}
+.szb{height:22px;line-height:20px;padding:0 8px;border:1px solid #b8860b;border-radius:2px;background:#fff7df;color:#7a5600;font-size:11.5px;font-weight:700;white-space:nowrap}
+.szn{padding:6px 10px;background:#fff7df;border-bottom:1px solid #ecd9a0;color:#7a5600;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo"><svg class="mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.5 18.5A10.5 10.5 0 0 1 24.5 18.5Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="27.6" cy="15.4" r="2.5" fill="#fff"/><rect x="6.5" y="18.5" width="3" height="3.2" fill="#fff"/><rect x="18.5" y="18.5" width="3" height="3.2" fill="#fff"/><path d="M9 12.6V17M14 9.6V16.2M19 11.6V16.6" stroke="#7fb39a" stroke-width="1"/><rect x="8" y="13.6" width="2" height="2.2" fill="#7fb39a"/><rect x="13" y="10.8" width="2" height="3.6" fill="#7fb39a"/><rect x="18" y="12.6" width="2" height="2.6" fill="#7fb39a"/></svg><span>TST<small>자동매매 패널</small></span></div>
+  <nav class="grp"><h4>자동매매</h4>
+    <a href="#home" data-p="home" class="on"><span><i class="ti ti-home"></i>홈</span></a>
+    <a href="#risk" data-p="risk"><span><i class="ti ti-adjustments"></i>종목 · 리스크</span></a>
+    <a href="#log" data-p="log"><span><i class="ti ti-list"></i>기록</span></a>
+    <a href="#help" data-p="help"><span><i class="ti ti-help"></i>사용법</span></a>
+  </nav>
+  <div class="fill"></div>
+  <div class="ask"><h5>문의 · AS</h5>
+    <a class="kt" href="https://pf.kakao.com/_qnbeX/chat" target="_blank" rel="noopener"><i class="ti ti-message-circle-filled"></i>카카오톡 문의</a>
+    <a class="tg" href="https://t.me/turtle_system_ea_bot" target="_blank" rel="noopener"><i class="ti ti-brand-telegram"></i>텔레그램 문의</a>
+    <a href="https://tst-ea.pages.dev/#as" target="_blank" rel="noopener"><i class="ti ti-tool"></i>AS 신청</a></div>
+</aside>
+<div class="main">
+<header class="top"><h1 id="ttl">홈</h1><span class="crumb">자동매매</span><span class="sp"></span><button class="fz" type="button" id="fz">글자 크게</button><span class="szb" id="szb" hidden></span><span class="acc" id="acc"></span><span class="run" id="run" role="status"><i></i><span></span></span></header>
+<div class="body" style="display:grid;gap:16px;align-content:start">
+  <div class="alert" id="alert" role="alert" hidden></div>
+  <section class="box lk" id="lnk" hidden></section>
+  <div class="lkm" id="lkm" hidden role="dialog" aria-modal="true" aria-labelledby="lkm-t"><div class="lkd"><i class="ti ti-device-mobile"></i><b id="lkm-t">이 사람이 맞나요?</b><p class="who" id="lkm-w"></p><p class="foot">허용하면 이 계정의 폰에서 잔고·손익·포지션을 보고, 새 진입을 끄고 켤 수 있습니다.</p><button class="btn ink" type="button" id="l-yes">연결 허용</button><button class="btn ghost" type="button" id="l-no">아니요, 제 계정이 아닙니다</button><span class="foot" id="lkm-c"></span></div></div>
+  <div class="pane on" id="p-home">
+  <section class="box guide" id="guide" hidden><div><b>1. PC와 MT5는 켜 두세요</b><span>꺼지면 자동매매도 멈춥니다</span></div><div><b>2. 리스크는 언제든 바꾸세요</b><span>다음 새 진입부터 적용됩니다</span></div><div><b>3. 불안하면 먼저 끄세요</b><span>폰에서도 끄고 켤 수 있습니다</span></div><button class="btn" type="button" id="g-x">알겠습니다</button></section>
+  <section class="box" aria-label="켜기와 끄기">
+    <div class="stop">
+      <div class="say"><b id="st-t"></b><span id="st-d"></span></div>
+      <button class="btn pt" type="button" id="b-run">다시 켜기</button>
+      <button class="btn ink" type="button" id="b-no">새 진입 끄기</button>
+      <button class="btn red" type="button" id="b-flat">전부 정리하고 끄기</button>
+    </div>
+    <div class="cf" id="ask" hidden><p></p><button class="btn" type="button" id="ask-x">취소</button><button class="btn" type="button" id="ask-ok"></button></div>
+    <div class="now" id="now"></div>
+    <dl class="facts" id="facts" style="border-top:1px solid var(--rule)"></dl>
+    <div class="use" id="use" style="border-top:1px solid var(--rule);padding-top:12px"></div>
+  </section>
+
+  <section class="ch" id="ch"><div class="tb1" id="tb"></div><div class="cbox"><div class="tools" id="tl"></div><div class="cw"><div class="lg" id="lg"></div><div class="cv" id="cv"></div><div class="cr" id="cr" hidden></div></div></div><div class="rg" id="rg"></div><div class="dr" id="dr"></div></section>
+  <div class="two3">
+    <section class="box"><div class="t"><b>지금 들고 있는 세트</b></div><ul class="ops" id="ops"></ul></section>
+    <section class="box"><div class="t"><b>상태 점검</b><span id="chk-t"></span></div><ul class="chk" id="chk"></ul><div style="padding:12px 16px"><button class="btn" type="button" id="cp" style="height:40px">문의용 상태 복사</button></div></section>
+  </div>
+  <section class="box q1"><table><thead><tr><th>심볼</th><th>현재가</th><th>체인지</th><th>변동%</th></tr></thead><tbody id="w1"></tbody></table></section>
+  </div>
+  <div class="pane" id="p-risk"><div class="two">
+    <section class="box">
+      <div class="t"><b>종목과 리스크</b><span>바꾼 값은 다음 새 진입부터</span></div>
+      <div class="szn" id="szn" hidden></div><div class="pre" style="padding:12px 20px;border-bottom:1px solid var(--rule)"><span>켜 둔 종목 한 번에</span><span id="allp" style="display:flex;gap:6px"></span></div>
+      <div class="row h"><span>종목</span><span>켬 · 끔</span><span>한 세트가 손절까지 다 찼을 때 잃는 돈</span><span>다음 진입</span></div>
+      <div id="rows"></div>
+    </section>
+    <div style="display:grid;gap:16px">
+      <section class="box"><div class="t"><b>전체 한도</b></div><div class="lim" id="lim"></div><p id="lim-own" hidden>대표 설정 그대로 — 전체 한도 없음</p></section>
+    </div>
+  </div></div>
+  <div class="pane" id="p-help"><section class="box faq"><div class="t"><b>사용법</b></div>
+    <details open><summary>PC를 꺼도 되나요?</summary><p>안 됩니다. PC와 MT5가 켜져 있고 인터넷이 연결돼 있어야 돌아갑니다. 절전 모드도 꺼 두세요. 이미 걸린 손절과 익절 주문이 증권사 서버에 남는지는 세팅 때 같이 확인합니다.</p></details>
+    <details><summary>급하게 끄고 싶어요</summary><p><b>새 진입 끄기</b>는 새로 들어가는 것만 멈춥니다. 들고 있는 것은 원래 손절과 익절대로 갑니다. <b>전부 정리하고 끄기</b>는 들고 있는 것까지 시장가로 닫습니다. '보냄'에서 '꺼짐'으로 바뀌어야 실제로 꺼진 것입니다.</p></details>
+    <details><summary>버튼을 눌렀는데 안 꺼져요</summary><p>PC의 MT5 위쪽 [알고리즘 트레이딩] 버튼을 눌러 끄세요. 들고 있는 포지션은 그대로 남으니 MT5에서 직접 닫으셔야 합니다.</p></details>
+    <details><summary>리스크 %는 무슨 뜻인가요?</summary><p>그 종목이 한 세트를 다 채우고 손절됐을 때 잃는 돈을 잔고로 나눈 값입니다. 잔고 $10,000에 1%면 약 $100입니다. 가격이 건너뛰면 더 잃을 수 있습니다.</p></details>
+    <details><summary>'리스크가 작아 안 들어감'은 뭔가요?</summary><p>정한 리스크로는 증권사의 가장 작은 수량도 살 수 없다는 뜻입니다. 정하신 것보다 크게 들어가지 않으려고 쉬는 것입니다. 화면에 나온 % 이상으로 올리면 들어갑니다.</p></details>
+    <details><summary>전략도 바꿀 수 있나요?</summary><p>패널에서는 종목 켬/끔과 리스크만 바꿀 수 있습니다.</p></details>
+    <details><summary>도움이 필요해요</summary><p>홈의 [문의용 상태 복사]를 누르고 카카오톡에 붙여 넣어 주시면 바로 확인할 수 있습니다. 비밀번호와 전체 계좌번호는 보내지 마세요.</p></details>
+  </section></div>
+  <div class="pane" id="p-log"><section class="box"><div class="t"><b>기록</b></div><ul class="log" id="log"></ul></section></div>
+  <div class="save" id="save" hidden><p></p><ul class="dif" id="dif"></ul><button class="btn" type="button" id="s-x">되돌리기</button><button class="btn ink" type="button" id="s-ok">저장</button></div>
+  <p class="foot" id="foot">화면 시안 · 모의 데이터 · 수익을 보장하지 않습니다 · 해외선물과 CFD는 원금보다 더 잃을 수 있습니다</p>
+</div>
+<section class="dock" aria-label="도구 상자"><nav><button type="button" class="on" data-d="dk-op">거래</button><button type="button" data-d="dk-lg">기록</button><button type="button" data-d="dk-al">알림 <b id="dk-n"></b></button><span class="ttl" id="dk-t"></span></nav><div class="dp" id="dk-op"><table class="tt"><thead><tr><th>종목</th><th>종류</th><th>칸</th><th>거래량</th><th>가격</th><th>S / L</th><th>T / P</th><th>현재가</th><th title="지금 손실이 아니라, 손절가에 닿으면 잃는 돈입니다">손절 시 손실</th><th>수익</th></tr></thead><tbody id="op"></tbody></table></div><div class="dp" id="dk-lg" hidden><table class="tt"><thead><tr><th>시간</th><th>내용</th></tr></thead><tbody id="log2"></tbody></table></div><div class="dp" id="dk-al" hidden><ul id="al2"></ul></div></section></div>
+<aside class="watch"><div class="hd">종목<span id="q-st"></span></div><table><thead><tr><th>심볼</th><th>현재가</th><th>체인지</th><th>변동%</th></tr></thead><tbody id="w2"></tbody></table><div class="dt" id="dt"></div></aside>
+<footer class="sb" role="status"><span id="sb-mt5"><i></i><em>MT5</em></span><span id="sb-eng"><i></i><em>엔진</em></span><span id="sb-ph"><i></i><em>폰</em></span><span id="sb-acc"><em></em></span><span id="sb-bal"><em></em></span><span class="sp"></span><span id="sb-t"><em></em></span></footer>
+</div>
+<script src="panel-lw.js"></script>
+<script src="panel-qr.js"></script>
+<script>
+"use strict";
+/* 계약 v2: 화면은 risk_settings · control 만 쓴다. 전략 값은 읽지도 쓰지도 않는다.
+   아래 MOCK 은 시안용 가짜 서버. 실제로는 api.load/saveRisk/control 만 로컬 서버 호출로 바꾼다. */
+const $=id=>document.getElementById(id),clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const qs=new URLSearchParams(location.search),PHONE=qs.has("phone");
+const NAME={XAUUSD:"금",NAS100:"나스닥 100",EURUSD:"유로 / 달러",USOUSD:"WTI 원유",USDCAD:"달러 / 캐나다"};
+const WHY={off:"꺼 둠",min_lot:"리스크가 작아 안 들어감",ready:"기다리는 중",open:"열린 세트 있음"};
+const now=()=>new Date().toISOString();
+const MOCK={risk:{schema:1,rev:3,symbols:{XAUUSD:{enabled:true,set_worst_pct:1},NAS100:{enabled:true,set_worst_pct:1},EURUSD:{enabled:false,set_worst_pct:0.5},USOUSD:{enabled:true,set_worst_pct:0.1}},max_open_sets:2,total_worst_pct:3,day_loss_pct:3,keep_usd:2000},
+ ctl:{at:now(),done_cmd:0}, // 끄기 처리기(control_status)
+ status:{applied_rev:3,rejected_rev:null,stop:"run",flat:null,halted:null,account_tail:"0000",is_demo:true,account_mismatch:false,mt5_ok:true,trade_ok:true,balance:10000,open_worst:100,day_pnl:-12.4,sizing:qs.has("sz")?{mode:"alloc",label:"대표 설정 + 분배 사용 중"}:null,updated_at:now(),engine_version:"시안",
+  limits:{set_worst_pct:{min:0.1,max:2,step:0.1},max_open_sets:{min:1,max:4,step:1},total_worst_pct:{min:0.5,max:6,step:0.1},day_loss_pct:{min:0.5,max:5,step:0.1},keep_usd:{min:0,max:10000,step:100}},
+  symbols:{XAUUSD:{state:"open",lot:0.02},NAS100:{state:"ready",lot:0.1},EURUSD:{state:"off",lot:0},USOUSD:{state:"min_lot",lot:0,min_pct:0.3}},
+  open:[{symbol:"XAUUSD",dir:"buy",lot:0.02,entry:4127.1,sl:4117.4,tp:4136.8,profit:2.2,worst:100,slot:"1/4",price:4128.2},{symbol:"NAS100",dir:"sell",lot:0.1,entry:25431.5,sl:25512.0,tp:25330.0,profit:17.4,worst:80.5,slot:"1/1",price:25414.1},{symbol:"EURUSD",dir:"buy",lot:0.05,entry:1.1702,sl:1.1684,tp:1.1729,profit:4.65,worst:9,slot:"1/1",price:1.17113}],
+  log:[["17:15","설정 3번 적용"],["16:45","금 · 새 세트 시작"]]}};
+const api={
+ async load(){if(!qs.has("stale"))MOCK.status.updated_at=now();if(!qs.has("ctl"))MOCK.ctl.at=now();return clone(MOCK)},
+ async saveRisk(r){if(r.base_rev!==MOCK.status.applied_rev)return{ok:false,error:"rev"};setTimeout(()=>{const x=clone(r);delete x.base_rev;MOCK.risk=x;MOCK.status.applied_rev=x.rev;
+   for(const k in x.symbols){const s=MOCK.status.symbols[k];if(s.state!=="open")s.state=x.symbols[k].enabled?(k==="USOUSD"&&x.symbols[k].set_worst_pct<.3?"min_lot":"ready"):"off"}
+   MOCK.status.log.unshift([new Date().toTimeString().slice(0,5),"설정 "+x.rev+"번 적용"])},1500);return{ok:true}},
+ async control(c){setTimeout(()=>{if(qs.has("ctl"))return;const s=MOCK.status;MOCK.ctl.done_cmd=c.cmd_id;s.stop=c.stop;s.flat=c.stop==="flat"?{state:"closing",left:1}:null;
+   s.log.unshift([new Date().toTimeString().slice(0,5),{run:"다시 켬",no_new:"새 진입 끔",flat:"전부 정리 시작"}[c.stop]]);
+   if(c.stop==="flat")setTimeout(()=>{if(s.stop!=="flat")return;s.flat={state:"done",left:0};s.open=[];s.symbols.XAUUSD.state="ready";s.open_worst=0;s.log.unshift([new Date().toTimeString().slice(0,5),"전부 정리 끝남"])},3000)},1500);return{ok:true}}};
+
+/* 시세·봉: 실제로는 로컬 서버가 고객 MT5 에서 읽어 준다(읽기 전용). 아래는 모의 */
+const TF={M1:["1분",60],M2:["2분",120],M3:["3분",180],M5:["5분",300],M10:["10분",600],M15:["15분",900],M30:["30분",1800],H1:["1시",3600],H2:["2시",7200],H3:["3시",10800],H4:["4시",14400],D1:["날",86400],W1:["주",604800]};
+const DIG={XAUUSD:2,NAS100:1,EURUSD:5,USOUSD:2,USDCAD:5};
+const MQ=(()=>{const base={XAUUSD:4128.2,NAS100:25412,EURUSD:1.171,USOUSD:61.84},q={},cache={};
+ for(const k in base)q[k]={spread:base[k]*.00006,last:base[k],prev:base[k]*(1+({XAUUSD:-.0042,NAS100:.0031,EURUSD:-.0008,USOUSD:.0065})[k])};
+ const bars=(k,tf)=>{const key=k+tf;if(cache[key])return cache[key];const sec=TF[tf][1],t0=Math.floor(Date.now()/1000/sec)*sec,vol=base[k]*.00045*Math.sqrt(sec/900);let c=q[k].last;const a=[];
+  for(let i=0;i<500;i++){const o=c+(Math.random()-.5)*vol*2,h=Math.max(o,c)+Math.random()*vol*.7,l=Math.min(o,c)-Math.random()*vol*.7;a.push({time:t0-i*sec,open:o,high:h,low:l,close:c,volume:Math.round(200+Math.random()*900)});c=o}
+  return cache[key]=a.reverse()};
+ setInterval(()=>{if(qs.has("stale"))return;for(const k in q){q[k].last+=base[k]*(Math.random()-.5)*.00012;for(const tf in TF){const a=cache[k+tf];if(!a)continue;const t=Math.floor(Date.now()/1000/TF[tf][1])*TF[tf][1];let b=a[a.length-1];if(t>b.time){b={time:t,open:b.close,high:b.close,low:b.close,close:b.close,volume:0};a.push(b)}b.close=q[k].last;b.high=Math.max(b.high,b.close);b.low=Math.min(b.low,b.close);b.volume++}}},700);
+ return{q,bars,at:Date.now()}})();
+// 납품한 종목만: 엔진이 알려 준 종목(status.symbols)이 기준. 설정 파일에 다른 종목이 있어도 화면에 안 나온다
+const mine=x=>{const o={};for(const k in x.status.symbols)o[k]=x.risk.symbols[k]||{enabled:false,set_worst_pct:x.status.limits.set_worst_pct.min};x.risk.symbols=o;return x};
+{const f=api.load;api.load=async()=>mine(await f())}
+if(qs.get("only")){for(const k in MOCK.status.symbols)if(!qs.get("only").split(",").includes(k))delete MOCK.status.symbols[k];MOCK.status.open=MOCK.status.open.filter(o=>MOCK.status.symbols[o.symbol])}
+api.quotes=async()=>({at:qs.has("stale")?new Date(0).toISOString():now(),items:clone(MQ.q)});
+api.candles=async(k,tf)=>clone(MQ.bars(k,tf));
+/* 실제: 127.0.0.1 로컬 서버(tst_panel.py). ?mock 이면 위의 모의 데이터 */
+if(location.hostname==="127.0.0.1"&&!qs.has("mock")){
+ const j=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()};
+ const post=(u,b)=>j(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+ api.load=async()=>{const x=await j("/api/load");const L=(x.status&&x.status.limits)||{},m=n=>L[n]?L[n].min:0;
+  if(!x.status||!x.status.symbols)throw new Error("engine");
+  if(!x.risk||!x.risk.symbols)x.risk={schema:1,rev:x.status.applied_rev||0,symbols:{},max_open_sets:m("max_open_sets"),total_worst_pct:m("total_worst_pct"),day_loss_pct:m("day_loss_pct"),keep_usd:m("keep_usd")};
+  const loc=t=>{const m=/^(\d\d):(\d\d)$/.exec(t||"");if(!m)return t;const d=new Date();d.setUTCHours(+m[1],+m[2]);return d.toTimeString().slice(0,5)}; // 엔진 기록 시각은 UTC
+  x.status.log=(x.status.log||[]).map(([t,w])=>[loc(t),w]);x.status.open=x.status.open||[];return mine(x)};
+ api.saveRisk=r=>post("/api/risk",r);
+ api.control=c=>post("/api/control",{stop:c.stop});
+ api.quotes=()=>j("/api/quotes");
+ api.candles=(k,tf)=>j("/api/candles?sym="+encodeURIComponent(k)+"&tf="+tf);
+ $("foot").textContent="수익을 보장하지 않습니다 · 해외선물과 CFD는 원금보다 더 잃을 수 있습니다";
+}
+let S=null,D=null,sent=null,ask=null,savedRev=null,msg="",cmd=0;
+const usd=v=>(v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const worst=p=>usd(S.status.balance*p/100);
+const FIELDS=[["max_open_sets","동시에 열 세트 수","개","이 수를 넘는 새 세트는 안 엽니다"],["total_worst_pct","열린 세트 합계 한도","%","열린 세트가 모두 손절될 때 합계"],["day_loss_pct","하루 손실 한도","%","닿으면 그날 새 진입을 멈춥니다"],["keep_usd","항상 남겨 둘 돈","$","이 금액은 쓰지 않습니다"]];
+const inLim=(k,v)=>{const l=S.status.limits[k];if(!l||!Number.isFinite(v)||v<l.min||v>l.max)return false;const n=(v-l.min)/l.step;return Math.abs(n-Math.round(n))<1e-6};
+// 대표 설정·분배 모드면 %는 안 쓰인다(엔진이 랏을 정함) → 켬/끔만
+const ownMode=()=>{const z=S.status.sizing;return !!(z&&typeof z==="object"&&z.mode&&z.mode!=="customer")};
+// 엔진 한도 밖 값은 가장 가까운 허용 값으로(빈 칸은 저장된 값). 대표 12-04 "저장 누르면 경고 뜨고 확인하면 그대로 적용"
+const snap=(k,v,old)=>{const l=S.status.limits[k];if(!l)return v;if(!Number.isFinite(v))v=old;v=Math.min(l.max,Math.max(l.min,v));return +(l.min+Math.round((v-l.min)/l.step)*l.step).toFixed(6)};
+const bad=()=>{const b=[];for(const k in D.symbols)if(!ownMode()&&!inLim("set_worst_pct",D.symbols[k].set_worst_pct))b.push(k);if(!ownMode())FIELDS.forEach(f=>{if(!inLim(f[0],D[f[0]]))b.push(f[0])});return b};
+const diffs=()=>{const o=[];for(const k in D.symbols){const a=S.risk.symbols[k],b=D.symbols[k],nm=NAME[k]||k;if(a.enabled!==b.enabled)o.push([`${nm} ${a.enabled?"켬 → 끔":"끔 → 켬"}`,b.enabled]);if(a.set_worst_pct!==b.set_worst_pct&&Number.isFinite(b.set_worst_pct))o.push([`${nm} ${a.set_worst_pct}% → ${b.set_worst_pct}% (최대 ${worst(a.set_worst_pct)} → ${worst(b.set_worst_pct)})`,b.set_worst_pct>a.set_worst_pct])}
+ FIELDS.forEach(f=>{if(D[f[0]]!==S.risk[f[0]]&&Number.isFinite(D[f[0]]))o.push([`${f[1]} ${S.risk[f[0]]} → ${D[f[0]]}${f[2]}`,f[0]==="keep_usd"?D[f[0]]<S.risk[f[0]]:D[f[0]]>S.risk[f[0]]])});return o};
+const changed=()=>{let n=0;for(const k in D.symbols)for(const f of["enabled","set_worst_pct"])if(D.symbols[k][f]!==S.risk.symbols[k][f])n++;FIELDS.forEach(f=>{if(D[f[0]]!==S.risk[f[0]])n++});return n};
+const age=()=>(Date.now()-Date.parse(S.status.updated_at))/1000;
+const stale=()=>!(age()<=150); // 시각이 깨져도 응답 없음으로 본다
+const ctlOld=()=>!(S.ctl&&(Date.now()-Date.parse(S.ctl.at))/1000<=15);
+
+// 최소 랏으로 들어갈 때 필요한 %(엔진이 계산해 준 값). 칸 단위로 올림. 모르면 null
+const need=k=>{const m=(S.status.symbols[k]||{}).min_pct,l=S.status.limits.set_worst_pct;return Number.isFinite(m)&&m>0?+(l.min+Math.ceil(Math.max(0,m-l.min)/l.step-1e-6)*l.step).toFixed(6):null};
+const w0=(k,y)=>y.state==="open"&&!S.risk.symbols[k].enabled?"열린 세트만 관리":WHY[y.state]||"확인 중";
+const PRE=[["조심",.5],["보통",1],["크게",2]];
+function setPct(k,v){D.symbols[k].set_worst_pct=v;document.querySelector(`#rows [data-k="${k}"]`).querySelectorAll("input").forEach(i=>i.value=v);paint()}
+function build(){ // 입력칸은 한 번만 만든다(쓰는 중에 커서가 튀지 않게)
+ $("rows").innerHTML=Object.keys(D.symbols).map(k=>{const l=S.status.limits.set_worst_pct;return `<div class="row" data-k="${k}"><div class="nm"><b>${esc(NAME[k]||k)}</b><small>${k}</small></div>
+  <button class="sw" type="button" role="switch" aria-label="${esc(NAME[k]||k)} 켜고 끄기"><i></i><span></span></button>
+  <div class="set"><input type="range" min="${l.min}" max="${l.max}" step="${l.step}" aria-label="${esc(NAME[k]||k)} 한 세트 최대 손실"><label class="num"><input inputmode="decimal" aria-label="${esc(NAME[k]||k)} 한 세트 최대 손실 퍼센트"><span>%</span></label></div><div class="out"></div><div class="pre"></div></div>`}).join("");
+ $("allp").innerHTML=PRE.filter(x=>inLim("set_worst_pct",x[1])).map(x=>`<button class="chipb" type="button" data-all="${x[1]}">${x[0]} ${x[1]}%</button>`).join("");
+ $("lim").innerHTML=FIELDS.map(f=>`<label><span>${f[1]}<em>${f[3]}</em></span><span class="num" data-f="${f[0]}"><input inputmode="decimal"><span>${f[2]}</span></span></label>`).join("");
+ fill();
+ $("rows").querySelectorAll(".row").forEach(r=>{const k=r.dataset.k,[a,b]=r.querySelectorAll("input");
+  r.querySelector(".sw").onclick=()=>{D.symbols[k].enabled=!D.symbols[k].enabled;paint()};
+  a.oninput=()=>{D.symbols[k].set_worst_pct=+a.value;b.value=a.value;paint()};
+  b.oninput=()=>{D.symbols[k].set_worst_pct=b.value.trim()===""?NaN:+b.value;if(Number.isFinite(D.symbols[k].set_worst_pct))a.value=b.value;paint()}});
+ $("lim").querySelectorAll(".num").forEach(n=>{const i=n.querySelector("input");i.oninput=()=>{D[n.dataset.f]=i.value.trim()===""?NaN:+i.value;paint()}});
+}
+function fill(){
+ $("rows").querySelectorAll(".row").forEach(r=>{const v=D.symbols[r.dataset.k].set_worst_pct;r.querySelectorAll("input").forEach(i=>i.value=v)});
+ $("lim").querySelectorAll(".num").forEach(n=>n.querySelector("input").value=D[n.dataset.f]);
+}
+function paint(){
+ const s=S.status,old=stale(),pend=sent&&!(S.ctl&&S.ctl.done_cmd===sent.cmd_id);
+ $("acc").innerHTML=`계좌 <b>····${esc(s.account_tail)}</b> · ${s.is_demo?"데모":"실계좌"}`;
+ const al=[];
+ if(old)al.push("엔진 응답이 없습니다. 지금 화면의 값은 예전 것입니다. PC가 켜져 있는지 확인하세요.");
+ if(ctlOld())al.push("지금은 이 화면의 끄기 버튼이 안 먹힐 수 있습니다. 급하면 PC의 MT5 위쪽 [알고리즘 트레이딩] 버튼을 눌러 끄세요. 이미 들고 있는 포지션은 그대로 남으니 MT5에서 직접 닫으셔야 합니다.");
+ if(s.account_mismatch)al.push("로그인된 계좌가 등록한 계좌와 다릅니다. 주문하지 않습니다.");
+ if(!s.mt5_ok)al.push("MT5가 연결되지 않았습니다.");else if(!s.trade_ok)al.push("MT5의 자동매매 허용이 꺼져 있습니다.");
+ if(s.clock_behind_s>0)al.push("PC 시계가 "+Math.max(1,Math.round(s.clock_behind_s/60))+"분 늦습니다 — 바탕화면 증권거래 > 2 TST 다시 켜기 를 눌러 주세요.");
+ if(s.halted)al.push(({day:1,day_loss:1})[s.halted.kind]?"하루 손실 한도에 닿아 새 진입을 멈췄습니다. 다음 날 자동으로 풀립니다.":s.halted.kind==="settings"?"저장한 설정이 범위를 벗어나 새 진입을 멈췄습니다. 종목·리스크에서 다시 저장해 주세요.":"새 진입을 멈췄습니다. 상태 복사 버튼을 눌러 문의해 주세요.");
+ if(s.flat&&s.flat.state==="failed")al.push(`정리가 다 되지 않았습니다. 남은 포지션 ${s.flat.left}개. 1분마다 다시 시도합니다.`);
+ if(s.rejected_rev!=null&&s.rejected_rev===savedRev)al.push("저장한 설정이 적용되지 않았습니다. 새 진입을 멈춘 상태입니다.");
+ $("alert").hidden=!al.length;$("alert").innerHTML=al.map(esc).join("<br>");
+ let t,d,c="";
+ if(old){t="응답 없음";d="엔진이 확인될 때까지 켜짐 여부를 알 수 없습니다.";c="off"}
+ else if(pend){t="보냄";d=Date.now()-sent.ms>15000?"아직 됐다는 답이 없습니다. 끄려던 것이면 급할 때 PC의 MT5에서 직접 끄세요.":"받았는지 확인하는 중입니다. 아직 바뀌지 않았습니다.";c="wait"}
+ else if(s.stop==="flat"){const f=s.flat||{};c="off";if(f.state==="done"){t="꺼짐 · 전부 정리됨";d="열린 포지션이 없습니다."}else{t="정리하는 중";d=`남은 포지션 ${f.left??"확인 중"}개`;c="wait"}}
+ else if(s.stop==="no_new"){t="새 진입 꺼짐";d="열린 세트는 원래 손절·익절대로 관리합니다.";c="off"}
+ else if(s.halted||s.account_mismatch||!s.mt5_ok||!s.trade_ok){t="멈춤";d="위의 안내를 확인하세요.";c="off"}
+ else{t="켜짐";d="정한 규칙대로 돌고 있습니다."}
+ $("st-t").textContent=t;$("st-d").textContent=d;$("run").className="run "+c;$("run").lastElementChild.textContent=t;
+ $("b-run").hidden=s.stop==="run"||old;$("b-no").hidden=s.stop!=="run"&&!old;$("b-flat").hidden=s.stop==="flat"&&!old;
+ $("b-run").disabled=!!pend; // 대표 12-04 "투자는 본인 책임" → 잠그지 않고 확인 창에서 알린다
+ $("b-no").disabled=!!pend&&sent.stop!=="run";$("b-flat").disabled=!!pend&&sent.stop==="flat";
+ $("ask").hidden=!ask;if(ask){$("ask").firstElementChild.textContent=ask.q;$("ask-ok").textContent=ask.ok;$("ask-ok").className="btn "+ask.c}
+ const dl=S.risk.day_loss_pct/100*s.balance;
+ $("facts").innerHTML=[["잔고",usd(s.balance)],["오늘 손익",usd(s.day_pnl)],["열린 세트가 다 손절되면",usd(-s.open_worst)],...(s.day_limit==null?[]:[["하루 한도까지 남은 돈",usd(Math.max(0,s.day_left??dl+Math.min(0,s.day_pnl)))]])].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");
+ $("rows").querySelectorAll(".row").forEach(r=>{const k=r.dataset.k,x=D.symbols[k],y=s.symbols[k]||{},dirty=x.enabled!==S.risk.symbols[k].enabled||x.set_worst_pct!==S.risk.symbols[k].set_worst_pct,ok=inLim("set_worst_pct",x.set_worst_pct);
+  r.classList.toggle("off",!x.enabled);const sw=r.querySelector(".sw");sw.setAttribute("aria-checked",x.enabled);sw.lastElementChild.textContent=x.enabled?"켬":"끔";
+  const om=ownMode();$("lim").hidden=om;$("lim-own").hidden=!om;r.querySelector(".set").hidden=r.querySelector(".pre").hidden=om;
+  if(om){r.querySelector(".out").innerHTML=`<b>대표 설정 + 분배</b><small>${dirty?"저장 전":esc(w0(k,y))+(y.lot?` · ${y.lot} 랏`:"")}</small>`;return}
+  r.querySelector(".num").classList.toggle("bad",!ok);
+  const l=s.limits.set_worst_pct,w=y.state==="open"&&!S.risk.symbols[k].enabled?"열린 세트만 관리":WHY[y.state]||"확인 중";
+  const nd=need(k),low=ok&&x.enabled&&y.state!=="open"&&(nd!=null?x.set_worst_pct<nd:y.state==="min_lot"&&!dirty);
+  const why=low?(nd==null?"리스크가 작아 안 들어감":nd>l.max?"허용 범위 안에서는 들어갈 수 없습니다":`최소 ${nd}%부터 들어갑니다`):dirty?"저장 전":esc(w)+(y.lot?` · ${y.lot} 랏`:"");
+  r.querySelector(".out").innerHTML=`<b>${ok?"최대 "+worst(x.set_worst_pct):`${l.min}~${l.max}% 안에서`}</b><small class="${low?"no":""}">${why}</small>`;
+  // 바뀐 때만 다시 그린다(누르는 중에 단추가 사라지지 않게)
+  const ph=PRE.filter(p=>inLim("set_worst_pct",p[1])).map(p=>`<button class="chipb ${p[1]===x.set_worst_pct?"on":""}" type="button" data-p1="${p[1]}">${p[0]}</button>`).join("")+(low&&nd!=null&&nd<=l.max?`<button class="chipb fix" type="button" data-p1="${nd}">${nd}%로 맞추기</button>`:"")+`<span class="sp"></span>`+(ok?`<span>5번 연속 지면 −${worst(x.set_worst_pct*5)}</span>`:""),pe=r.querySelector(".pre");if(pe.dataset.h!==ph){pe.innerHTML=ph;pe.dataset.h=ph}});
+ $("lim").querySelectorAll(".num").forEach(n=>n.classList.toggle("bad",!inLim(n.dataset.f,D[n.dataset.f])));
+ $("log").innerHTML=s.log.slice(0,50).map(x=>`<li><time>${esc(x[0])}</time><span>${esc(x[1])}</span></li>`).join("");
+ watch();home(old);
+ $("log2").innerHTML=s.log.slice(0,50).map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join("");
+ $("allp").parentElement.hidden=ownMode();
+ const n=changed(),b=bad(),wait=savedRev!=null&&s.applied_rev<savedRev&&s.rejected_rev!==savedRev;
+ $("save").hidden=!n&&!wait&&!msg;
+ $("save").firstElementChild.innerHTML=wait?"보냄<small>엔진이 적용했는지 확인하는 중입니다</small>":n?(b.length?`${n}곳 바꿈 · 범위를 벗어난 값이 있습니다<small>저장을 누르면 주의사항을 보여 드리고, 확인하면 허용 범위 끝 값으로 맞춰 적용합니다</small>`:`${n}곳 바꿈<small>저장하면 다음 새 진입부터 적용됩니다. 열린 세트는 그대로입니다</small>`):esc(msg);
+ $("dif").innerHTML=n&&!wait?diffs().map(x=>`<li class="${x[1]?"up":""}">${esc(x[0])}${x[1]?" · 리스크가 커집니다":""}</li>`).join(""):"";
+ $("s-x").hidden=!n||wait;$("s-ok").hidden=!n||wait;$("s-ok").disabled=false;
+}
+async function tick(){try{const x=await api.load(),first=!S,dirty=S&&changed();const prev=S;S=x;
+ if(first||Object.keys(S.risk.symbols).join()!==Object.keys(D.symbols).join()){D=clone(S.risk);if(!(sym in D.symbols)){sym=Object.keys(D.symbols)[0]||sym;if(!first)chartLoad()}build()}
+ else if(!dirty){D=clone(S.risk);if(!$("rows").contains(document.activeElement)&&!$("lim").contains(document.activeElement))fill()}
+ else if(prev.risk.rev!==S.risk.rev&&S.risk.rev!==savedRev)msg="";
+ if(savedRev!=null&&S.status.applied_rev>=savedRev){msg="";toast("적용됐습니다. 다음 새 진입부터 쓰입니다.");savedRev=null;}
+ if(sent&&S.ctl&&S.ctl.done_cmd===sent.cmd_id)sent=null;
+}catch(e){if(S){S.status.updated_at="";if(S.ctl)S.ctl.at=""}}
+ if(S)paint()}
+async function send(stop){const c={schema:1,cmd_id:Date.now()*10+(cmd++%10),stop,at:now(),from:PHONE?"phone":"pc"};
+ try{const r=await api.control(c);if(r.ok)sent={...c,cmd_id:r.cmd_id??c.cmd_id,ms:Date.now()};else if(r.error==="busy"){$("alert").hidden=false;$("alert").textContent="전부 정리하는 중입니다. 끝난 뒤 다시 눌러 주세요.";return}else throw 0}catch(e){$("alert").hidden=false;$("alert").textContent="명령을 보내지 못했습니다. 다시 눌러 주세요. 급하면 MT5에서 직접 닫으세요.";return}
+ paint()}
+$("b-no").onclick=()=>{ask=null;send("no_new")}; // 멈추는 쪽은 한 번에
+$("b-flat").onclick=()=>{ask={q:"이 프로그램이 연 포지션과 걸어 둔 주문을 모두 시장가로 정리합니다. 손실이 확정될 수 있습니다.",ok:"전부 정리",c:"red",stop:"flat"};paint()};
+$("b-run").onclick=()=>{const on=Object.keys(S.risk.symbols).filter(k=>S.risk.symbols[k].enabled).map(k=>`${(NAME[k]||k).split(" /")[0]} ${S.risk.symbols[k].set_worst_pct}%`);const w=[];if(ctlOld())w.push("지금은 끄기 처리기가 응답하지 않아 전달이 안 될 수 있습니다.");if(S.status.stop==="flat"&&(!S.status.flat||S.status.flat.state!=="done"))w.push("아직 정리 중입니다. 정리가 끝나기 전이면 PC가 받지 않을 수 있습니다.");
+ ask={q:"다시 켜면 정한 규칙대로 새로 들어갑니다. "+(on.length?"켜진 종목: "+on.join(", "):"켜 둔 종목이 없습니다")+"."+(w.length?" [주의] "+w.join(" "):"")+" 투자 판단과 결과는 본인 책임입니다.",ok:"다시 켜기",c:"pt",stop:"run"};paint()};
+$("ask-x").onclick=()=>{ask=null;paint()};$("ask-ok").onclick=()=>{const a=ask;ask=null;send(a.stop)};
+$("s-x").onclick=()=>{D=clone(S.risk);fill();paint()};
+$("s-ok").onclick=async()=>{if(stale()&&!confirm(["[주의사항]","엔진이 지금 응답하지 않습니다. 저장해 두면 엔진이 다시 켜질 때 적용됩니다.","저장할까요?"].join(String.fromCharCode(10,10))))return;
+ // 주의사항 창: 한도 밖 값은 맞춰지고, 리스크가 커지면 알린다. [확인]이면 그대로 적용
+ const fix=[];for(const k in D.symbols){const x=D.symbols[k],v=snap("set_worst_pct",x.set_worst_pct,S.risk.symbols[k].set_worst_pct);if(v!==x.set_worst_pct){if(!ownMode())fix.push(`${NAME[k]||k} ${x.set_worst_pct}% → ${v}%`);x.set_worst_pct=v}}
+ if(!ownMode())FIELDS.forEach(f=>{const v=snap(f[0],D[f[0]],S.risk[f[0]]);if(v!==D[f[0]]){fix.push(`${f[1]} ${D[f[0]]} → ${v}${f[2]}`);D[f[0]]=v}});
+ const up=diffs().filter(x=>x[1]).map(x=>x[0]);
+ if(fix.length||up.length){const N="\n",t=["[주의사항]"];if(up.length)t.push("리스크가 커집니다:"+N+"· "+up.join(N+"· "),"손실도 그만큼 커질 수 있습니다.");if(fix.length)t.push("허용 범위를 벗어나 끝 값으로 맞춥니다:"+N+"· "+fix.join(N+"· "));t.push("확인을 누르면 다음 새 진입부터 그대로 적용됩니다. 투자 판단과 결과는 본인 책임입니다.");
+  if(!confirm(t.join(N+N))){fill();paint();return}}
+ fill();const r=clone(D);r.base_rev=S.status.applied_rev;r.rev=Math.max(r.base_rev||0,S.status.rejected_rev||0,S.risk.rev||0)+1;r.saved_at=now();
+ try{const x=await api.saveRisk(r);if(!x.ok){msg=x.error==="rev"?"다른 화면에서 먼저 바꿨습니다. 새 값을 불러왔습니다.":"저장하지 못했습니다.";S=await api.load();D=clone(S.risk);fill()}else{savedRev=r.rev;S.risk=(({base_rev,...o})=>o)(r)}}catch(e){msg="저장하지 못했습니다."}paint()};
+/* ── 오른쪽 종목 판 ── */
+let Q=null,sym="XAUUSD",tf="M15";
+const px=(k,v)=>v.toLocaleString("en-US",{minimumFractionDigits:DIG[k]??2,maximumFractionDigits:DIG[k]??2});
+const qOld=()=>!Q||!((Date.now()-Date.parse(Q.at))<=60000);
+function watch(){const old=qOld();
+ const html=Object.keys(S.risk.symbols).map(k=>{const x=Q&&Q.items[k],y=S.status.symbols[k]||{},e=S.risk.symbols[k].enabled,st=y.state==="open"&&!e?"열린 세트만 관리":WHY[y.state]||"확인 중";
+  const pc=x&&x.prev>0?(x.last-x.prev)/x.prev*100:null,c=old||pc==null?"":pc>=0?"u":"d";
+  return `<tr data-s="${k}" class="${k===sym?"on":""}" tabindex="0"><td><b>${k}</b><small class="${y.state==="min_lot"?"no":""}">${esc((NAME[k]||k).split(" /")[0])} · ${esc(y.state==="min_lot"?"리스크가 작아 안 들어감":y.state==="open"?(e?"세트 있음":"관리만"):y.state==="ready"?"대기":y.state==="off"?"끔":st)}</small></td><td class="${c}">${x&&!old?px(k,x.last):"—"}</td><td class="${c}">${pc!=null&&!old?(pc>=0?"":"−")+px(k,Math.abs(x.last-x.prev)):"—"}</td><td class="${c}">${pc!=null&&!old?(pc>=0?"":"−")+Math.abs(pc).toFixed(2)+"%":"—"}</td></tr>`}).join("");
+ for(const id of["w1","w2"])if($(id).innerHTML!==html)$(id).innerHTML=html;
+ detail(old);
+ $("q-st").textContent=old?"시세 멈춤":"실시간";$("q-st").className=old?"off":"";
+ {const O=S.status.open,m=v=>(v<0?"−$":"$")+Math.abs(+v||0).toFixed(2),c=v=>v>0?"pl":v<0?"mi":"",sum=O.reduce((a,o)=>a+(+o.profit||0),0);$("op").innerHTML=O.length?O.map(o=>`<tr><td>${esc(o.symbol)}</td><td class="${o.dir==="buy"?"b":"s"}">${o.dir==="buy"?"buy":"sell"}</td><td>${esc(o.slot??"")}</td><td>${o.lot}</td><td>${o.entry??""}</td><td class="sl">${o.sl||""}</td><td class="tp">${o.tp||""}</td><td>${o.price??""}</td><td>${o.worst!=null?m(-o.worst):""}</td><td class="${c(o.profit)}">${m(o.profit)}</td></tr>`).join("")+`<tr class="tot"><td colspan="9">합계 · 열린 포지션 ${O.length}개</td><td class="${c(sum)}">${m(sum)}</td></tr>`:'<tr><td colspan="10" class="em">열린 포지션 없음</td></tr>';}}
+function toast(t){const e=document.createElement("div");e.className="tst";e.setAttribute("role","status");e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}
+const setH=(id,h)=>{const e=$(id);if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}};
+function checks(){const s=S.status,old=stale();return[["엔진",!old],["MT5 연결",!old&&!!s.mt5_ok],["알고리즘 트레이딩 허용",!old&&!!s.trade_ok],["등록한 계좌",!old&&!s.account_mismatch],["끄기 버튼",!ctlOld()],["시세",!qOld()]]}
+function home(old){const s=S.status,ks=Object.keys(S.risk.symbols),by=f=>ks.filter(f).map(k=>(NAME[k]||k).split(" /")[0]);
+ const on=k=>S.risk.symbols[k].enabled,st=k=>(s.symbols[k]||{}).state,row=[];
+ if(old)row.push("지금 상태를 알 수 없습니다.");
+ else{const op=by(k=>st(k)==="open"),rd=by(k=>on(k)&&st(k)==="ready"),lo=ks.filter(k=>on(k)&&st(k)==="min_lot"),of=by(k=>!on(k)&&st(k)!=="open"),go_=s.stop==="run"&&!s.halted&&!s.account_mismatch&&s.mt5_ok&&s.trade_ok;
+  if(op.length)row.push(`<b>${esc(op.join(", "))}</b> 들고 있습니다.`);
+  if(rd.length)row.push(`<b>${esc(rd.join(", "))}</b> ${go_?"들어갈 자리를 기다리고 있습니다.":"새로 들어가지 않습니다."}`);
+  lo.forEach(k=>{const n=ownMode()?null:need(k),mx=s.limits.set_worst_pct.max;row.push(`<b>${esc((NAME[k]||k).split(" /")[0])}</b> 리스크가 작아 안 들어갑니다.${n!=null&&n<=mx?` 최소 ${n}%부터 됩니다.`:""} <button class="chipb" type="button" data-p="risk">리스크 바꾸기</button>`)});
+  if(of.length)row.push(`<b>${esc(of.join(", "))}</b> 꺼 두셨습니다.`);if(!row.length)row.push("켜 둔 종목이 없습니다.")}
+ setH("now",row.map(x=>`<div>${x}</div>`).join(""));
+ const cap=S.risk.day_loss_pct/100*s.balance,left=Math.max(0,s.day_left??cap+Math.min(0,s.day_pnl)),u=cap>0?Math.min(100,Math.max(0,(cap-left)/cap*100)):0;
+ setH("use",old||s.day_limit==null?"":`<p>오늘 손실 한도 ${usd(cap)} 중 ${usd(cap-left)} 썼습니다</p><div class="g"><i class="${u>=70?"hot":""}" style="width:${u.toFixed(1)}%"></i></div>`);
+ setH("ops",old?'<li>엔진 응답을 기다리는 중입니다.</li>':s.open.length?s.open.map(o=>`<li><span><b>${esc((NAME[o.symbol]||o.symbol).split(" /")[0])} ${o.dir==="buy"?"매수":"매도"} ${o.lot}랏</b><small>진입 ${px(o.symbol,o.entry)} · 손절 ${o.sl?px(o.symbol,o.sl):"—"} · 익절 ${o.tp?px(o.symbol,o.tp):"—"}</small></span><span class="r"><b>${Number.isFinite(o.profit)?usd(o.profit):"—"}</b><small>${Number.isFinite(o.worst)?"남은 주문까지 체결 후 손절되면 "+usd(-o.worst):""}</small></span></li>`).join(""):"<li>들고 있는 세트가 없습니다.</li>");
+ const c=checks(),n=c.filter(x=>!x[1]).length;$("chk-t").textContent=n?`${n}곳 확인 필요`:"모두 정상";
+ setH("chk",c.map(x=>`<li class="${x[1]?"":"x"}"><i class="ti ti-${x[1]?"circle-check":"alert-circle"}" aria-hidden="true"></i>${x[0]}${x[1]?"":" · 확인"}</li>`).join(""))}
+$("cp").onclick=async()=>{const s=S.status,t=[`TST 패널 상태 ${new Date().toLocaleString("ko-KR",{timeZone:"Asia/Seoul"})}`,`계좌 끝 ${s.account_tail} · ${s.is_demo?"데모":"실계좌"} · 버전 ${s.engine_version}`,`상태: ${$("st-t").textContent}`,...checks().map(x=>`${x[0]}: ${x[1]?"정상":"확인 필요"}`),...s.log.slice(0,10).map(x=>x.join(" "))].join("\n");
+ try{await navigator.clipboard.writeText(t);toast("복사했습니다. 카카오톡에 붙여 넣으세요.")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();toast(ok?"복사했습니다. 카카오톡에 붙여 넣으세요.":"복사하지 못했습니다.")}};
+$("allp").addEventListener("click",e=>{const b=e.target.closest("[data-all]");if(b)for(const k in D.symbols)if(D.symbols[k].enabled)setPct(k,+b.dataset.all)});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("[data-p1]");if(b)setPct(b.closest(".row").dataset.k,+b.dataset.p1)});
+$("g-x").onclick=()=>{keep("tst_guide",1);$("guide").hidden=true};
+const big=v=>{document.body.classList.toggle("big",v);$("fz").textContent=v?"글자 보통":"글자 크게";$("fz").setAttribute("aria-pressed",v)};
+$("fz").onclick=()=>{const v=!document.body.classList.contains("big");keep("tst_big",v);big(v)};
+function detail(old){const x=Q&&Q.items[sym];if(!x||old){$("dt").innerHTML=`<b>${sym}</b><p>${esc(NAME[sym]||"")}</p><p>시세를 기다리는 중</p>`;return}
+ const g=x.last-x.prev,c=g>=0?"u":"d",m=g>=0?"":"−",b=S.risk.symbols[sym],ok=b&&b.enabled;
+ $("dt").innerHTML=`<b>${sym}</b><p>${esc(NAME[sym]||"")} · MT5</p><div class="p">${px(sym,x.last)}<small class="${c}">${m}${px(sym,Math.abs(g))} &nbsp;${m}${Math.abs(g/x.prev*100).toFixed(2)}%</small></div>
+ <dl><div><dt>매도</dt><dd>${px(sym,x.last)}</dd></div><div><dt>매수</dt><dd>${px(sym,x.last+x.spread)}</dd></div><div><dt>자동매매</dt><dd>${ok?"켬":"끔"}</dd></div>${ownMode()?"":`<div><dt>한 세트 최대 손실</dt><dd>${b?b.set_worst_pct+"% · "+worst(b.set_worst_pct):"—"}</dd></div>`}</dl>`}
+for(const id of["w1","w2"]){const f=e=>{const r=e.target.closest("[data-s]");if(r&&(e.type==="click"||e.key==="Enter")){sym=r.dataset.s;go("home");chartLoad();watch()}};$(id).addEventListener("click",f);$(id).addEventListener("keydown",f)}
+
+/* ── 차트 (TradingView Lightweight Charts 4.2.3 · Apache 2.0) ── */
+const L=window.LightweightCharts,KST=9*3600,UP="#f23645",DN="#2962ff";
+let C=null,R=null,bars=[],ser={},lines=[],own=[],mode="",pt=null,loadNo=0;
+let opt={type:"candle",ma20:true,ma60:true,bb:false,vol:true,rsi:false};
+const keep=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+opt={...opt,...(keep("tst_opt")||{})};let draws=keep("tst_draw")||{};
+function bar(){const b=(a,t,on,l)=>`<button type="button" data-a="${a}" class="${on?"on":""}" aria-pressed="${!!on}"${l?` title="${l}" aria-label="${l}"`:""}>${t}</button>`,ic=(a,i,l,on)=>b(a,`<i class="ti ti-${i}"></i>`,on,l);
+ $("tb").innerHTML=`<b>${sym}</b>`+Object.keys(TF).map(k=>b("tf:"+k,TF[k][0],k===tf)).join("")+"<u></u>"+b("type",opt.type==="candle"?"봉":"선")+b("ma20","이평 20",opt.ma20)+b("ma60","이평 60",opt.ma60)+b("bb","BB",opt.bb)+b("rsi","RSI",opt.rsi)+b("vol","거래량",opt.vol)+"<u></u>"+ic("full","maximize","크게 보기");
+ $("tl").innerHTML=ic("c","plus","십자선",!mode)+ic("t","line","추세선",mode==="t")+ic("h","minus","수평선",mode==="h")+ic("v","separator-vertical","세로 시간선",mode==="v")+ic("m","ruler-2","거리 재기",mode==="m")+ic("z","zoom-in","확대")+ic("zo","zoom-out","축소")+ic("un","arrow-back-up","마지막 선 지우기")+ic("x","trash","선 모두 지우기");
+ $("dr").textContent=mode==="h"?"선을 그을 가격을 누르세요.":mode==="v"?"선을 그을 시간을 누르세요.":mode==="t"||mode==="m"?(pt?"끝점을 누르세요.":"시작점을 누르세요."):ruler||"직접 그은 선은 보기용이며 자동매매에 영향을 주지 않습니다. 진입·손절·익절 선은 지금 열린 세트입니다."}
+let ruler="";
+const RG=[["1D","1",1],["5D","5",5],["1M","30",30],["3M","90",90],["전체","0",0]];
+$("rg").innerHTML=RG.map(r=>`<button type="button" data-r="${r[1]}">${r[0]}</button>`).join("")+'<span class="sp"></span><time id="ck"></time>';
+$("rg").addEventListener("click",e=>{const x=e.target.closest("[data-r]");if(!x||!C||!bars.length)return;const d=+x.dataset.r;if(!d){C.timeScale().fitContent();return}const t=bars.at(-1).time-d*86400;let i=bars.findIndex(z=>z.time>=t);if(i<=0)i=0;C.timeScale().setVisibleLogicalRange({from:i,to:bars.length+3})});
+setInterval(()=>{$("ck").textContent=new Date().toLocaleTimeString("ko-KR",{hour12:false,timeZone:"Asia/Seoul"})+" UTC+9"},1000);
+const tool=e=>{const x=e.target.closest("[data-a]");if(!x)return;const a=x.dataset.a;ruler="";
+ if(a==="c")mode="";
+ else if("thvm".includes(a)&&a.length===1){mode=mode===a?"":a;pt=null}
+ else if(a==="x"){delete draws[sym];keep("tst_draw",draws);mode="";pt=null;drawOwn()}
+ else if(a==="un"){(draws[sym]||[]).pop();keep("tst_draw",draws);drawOwn()}
+ else if((a==="z"||a==="zo")&&C){const r=C.timeScale().getVisibleLogicalRange(),w=(r.to-r.from)*(a==="z"?.7:1.4);C.timeScale().setVisibleLogicalRange({from:r.to-Math.max(10,w),to:r.to})}
+ if(a!=="z"&&a!=="zo")pt=null;bar()};
+$("tl").addEventListener("click",tool);
+$("tb").addEventListener("click",e=>{const x=e.target.closest("[data-a]");if(!x)return;const a=x.dataset.a;
+ if(a.startsWith("tf:")){tf=a.slice(3);pt=null;chartLoad();return}
+ if(a==="full"){document.fullscreenElement?document.exitFullscreen():$("ch").requestFullscreen&&$("ch").requestFullscreen()}
+ else{if(a==="type")opt.type=opt.type==="candle"?"line":"candle";else opt[a]=!opt[a];keep("tst_opt",opt);render()}
+ bar()});
+const sma=n=>{const o=[];let t=0;bars.forEach((b,i)=>{t+=b.close;if(i>=n)t-=bars[i-n].close;if(i>=n-1)o.push({time:b.time,value:t/n})});return o};
+const bb=()=>{const u=[],d=[];for(let i=19;i<bars.length;i++){const w=bars.slice(i-19,i+1).map(b=>b.close),m=w.reduce((a,c)=>a+c)/20,sd=Math.sqrt(w.reduce((a,c)=>a+(c-m)**2,0)/20);u.push({time:bars[i].time,value:m+2*sd});d.push({time:bars[i].time,value:m-2*sd})}return[u,d]};
+const rsi=()=>{const o=[];let g=0,l=0;for(let i=1;i<bars.length;i++){const d=bars[i].close-bars[i-1].close,a=Math.max(d,0),b=Math.max(-d,0);if(i<=14){g+=a/14;l+=b/14}else{g=(g*13+a)/14;l=(l*13+b)/14}if(i>=14)o.push({time:bars[i].time,value:l===0?100:100-100/(1+g/l)})}return o};
+const CO={autoSize:true,layout:{background:{color:"#131722"},textColor:"#9598a1",fontSize:12},grid:{vertLines:{color:"#1f2430"},horzLines:{color:"#1f2430"}},rightPriceScale:{borderColor:"#2a2e39",minimumWidth:76},timeScale:{borderColor:"#2a2e39",timeVisible:true,rightOffset:6},crosshair:{mode:0},handleScroll:{mouseWheel:false},handleScale:{mouseWheel:false},localization:{locale:"ko-KR"}};
+function render(){if(!L||!bars.length)return;
+ const rng=C?C.timeScale().getVisibleLogicalRange():null;if(C)C.remove();if(R){R.remove();R=null}
+ C=L.createChart($("cv"),CO);ser={};const dg=DIG[sym]??2,pf={type:"price",precision:dg,minMove:10**-dg},ln=(c,w=1)=>C.addLineSeries({color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:pf});
+ ser.m=opt.type==="candle"?C.addCandlestickSeries({upColor:UP,downColor:DN,wickUpColor:UP,wickDownColor:DN,borderVisible:false,priceFormat:pf}):C.addLineSeries({color:"#d1d4dc",lineWidth:2,priceFormat:pf});
+ if(opt.ma20)ser.a=ln("#f0b429");if(opt.ma60)ser.b=ln("#7fb39a");if(opt.bb){ser.u=ln("#787b86");ser.l=ln("#787b86")}
+ if(opt.vol){ser.v=C.addHistogramSeries({priceScaleId:"v",priceFormat:{type:"volume"},priceLineVisible:false,lastValueVisible:false});C.priceScale("v").applyOptions({scaleMargins:{top:.85,bottom:0}})}
+ $("cr").hidden=!opt.rsi;
+ if(opt.rsi){R=L.createChart($("cr"),{...CO,timeScale:{...CO.timeScale,visible:false}});ser.r=R.addLineSeries({color:"#b388eb",lineWidth:1,priceLineVisible:false});[70,30].forEach(p=>ser.r.createPriceLine({price:p,color:"#434651",lineStyle:2,lineWidth:1,axisLabelVisible:true}));
+  let busy=false;const link=(a,b)=>a.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(busy||!r)return;busy=true;b.timeScale().setVisibleLogicalRange(r);busy=false});link(C,R);link(R,C)}
+ feed();levels(true);drawOwn();
+ C.subscribeCrosshairMove(p=>legend(p.time!==undefined?bars.find(b=>b.time===p.time):null));
+ C.subscribeClick(p=>{if(!mode||!p.point)return;const v=ser.m.coordinateToPrice(p.point.y);if(v==null)return;const d=draws[sym]=draws[sym]||[];
+  if(mode==="h"){d.push({k:"h",p:v});mode=""}
+  else{if(p.time===undefined)return;const q={t:p.time-KST,p:v};
+   if(mode==="v"){d.push({k:"v",t:q.t});mode=""}
+   else if(!pt){pt=q;bar();return}
+   else{if(mode==="m"){const g=q.p-pt.p;ruler=`차이 ${g>=0?"+":"−"}${px(sym,Math.abs(g))} (${(g/pt.p*100).toFixed(2)}%) · 봉 ${Math.round(Math.abs(q.t-pt.t)/TF[tf][1])}개`}else if(pt.t!==q.t)d.push({k:"t",a:pt,b:q});mode="";pt=null}}
+  keep("tst_draw",draws);drawOwn();bar()});
+ if(rng)C.timeScale().setVisibleLogicalRange(rng);else C.timeScale().setVisibleLogicalRange({from:bars.length-($("cv").clientWidth<500?50:120),to:bars.length+6})}
+function feed(){ser.m.setData(opt.type==="candle"?bars:bars.map(b=>({time:b.time,value:b.close})));
+ ser.a&&ser.a.setData(sma(20));ser.b&&ser.b.setData(sma(60));if(ser.u){const[x,y]=bb();ser.u.setData(x);ser.l.setData(y)}
+ ser.v&&ser.v.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"#f2364555":"#2962ff55"})));
+ // RSI 는 앞 14봉이 비어도 봉 번호가 맞도록 빈칸을 채운다
+ ser.r&&ser.r.setData([...bars.slice(0,14).map(b=>({time:b.time})),...rsi()]);legend()}
+let lvKey="";
+function levels(force){if(!ser.m||!S)return;const o=S.status.open.filter(x=>x.symbol===sym),key=JSON.stringify(o)+sym;if(!force&&key===lvKey)return;lvKey=key;lines.forEach(l=>{try{ser.m.removePriceLine(l)}catch(e){}});
+ lines=o.flatMap(x=>[[x.entry,"진입 "+x.lot,"#d1d4dc"],[x.sl,"손절",DN],[x.tp,"익절",UP]].filter(y=>y[0]>0).map(y=>ser.m.createPriceLine({price:y[0],title:y[1],color:y[2],lineStyle:2,lineWidth:1,axisLabelVisible:true})))}
+function drawOwn(){if(!C||!ser.m)return;own.forEach(f=>{try{f()}catch(e){}});own=[];
+ (draws[sym]||[]).forEach(d=>{if(d.k==="h"){const l=ser.m.createPriceLine({price:d.p,color:"#f0b429",lineWidth:1,lineStyle:0,axisLabelVisible:true});own.push(()=>ser.m.removePriceLine(l))}
+  else if(d.k==="v"){const c=C,n=c.addHistogramSeries({priceScaleId:"vl",color:"#f0b42950",priceLineVisible:false,lastValueVisible:false,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})});c.priceScale("vl").applyOptions({visible:false,scaleMargins:{top:0,bottom:0}});const sec=TF[tf][1],t=Math.floor(d.t/sec)*sec+KST;if(t>=bars[0].time&&t<=bars.at(-1).time)n.setData([{time:t,value:1}]);own.push(()=>{if(C===c)c.removeSeries(n)})}
+  else{const c=C,n=c.addLineSeries({color:"#f0b429",lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null});const sec=TF[tf][1],q=[d.a,d.b].sort((x,y)=>x.t-y.t).map(z=>({time:Math.floor(z.t/sec)*sec+KST,value:z.p}));if(q[0].time<q[1].time&&q[0].time>=bars[0].time)n.setData(q);own.push(()=>{if(C===c)c.removeSeries(n)})}})}
+function legend(b){const i=b?bars.indexOf(b):bars.length-1;b=bars[i];if(!b)return;const c=b.close>=b.open?"u":"d",f=v=>px(sym,v),avg=n=>i>=n-1?f(bars.slice(i-n+1,i+1).reduce((q,z)=>q+z.close,0)/n):"—",x=Q&&Q.items[sym];
+ $("lg").innerHTML=`<h6>${esc(NAME[sym]||sym)} · ${TF[tf][0]} · MT5</h6><div>시 ${f(b.open)} 고 ${f(b.high)} 저 ${f(b.low)} 종 <span class="${c}">${f(b.close)}</span></div>`+(x&&!qOld()?`<div class="ba"><span class="s">${f(x.last)}<small>매도</small></span><span class="b">${f(x.last+x.spread)}<small>매수</small></span></div>`:"")+(opt.ma20?`<div>이평 20 <span style="color:#f0b429">${avg(20)}</span></div>`:"")+(opt.ma60?`<div>이평 60 <span style="color:#7fb39a">${avg(60)}</span></div>`:"")+(opt.bb?"<div>BB 20, 2</div>":"")}
+async function chartLoad(){bar();if(!L){$("cv").innerHTML='<div class="cm">차트를 불러오지 못했습니다. 켜기·끄기와 리스크는 그대로 쓸 수 있습니다.</div>';return}
+ const no=++loadNo,k=sym,t=tf;try{const a=await api.candles(k,t);if(no!==loadNo)return;bars=a.map(b=>({...b,time:b.time+KST}));const c=C;if(c){own=[];lines=[];c.remove();C=null;if(R){R.remove();R=null}}$("cv").innerHTML="";render();bar()}catch(e){if(no===loadNo)$("dr").textContent="봉을 불러오지 못했습니다."}}
+async function live(){try{Q=await api.quotes()}catch(e){}
+ if(S)watch();
+ if(L&&C&&!qOld()){const no=loadNo,k=sym,t=tf;try{const a=(await api.candles(k,t)).map(b=>({...b,time:b.time+KST}));if(no!==loadNo||!a.length)return;const n=a[a.length-1],o=bars[bars.length-1];bars=a;
+   if(n.time!==o.time)feed();else{ser.m.update(opt.type==="candle"?n:{time:n.time,value:n.close});ser.v&&ser.v.update({time:n.time,value:n.volume,color:n.close>=n.open?"#f2364555":"#2962ff55"});const z=(x,n_)=>x&&bars.length>=n_&&x.update({time:n.time,value:bars.slice(-n_).reduce((q,b)=>q+b.close,0)/n_});z(ser.a,20);z(ser.b,60);if(ser.r)ser.r.update(rsi().at(-1));if(ser.u){const[x,y]=bb();ser.u.update(x.at(-1));ser.l.update(y.at(-1))}legend()}
+   levels()}catch(e){}}}
+setInterval(live,1000);
+const TT={home:"홈",risk:"종목 · 리스크",log:"기록",help:"사용법"};
+function go(p){if(!TT[p])p="home";document.querySelectorAll(".pane").forEach(e=>e.classList.toggle("on",e.id==="p-"+p));document.querySelectorAll(".grp a").forEach(e=>e.classList.toggle("on",e.dataset.p===p));$("ttl").textContent=TT[p]}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-p]");if(!a)return;e.preventDefault();history.replaceState(null,"","#"+a.dataset.p);go(a.dataset.p);scrollTo(0,0)});go(location.hash.slice(1));
+$("guide").hidden=!!keep("tst_guide");big(!!keep("tst_big"));
+tick().then(()=>{live();chartLoad()});setInterval(tick,1000);
+/* 폰 연결: tst_link 가 쓴 link_status 를 보여 준다. 할 일 하나씩 — QR / 허용 팝업 / 연결됨 한 줄 (대표 12-03 "깔끔 이쁨" · "팝업창처럼") */
+{const LMOCK=qs.has("mock")?qs.get("lk"):null;
+ if(LMOCK||location.hostname==="127.0.0.1"&&!qs.has("mock")){
+ let lk=null,seen=0,shut=0;const lb=$("lnk"),lm=$("lkm");
+ const open=on=>{lm.hidden=!on;if(on){$("l-yes").focus()}};
+ const lpaint=()=>{
+  if(!lk||!lk.online){lb.hidden=true;open(false);return}
+  if(lk.confirmed){open(false);lb.hidden=false;lb.className="box lk on";lb.innerHTML=`<i class="ti ti-device-mobile-check"></i><span><b>폰 연결됨</b>${lk.who?" · "+esc(lk.who):""} · 끊기는 폰의 [설정]에서</span>`;return}
+  if(lk.linked&&Date.now()-shut>65e3){if(!seen)seen=Date.now();lb.hidden=true;$("lkm-w").textContent=lk.who||"폰";open(true);return}
+  open(false);seen=0;
+  if(lk.qr&&typeof qrcode==="function"){const q=qrcode(0,"M");q.addData(lk.qr);q.make();lb.hidden=false;lb.className="box lk";
+   lb.innerHTML=`<div class="qr">${q.createSvgTag({cellSize:4,margin:1,scalable:true})}</div><div class="say">폰 카메라로 찍으세요</div><ol><li><b>1</b>찍기</li><li><b>2</b>폰에서 카카오 로그인</li><li><b>3</b>PC에서 연결 허용</li></ol>`}
+  else lb.hidden=true};
+ const lsend=async yes=>{open(false);seen=0;if(!yes)shut=Date.now();if(LMOCK){lk=yes?{online:true,confirmed:true,who:lk.who}:{online:true,qr:"https://tst-ea.pages.dev/my#link=0"};return lpaint()}
+  try{await fetch("/api/link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({yes})})}catch(e){}lb.hidden=false;lb.className="box lk on";lb.innerHTML='<span>처리하는 중입니다…</span>'};
+ $("l-yes").onclick=()=>lsend(true);$("l-no").onclick=()=>lsend(false);
+ document.addEventListener("keydown",e=>{if(lm.hidden)return;if(e.key==="Enter"){e.preventDefault();lsend(true)}else if(e.key==="Escape"){e.preventDefault();lsend(false)}});
+ setInterval(()=>{if(lm.hidden||!seen)return;const left=60-Math.floor((Date.now()-seen)/1000);if(left<=0){open(false);seen=0;shut=Date.now();lk={...lk,linked:false};lpaint()}else $("lkm-c").textContent=left+"초 안에 고르지 않으면 닫히고 새 QR이 나옵니다"},500);
+ const lload=async()=>{try{const r=await fetch("/api/link");if(r.ok){const n=await r.json();if(JSON.stringify(n)!==JSON.stringify(lk)){lk=n;lpaint()}}}catch(e){}};
+ if(LMOCK){lk=LMOCK==="req"?{online:true,linked:true,who:"ab***@kakao.com"}:LMOCK==="on"?{online:true,confirmed:true,who:"ab***@kakao.com"}:{online:true,qr:"https://tst-ea.pages.dev/my#link=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"};lpaint()}
+ else{lload();setInterval(lload,2000)}
+}}
+
+/* 아래 도구 상자 탭 · 맨 아래 상태 줄 (MT5 결, 12-03 대표 "실제 프로그램을 열어서 작동하는 느낌") */
+document.querySelectorAll(".dock nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".dock nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".dock .dp").forEach(p=>p.hidden=p.id!==b.dataset.d)});
+setInterval(()=>{const set=(id,ok,t)=>{const e=$(id);e.className=ok===true?"ok":ok===false?"no":"";e.lastChild.textContent=t};
+ $("sb-t").lastChild.textContent="서버 "+new Date().toLocaleTimeString("ko-KR",{hour12:false,timeZone:"Asia/Seoul"})+" KST";
+ if(!S)return;const s=S.status,old=stale(),lb=$("lnk"),on=!lb.hidden&&lb.classList.contains("on"),qr=!lb.hidden&&!on;
+ set("sb-mt5",!old&&!!s.mt5_ok,!old&&s.mt5_ok?"MT5 연결됨":"MT5 연결 끊김");
+ set("sb-eng",old?false:s.stop==="run"&&!s.halted?true:null,"엔진 "+(old?"응답 없음":$("run").lastElementChild.textContent));
+ set("sb-ph",on?true:null,on?"폰 연결됨":qr?"폰 연결 대기 (QR)":"폰 연결 안 됨");
+ $("sb-acc").lastChild.textContent=$("acc").textContent;{const m=v=>(v<0?"−$":"$")+Math.abs(+v||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});$("sb-bal").innerHTML=`<em>잔고 <b>${m(s.balance)}</b> · 오늘 <b class="${s.day_pnl>0?"pl":s.day_pnl<0?"mi":""}">${m(s.day_pnl)}</b> · 포지션 <b>${(s.open||[]).length}</b></em>`}
+ {const z=s.sizing&&typeof s.sizing==="object"&&s.sizing.mode&&s.sizing.mode!=="customer"?s.sizing:null;$("szb").hidden=$("szn").hidden=!z;if(z){$("szb").textContent=z.label||"대표 설정 + 분배 사용 중";$("szn").textContent="지금은 맞춤 분배로 랏을 정합니다. 아래 % 값은 쓰이지 않고, 종목 켬·끔만 적용됩니다."+(z.note?" "+z.note:"")}}
+ const bad=checks().filter(c=>!c[1]);$("dk-n").textContent=bad.length||"";
+ $("al2").innerHTML=bad.length?bad.map(c=>`<li class="x"><b><i class="ti ti-alert-triangle"></i>${esc(c[0])}</b><span>확인 필요</span></li>`).join(""):"<li>알림 없음<span>모두 정상</span></li>";
+},1000);
+</script>
+</body>
+</html>
